@@ -16,8 +16,8 @@
     <link rel="icon" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>디지 테이머 · 랜덤 디펜스</title>
-    <script type="module" crossorigin src="v/0.94.3/assets/index-DMSR-aSG.js"></script>
-    <link rel="stylesheet" crossorigin href="v/0.94.3/assets/index-D2MqETuO.css">
+    <script type="module" crossorigin src="v/0.94.8/assets/index-BBcXLUNu.js"></script>
+    <link rel="stylesheet" crossorigin href="v/0.94.8/assets/index-dbNgFSAo.css">
   </head>
   <body>
     <!-- 450×800 세로 고정 무대: 창 크기에 맞춰 통째로 확대/축소 -->
@@ -84,6 +84,7 @@
         <button id="btn-roster" class="pill"><span class="ic">📋</span><span id="br-label">전체</span><span id="br-ready" class="rs-badge" hidden></span></button>
         <div id="wisp-row"></div>
         <button id="btn-skip" type="button" class="pill skip-pill" hidden title="다음 라운드 바로 시작"><span class="sk-ic">⏭</span><b id="skip-label">스킵</b></button>
+        <button id="btn-form" type="button" class="pill" title="편성: 라인 · 섬 보스 · 스토리 자리 바꾸기"><span class="ic">⇄</span><b>편성</b></button>
         <button id="btn-chat" class="pill" title="채팅 (Enter)">💬</button>
       </div>
       <!-- 내 디지몬 카드덱 (종류별 한 장 · 유년기는 개수만) -->
@@ -109,6 +110,13 @@
       </div>
     </div>
 
+    <div id="formation" class="overlay">
+      <div class="panel fm-panel">
+        <div class="panel-head"><h2>편성</h2><button id="fm-close" class="x-btn" title="닫기">✕</button></div>
+        <div id="fm-body"></div>
+      </div>
+    </div>
+
     <div id="picker" class="overlay">
       <div class="panel wide">
         <div class="panel-head"><h2 id="picker-title">선택권</h2><button id="picker-close" class="x-btn" title="닫기 (Esc)">✕</button></div>
@@ -117,17 +125,17 @@
     </div>
 
     <div id="pause" class="overlay"><div class="panel"><h1>메뉴</h1><p class="dim" id="pause-sub">일시정지 중 · P 키로 계속</p>
-      <div class="vol-rows"><div class="vol-row"><span>배경음</span><button type="button" class="vol-mute" id="vol-bgm-m" title="음소거"></button><input id="vol-bgm" type="range" min="0" max="100" step="5" aria-label="배경음"><b id="vol-bgm-v"></b></div>
-        <div class="vol-row"><span>효과음</span><button type="button" class="vol-mute" id="vol-sfx-m" title="음소거"></button><input id="vol-sfx" type="range" min="0" max="100" step="5" aria-label="효과음"><b id="vol-sfx-v"></b></div>
-        <div class="vol-row orient-row" id="dot-row"><span>디지몬 도트</span><div class="seg orient-seg"><button type="button" data-ds="up">디지몬업</button><button type="button" data-ds="vital">바이탈브레스</button></div></div>
+      <div class="vol-rows"><section class="set-grp set-snd"><h4 class="set-gh">소리</h4><div class="vol-row"><span>배경음</span><button type="button" class="vol-mute" id="vol-bgm-m" title="음소거"></button><input id="vol-bgm" type="range" min="0" max="100" step="5" aria-label="배경음"><b id="vol-bgm-v"></b></div>
+        <div class="vol-row"><span>효과음</span><button type="button" class="vol-mute" id="vol-sfx-m" title="음소거"></button><input id="vol-sfx" type="range" min="0" max="100" step="5" aria-label="효과음"><b id="vol-sfx-v"></b></div></section>
+        <section class="set-grp set-view"><h4 class="set-gh">화면</h4><div class="vol-row orient-row" id="dot-row"><span>디지몬 도트</span><div class="seg orient-seg"><button type="button" data-ds="up">디지몬업</button><button type="button" data-ds="vital">바이탈브레스</button></div></div>
         <div class="vol-row orient-row" id="fx-row"><span>전투 효과</span><div class="seg orient-seg"><button type="button" data-fx="full">전부</button><button type="button" data-fx="lite">간단</button></div></div>
         <div class="vol-row orient-row" id="dmgnum-row"><span>피해량 표</span><div class="seg orient-seg"><button type="button" data-dn="1">표시</button><button type="button" data-dn="0">숨김</button></div></div>
-        <div class="vol-row orient-row" id="keys-row"><span>단축키</span><div class="seg orient-seg"><button type="button" id="btn-keymap">변경</button></div></div>
         <div class="vol-row orient-row" id="gfx-row"><span>그래픽</span><div class="seg orient-seg"><button type="button" data-gfx="high">상</button><button type="button" data-gfx="mid">중</button><button type="button" data-gfx="low">하</button></div></div>
-        <div class="vol-row orient-row" id="bret-row"><span>섬 보스 처치 후</span><div class="seg orient-seg"><button type="button" data-br="1">라인 복귀</button><button type="button" data-br="0">그대로</button></div></div>
+        <div class="vol-row orient-row" id="orient-row" hidden><span>화면</span><div class="seg orient-seg"><button type="button" data-o="any"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4a8 8 0 0 1 7.4 5M20 4v5h-5M12 20a8 8 0 0 1-7.4-5M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>자동</button><button type="button" data-o="portrait"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="17.5" width="4" height="1.6" rx="0.8" fill="currentColor"/></svg>세로</button><button type="button" data-o="landscape"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17.5" y="10" width="1.6" height="4" rx="0.8" fill="currentColor"/></svg>가로</button></div></div><p class="orient-hint dim small" id="orient-hint" hidden>웹에서는 전체 화면일 때만 고정됩니다. 항상 고정하려면 앱으로 설치해 주세요.</p></section>
+        <section class="set-grp set-play"><h4 class="set-gh">게임 진행</h4><div class="vol-row orient-row" id="bret-row"><span>보스 처치 후</span><div class="seg orient-seg"><button type="button" data-br="1">라인 복귀</button><button type="button" data-br="0">그대로</button></div></div>
         <div class="vol-row orient-row" id="sauto-row"><span>스토리 진행</span><div class="seg orient-seg"><button type="button" data-sa="0">직접 선택</button><button type="button" data-sa="1">자동</button></div></div>
         <div class="vol-row orient-row" id="skipc-row"><span>라운드 스킵</span><div class="seg orient-seg"><button type="button" data-sc="1">두 번 클릭</button><button type="button" data-sc="0">한 번 클릭</button></div></div>
-        <div class="vol-row orient-row" id="orient-row" hidden><span>화면</span><div class="seg orient-seg"><button type="button" data-o="any"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4a8 8 0 0 1 7.4 5M20 4v5h-5M12 20a8 8 0 0 1-7.4-5M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>자동</button><button type="button" data-o="portrait"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="17.5" width="4" height="1.6" rx="0.8" fill="currentColor"/></svg>세로</button><button type="button" data-o="landscape"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17.5" y="10" width="1.6" height="4" rx="0.8" fill="currentColor"/></svg>가로</button></div></div><p class="orient-hint dim small" id="orient-hint" hidden>웹에서는 전체 화면일 때만 고정됩니다. 항상 고정하려면 앱으로 설치해 주세요.</p></div>
+        <div class="vol-row orient-row" id="keys-row"><span>단축키</span><div class="seg orient-seg"><button type="button" id="btn-keymap">변경</button></div></div></section></div>
       <div class="pause-opts"><button id="btn-full" class="btn navy">⛶ 전체 화면</button><button id="btn-help-in" class="btn navy">❔ 방법</button></div>
       <div class="start-actions"><button id="btn-resume" class="btn gold">계속하기</button><button id="btn-giveup" class="btn pink">포기하기</button></div></div></div>
     <div id="online" class="overlay"><div class="panel wide online-panel"><div class="panel-head"><h2 id="online-title">함께하기</h2><button id="online-close" class="x-btn" title="닫기">✕</button></div><div id="online-body"></div></div></div>
@@ -187,6 +195,8 @@
               <button id="btn-settings" class="btn navy" title="설정"><span class="ic-emoji">⚙️</span>설정</button>
             </div>
             <button id="btn-install" class="btn green install" hidden>📲 앱으로 설치</button>
+            <button id="btn-live" class="btn pink" hidden>본서버로 이동</button>
+            <p id="test-hint" class="dim small" hidden>테스트 서버에서는 기록 · 랭킹이 저장되지 않습니다.</p>
           </div>
           <p id="install-hint" class="dim small" hidden>아이폰/아이패드: Safari 하단 <b>공유</b> 버튼 → <b>홈 화면에 추가</b></p>
         </div>
