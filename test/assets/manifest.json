@@ -20559,6 +20559,24 @@
    },
    "img": "assets/units/OD_vbdm_strikedra.png",
    "portrait": "assets/portrait/OD_vbdm_strikedra.png"
+  },
+  "WM_Kakamon": {
+   "img": "assets/units/WM_Kakamon.webp",
+   "portrait": "assets/portrait/WM_Kakamon.webp",
+   "hd": 3,
+   "base": 54
+  },
+  "WM_Hanumon": {
+   "img": "assets/units/WM_Hanumon.webp",
+   "portrait": "assets/portrait/WM_Hanumon.webp",
+   "hd": 3,
+   "base": 68
+  },
+  "WM_SeitenGokuwmon": {
+   "img": "assets/units/WM_SeitenGokuwmon.webp",
+   "portrait": "assets/portrait/WM_SeitenGokuwmon.webp",
+   "hd": 3,
+   "base": 90
   }
  },
  "sfx": {
