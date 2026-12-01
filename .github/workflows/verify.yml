@@ -9,6 +9,15 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      recheck_since:
+        description: "다시 검사: 이 시각(ISO) 뒤 통과한 기록을 그 판 규칙으로 다시 돌려 결과가 다른 것을 찾는다 (비우면 평소 검증)"
+        required: false
+        default: ""
+      recheck_fix:
+        description: "다시 검사에서 결과가 달라진 기록을 바로잡아 다시 넣기 (1)"
+        required: false
+        default: ""
 concurrency:
   group: verify
   cancel-in-progress: false
@@ -29,3 +38,5 @@ jobs:
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           VERIFY_BUNDLES: ${{ github.workspace }}/verifier
+          RECHECK_SINCE: ${{ inputs.recheck_since }}
+          RECHECK_FIX: ${{ inputs.recheck_fix }}
