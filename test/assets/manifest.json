@@ -20619,6 +20619,29 @@
    "portrait": "assets/portrait/WM_PucchiemonGreen.webp",
    "hd": 3,
    "base": 80
+  },
+  "OD_vbbe_rose_b": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_rose_b.png",
+    "cw": 64,
+    "ch": 55,
+    "refW": 55,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_rose_b.png",
+   "portrait": "assets/portrait/OD_vbbe_rose_b.png"
   }
  },
  "sfx": {
