@@ -20642,6 +20642,144 @@
    },
    "img": "assets/units/OD_vbbe_rose_b.png",
    "portrait": "assets/portrait/OD_vbbe_rose_b.png"
+  },
+  "OD_vbdm_yukimibota": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_yukimibota.png",
+    "cw": 22,
+    "ch": 17,
+    "refW": 19,
+    "refH": 17,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_yukimibota.png",
+   "portrait": "assets/portrait/OD_vbdm_yukimibota.png"
+  },
+  "OD_vbdm_kokabuteri": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_kokabuteri.png",
+    "cw": 48,
+    "ch": 40,
+    "refW": 41,
+    "refH": 40,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_kokabuteri.png",
+   "portrait": "assets/portrait/OD_vbdm_kokabuteri.png"
+  },
+  "OD_vbbe_houou": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_houou.png",
+    "cw": 86,
+    "ch": 53,
+    "refW": 62,
+    "refH": 48,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_houou.png",
+   "portrait": "assets/portrait/OD_vbbe_houou.png"
+  },
+  "OD_vbbe_heraklekabuteri": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_heraklekabuteri.png",
+    "cw": 68,
+    "ch": 54,
+    "refW": 64,
+    "refH": 54,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_heraklekabuteri.png",
+   "portrait": "assets/portrait/OD_vbbe_heraklekabuteri.png"
+  },
+  "OD_dvc_kiwi": {
+   "anim": {
+    "src": "assets/anim/OD_dvc_kiwi.png",
+    "cw": 54,
+    "ch": 51,
+    "refW": 43,
+    "refH": 51,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_dvc_kiwi.png",
+   "portrait": "assets/portrait/OD_dvc_kiwi.png"
+  },
+  "OD_vbdm_galgo": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_galgo.png",
+    "cw": 64,
+    "ch": 44,
+    "refW": 62,
+    "refH": 43,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_galgo.png",
+   "portrait": "assets/portrait/OD_vbdm_galgo.png"
   }
  },
  "sfx": {
