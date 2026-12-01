@@ -20577,6 +20577,48 @@
    "portrait": "assets/portrait/WM_SeitenGokuwmon.webp",
    "hd": 3,
    "base": 90
+  },
+  "WM_Pucchiemon": {
+   "img": "assets/units/WM_Pucchiemon.webp",
+   "portrait": "assets/portrait/WM_Pucchiemon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Kangarumon": {
+   "img": "assets/units/WM_Kangarumon.webp",
+   "portrait": "assets/portrait/WM_Kangarumon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Tocanmon": {
+   "img": "assets/units/WM_Tocanmon.webp",
+   "portrait": "assets/portrait/WM_Tocanmon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Opossummon": {
+   "img": "assets/units/WM_Opossummon.webp",
+   "portrait": "assets/portrait/WM_Opossummon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Chamelemon": {
+   "img": "assets/units/WM_Chamelemon.webp",
+   "portrait": "assets/portrait/WM_Chamelemon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Prairiemon": {
+   "img": "assets/units/WM_Prairiemon.webp",
+   "portrait": "assets/portrait/WM_Prairiemon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_PucchiemonGreen": {
+   "img": "assets/units/WM_PucchiemonGreen.webp",
+   "portrait": "assets/portrait/WM_PucchiemonGreen.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
