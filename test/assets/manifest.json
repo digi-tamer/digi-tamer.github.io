@@ -21608,6 +21608,834 @@
    },
    "img": "assets/units/OD_vbdm_hexeblau.png",
    "portrait": "assets/portrait/OD_vbdm_hexeblau.png"
+  },
+  "OD_vbdm_poko": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_poko.png",
+    "cw": 38,
+    "ch": 23,
+    "refW": 30,
+    "refH": 23,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_poko.png",
+   "portrait": "assets/portrait/OD_vbdm_poko.png"
+  },
+  "OD_dvc_picodevi": {
+   "anim": {
+    "src": "assets/anim/OD_dvc_picodevi.png",
+    "cw": 64,
+    "ch": 37,
+    "refW": 58,
+    "refH": 37,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_dvc_picodevi.png",
+   "portrait": "assets/portrait/OD_dvc_picodevi.png"
+  },
+  "OD_dvc_redvegi": {
+   "anim": {
+    "src": "assets/anim/OD_dvc_redvegi.png",
+    "cw": 66,
+    "ch": 53,
+    "refW": 58,
+    "refH": 53,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_dvc_redvegi.png",
+   "portrait": "assets/portrait/OD_dvc_redvegi.png"
+  },
+  "OD_vbdm_piccolo": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_piccolo.png",
+    "cw": 72,
+    "ch": 55,
+    "refW": 58,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_piccolo.png",
+   "portrait": "assets/portrait/OD_vbdm_piccolo.png"
+  },
+  "OD_dvc_tonosamageko": {
+   "anim": {
+    "src": "assets/anim/OD_dvc_tonosamageko.png",
+    "cw": 64,
+    "ch": 56,
+    "refW": 60,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_dvc_tonosamageko.png",
+   "portrait": "assets/portrait/OD_dvc_tonosamageko.png"
+  },
+  "OD_vbbe_hippogriffo": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_hippogriffo.png",
+    "cw": 68,
+    "ch": 54,
+    "refW": 62,
+    "refH": 54,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_hippogriffo.png",
+   "portrait": "assets/portrait/OD_vbbe_hippogriffo.png"
+  },
+  "OD_dvc_jyurei": {
+   "anim": {
+    "src": "assets/anim/OD_dvc_jyurei.png",
+    "cw": 62,
+    "ch": 56,
+    "refW": 55,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_dvc_jyurei.png",
+   "portrait": "assets/portrait/OD_dvc_jyurei.png"
+  },
+  "OD_vbbe_pyoco": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_pyoco.png",
+    "cw": 26,
+    "ch": 24,
+    "refW": 21,
+    "refH": 24,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_pyoco.png",
+   "portrait": "assets/portrait/OD_vbbe_pyoco.png"
+  },
+  "OD_vbdm_puka": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_puka.png",
+    "cw": 24,
+    "ch": 24,
+    "refW": 22,
+    "refH": 24,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_puka.png",
+   "portrait": "assets/portrait/OD_vbdm_puka.png"
+  },
+  "OD_vbbe_piyo": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_piyo.png",
+    "cw": 44,
+    "ch": 40,
+    "refW": 35,
+    "refH": 40,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_piyo.png",
+   "portrait": "assets/portrait/OD_vbbe_piyo.png"
+  },
+  "OD_d3c_plot": {
+   "anim": {
+    "src": "assets/anim/OD_d3c_plot.png",
+    "cw": 32,
+    "ch": 27,
+    "refW": 25,
+    "refH": 27,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_d3c_plot.png",
+   "portrait": "assets/portrait/OD_d3c_plot.png"
+  },
+  "OD_vbbe_tail": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_tail.png",
+    "cw": 54,
+    "ch": 38,
+    "refW": 46,
+    "refH": 38,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_tail.png",
+   "portrait": "assets/portrait/OD_vbbe_tail.png"
+  },
+  "OD_vbdm_metalgrey_va": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_metalgrey_va.png",
+    "cw": 66,
+    "ch": 48,
+    "refW": 57,
+    "refH": 48,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_metalgrey_va.png",
+   "portrait": "assets/portrait/OD_vbdm_metalgrey_va.png"
+  },
+  "OD_vbbe_atlurkabuteri_r": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_atlurkabuteri_r.png",
+    "cw": 66,
+    "ch": 55,
+    "refW": 62,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_atlurkabuteri_r.png",
+   "portrait": "assets/portrait/OD_vbbe_atlurkabuteri_r.png"
+  },
+  "OD_vbdm_lili": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_lili.png",
+    "cw": 56,
+    "ch": 55,
+    "refW": 47,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_lili.png",
+   "portrait": "assets/portrait/OD_vbdm_lili.png"
+  },
+  "OD_vbbe_holyange": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_holyange.png",
+    "cw": 72,
+    "ch": 56,
+    "refW": 64,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_holyange.png",
+   "portrait": "assets/portrait/OD_vbbe_holyange.png"
+  },
+  "OD_vbbe_holydra": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_holydra.png",
+    "cw": 64,
+    "ch": 54,
+    "refW": 59,
+    "refH": 54,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_holydra.png",
+   "portrait": "assets/portrait/OD_vbbe_holydra.png"
+  },
+  "OD_vbdm_tyrano": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_tyrano.png",
+    "cw": 60,
+    "ch": 48,
+    "refW": 52,
+    "refH": 48,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_tyrano.png",
+   "portrait": "assets/portrait/OD_vbdm_tyrano.png"
+  },
+  "OD_vbdm_mugendra": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_mugendra.png",
+    "cw": 62,
+    "ch": 56,
+    "refW": 58,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_mugendra.png",
+   "portrait": "assets/portrait/OD_vbdm_mugendra.png"
+  },
+  "OD_vbdm_vamde": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_vamde.png",
+    "cw": 62,
+    "ch": 54,
+    "refW": 54,
+    "refH": 54,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_vamde.png",
+   "portrait": "assets/portrait/OD_vbdm_vamde.png"
+  },
+  "OD_vbdm_pie": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_pie.png",
+    "cw": 58,
+    "ch": 54,
+    "refW": 55,
+    "refH": 54,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_pie.png",
+   "portrait": "assets/portrait/OD_vbdm_pie.png"
+  },
+  "OD_vbdm_yukidaru": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_yukidaru.png",
+    "cw": 62,
+    "ch": 56,
+    "refW": 58,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_yukidaru.png",
+   "portrait": "assets/portrait/OD_vbdm_yukidaru.png"
+  },
+  "OD_dvc_gerbe": {
+   "anim": {
+    "src": "assets/anim/OD_dvc_gerbe.png",
+    "cw": 64,
+    "ch": 56,
+    "refW": 52,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_dvc_gerbe.png",
+   "portrait": "assets/portrait/OD_dvc_gerbe.png"
+  },
+  "OD_dvc_pinochi": {
+   "anim": {
+    "src": "assets/anim/OD_dvc_pinochi.png",
+    "cw": 66,
+    "ch": 56,
+    "refW": 55,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_dvc_pinochi.png",
+   "portrait": "assets/portrait/OD_dvc_pinochi.png"
+  },
+  "OD_vbbe_armadi": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_armadi.png",
+    "cw": 52,
+    "ch": 28,
+    "refW": 48,
+    "refH": 28,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_armadi.png",
+   "portrait": "assets/portrait/OD_vbbe_armadi.png"
+  },
+  "OD_vbbe_armage": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_armage.png",
+    "cw": 64,
+    "ch": 37,
+    "refW": 60,
+    "refH": 37,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_armage.png",
+   "portrait": "assets/portrait/OD_vbbe_armage.png"
+  },
+  "OD_vbdm_xv": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_xv.png",
+    "cw": 64,
+    "ch": 48,
+    "refW": 52,
+    "refH": 48,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_xv.png",
+   "portrait": "assets/portrait/OD_vbdm_xv.png"
+  },
+  "OD_vbdm_fladra": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_fladra.png",
+    "cw": 54,
+    "ch": 48,
+    "refW": 46,
+    "refH": 48,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_fladra.png",
+   "portrait": "assets/portrait/OD_vbdm_fladra.png"
+  },
+  "OD_vbdm_duke": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_duke.png",
+    "cw": 64,
+    "ch": 56,
+    "refW": 60,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_duke.png",
+   "portrait": "assets/portrait/OD_vbdm_duke.png"
+  },
+  "OD_vbdm_grow": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_grow.png",
+    "cw": 60,
+    "ch": 54,
+    "refW": 56,
+    "refH": 54,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_grow.png",
+   "portrait": "assets/portrait/OD_vbdm_grow.png"
+  },
+  "OD_vbbe_hols": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_hols.png",
+    "cw": 62,
+    "ch": 40,
+    "refW": 56,
+    "refH": 40,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_hols.png",
+   "portrait": "assets/portrait/OD_vbbe_hols.png"
+  },
+  "OD_vbdm_mam": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_mam.png",
+    "cw": 68,
+    "ch": 56,
+    "refW": 63,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_mam.png",
+   "portrait": "assets/portrait/OD_vbdm_mam.png"
+  },
+  "OD_vbdm_saintgalgo": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_saintgalgo.png",
+    "cw": 52,
+    "ch": 55,
+    "refW": 50,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_saintgalgo.png",
+   "portrait": "assets/portrait/OD_vbdm_saintgalgo.png"
+  },
+  "OD_vbbe_pegas": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_pegas.png",
+    "cw": 60,
+    "ch": 48,
+    "refW": 54,
+    "refH": 48,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_pegas.png",
+   "portrait": "assets/portrait/OD_vbbe_pegas.png"
+  },
+  "OD_vbdm_pump": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_pump.png",
+    "cw": 42,
+    "ch": 49,
+    "refW": 40,
+    "refH": 49,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_pump.png",
+   "portrait": "assets/portrait/OD_vbdm_pump.png"
+  },
+  "OD_vbdm_v": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_v.png",
+    "cw": 48,
+    "ch": 40,
+    "refW": 40,
+    "refH": 40,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_v.png",
+   "portrait": "assets/portrait/OD_vbdm_v.png"
   }
  },
  "sfx": {
