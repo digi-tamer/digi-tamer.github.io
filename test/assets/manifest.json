@@ -23503,6 +23503,18 @@
    "img": "assets/units/WM_DarknessBagramon.webp",
    "portrait": "assets/portrait/WM_DarknessBagramon.webp",
    "hd": 3
+  },
+  "WM_MoonMillenniumon": {
+   "base": 90,
+   "img": "assets/units/WM_MoonMillenniumon.webp",
+   "portrait": "assets/portrait/WM_MoonMillenniumon.webp",
+   "hd": 3
+  },
+  "WM_ZeedMillenniumon": {
+   "base": 90,
+   "img": "assets/units/WM_ZeedMillenniumon.webp",
+   "portrait": "assets/portrait/WM_ZeedMillenniumon.webp",
+   "hd": 3
   }
  },
  "sfx": {
