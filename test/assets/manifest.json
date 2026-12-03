@@ -23491,6 +23491,18 @@
    },
    "img": "assets/units/OD_dvc_mechanori.png",
    "portrait": "assets/portrait/OD_dvc_mechanori.png"
+  },
+  "WM_DeadlyAxemon": {
+   "base": 68,
+   "img": "assets/units/WM_DeadlyAxemon.webp",
+   "portrait": "assets/portrait/WM_DeadlyAxemon.webp",
+   "hd": 3
+  },
+  "WM_DarknessBagramon": {
+   "base": 90,
+   "img": "assets/units/WM_DarknessBagramon.webp",
+   "portrait": "assets/portrait/WM_DarknessBagramon.webp",
+   "hd": 3
   }
  },
  "sfx": {
