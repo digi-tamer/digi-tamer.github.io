@@ -23515,6 +23515,126 @@
    "img": "assets/units/WM_ZeedMillenniumon.webp",
    "portrait": "assets/portrait/WM_ZeedMillenniumon.webp",
    "hd": 3
+  },
+  "WM_Shoutmon": {
+   "base": 54,
+   "img": "assets/units/WM_Shoutmon.webp",
+   "portrait": "assets/portrait/WM_Shoutmon.webp",
+   "hd": 3
+  },
+  "WM_Sparrowmon": {
+   "base": 54,
+   "img": "assets/units/WM_Sparrowmon.webp",
+   "portrait": "assets/portrait/WM_Sparrowmon.webp",
+   "hd": 3
+  },
+  "WM_Gumdramon": {
+   "base": 54,
+   "img": "assets/units/WM_Gumdramon.webp",
+   "portrait": "assets/portrait/WM_Gumdramon.webp",
+   "hd": 3
+  },
+  "WM_Damemon": {
+   "base": 68,
+   "img": "assets/units/WM_Damemon.webp",
+   "portrait": "assets/portrait/WM_Damemon.webp",
+   "hd": 3
+  },
+  "WM_Tuwarmon": {
+   "base": 68,
+   "img": "assets/units/WM_Tuwarmon.webp",
+   "portrait": "assets/portrait/WM_Tuwarmon.webp",
+   "hd": 3
+  },
+  "WM_ZekeGreymon": {
+   "base": 90,
+   "img": "assets/units/WM_ZekeGreymon.webp",
+   "portrait": "assets/portrait/WM_ZekeGreymon.webp",
+   "hd": 3
+  },
+  "WM_Gammamon": {
+   "base": 54,
+   "img": "assets/units/WM_Gammamon.webp",
+   "portrait": "assets/portrait/WM_Gammamon.webp",
+   "hd": 3
+  },
+  "WM_Jellymon": {
+   "base": 54,
+   "img": "assets/units/WM_Jellymon.webp",
+   "portrait": "assets/portrait/WM_Jellymon.webp",
+   "hd": 3
+  },
+  "WM_Angoramon": {
+   "base": 54,
+   "img": "assets/units/WM_Angoramon.webp",
+   "portrait": "assets/portrait/WM_Angoramon.webp",
+   "hd": 3
+  },
+  "WM_BetelGammamon": {
+   "base": 68,
+   "img": "assets/units/WM_BetelGammamon.webp",
+   "portrait": "assets/portrait/WM_BetelGammamon.webp",
+   "hd": 3
+  },
+  "WM_GulusGammamon": {
+   "base": 68,
+   "img": "assets/units/WM_GulusGammamon.webp",
+   "portrait": "assets/portrait/WM_GulusGammamon.webp",
+   "hd": 3
+  },
+  "WM_TeslaJellymon": {
+   "base": 68,
+   "img": "assets/units/WM_TeslaJellymon.webp",
+   "portrait": "assets/portrait/WM_TeslaJellymon.webp",
+   "hd": 3
+  },
+  "WM_SymbareAngoramon": {
+   "base": 68,
+   "img": "assets/units/WM_SymbareAngoramon.webp",
+   "portrait": "assets/portrait/WM_SymbareAngoramon.webp",
+   "hd": 3
+  },
+  "WM_Canoweissmon": {
+   "base": 82,
+   "img": "assets/units/WM_Canoweissmon.webp",
+   "portrait": "assets/portrait/WM_Canoweissmon.webp",
+   "hd": 3
+  },
+  "WM_Regulusmon": {
+   "base": 82,
+   "img": "assets/units/WM_Regulusmon.webp",
+   "portrait": "assets/portrait/WM_Regulusmon.webp",
+   "hd": 3
+  },
+  "WM_Thetismon": {
+   "base": 82,
+   "img": "assets/units/WM_Thetismon.webp",
+   "portrait": "assets/portrait/WM_Thetismon.webp",
+   "hd": 3
+  },
+  "WM_Lamortmon": {
+   "base": 82,
+   "img": "assets/units/WM_Lamortmon.webp",
+   "portrait": "assets/portrait/WM_Lamortmon.webp",
+   "hd": 3
+  },
+  "WM_Siriusmon": {
+   "base": 90,
+   "img": "assets/units/WM_Siriusmon.webp",
+   "portrait": "assets/portrait/WM_Siriusmon.webp",
+   "hd": 3
+  },
+  "WM_Amphimon": {
+   "base": 90,
+   "img": "assets/units/WM_Amphimon.webp",
+   "portrait": "assets/portrait/WM_Amphimon.webp",
+   "hd": 3
+  },
+  "WM_Diarbbitmon": {
+   "base": 90,
+   "img": "assets/units/WM_Diarbbitmon.webp",
+   "portrait": "assets/portrait/WM_Diarbbitmon.webp",
+   "hd": 3
   }
  },
  "sfx": {
