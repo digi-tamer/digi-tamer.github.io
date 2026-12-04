@@ -24049,6 +24049,134 @@
    },
    "img": "assets/units/OD_vbdm_thetis.png",
    "portrait": "assets/portrait/OD_vbdm_thetis.png"
+  },
+  "WM_Gatchmon": {
+   "img": "assets/units/WM_Gatchmon.png",
+   "portrait": "assets/portrait/WM_Gatchmon.png"
+  },
+  "WM_NavimonAppmon": {
+   "img": "assets/units/WM_NavimonAppmon.png",
+   "portrait": "assets/portrait/WM_NavimonAppmon.png"
+  },
+  "WM_Tubumon": {
+   "img": "assets/units/WM_Tubumon.png",
+   "portrait": "assets/portrait/WM_Tubumon.png"
+  },
+  "WM_Dokamon": {
+   "img": "assets/units/WM_Dokamon.png",
+   "portrait": "assets/portrait/WM_Dokamon.png"
+  },
+  "WM_Perorimon": {
+   "img": "assets/units/WM_Perorimon.png",
+   "portrait": "assets/portrait/WM_Perorimon.png"
+  },
+  "WM_Musclemon": {
+   "img": "assets/units/WM_Musclemon.png",
+   "portrait": "assets/portrait/WM_Musclemon.png"
+  },
+  "WM_Musimon": {
+   "img": "assets/units/WM_Musimon.png",
+   "portrait": "assets/portrait/WM_Musimon.png"
+  },
+  "WM_Recomon": {
+   "img": "assets/units/WM_Recomon.png",
+   "portrait": "assets/portrait/WM_Recomon.png"
+  },
+  "WM_MCmon": {
+   "img": "assets/units/WM_MCmon.png",
+   "portrait": "assets/portrait/WM_MCmon.png"
+  },
+  "WM_Hackmon": {
+   "img": "assets/units/WM_Hackmon.png",
+   "portrait": "assets/portrait/WM_Hackmon.png"
+  },
+  "WM_Protecmon": {
+   "img": "assets/units/WM_Protecmon.png",
+   "portrait": "assets/portrait/WM_Protecmon.png"
+  },
+  "WM_Pipomon": {
+   "img": "assets/units/WM_Pipomon.png",
+   "portrait": "assets/portrait/WM_Pipomon.png"
+  },
+  "WM_DoGatchmon": {
+   "img": "assets/units/WM_DoGatchmon.png",
+   "portrait": "assets/portrait/WM_DoGatchmon.png"
+  },
+  "WM_Dosukomon": {
+   "img": "assets/units/WM_Dosukomon.png",
+   "portrait": "assets/portrait/WM_Dosukomon.png"
+  },
+  "WM_Mediamon": {
+   "img": "assets/units/WM_Mediamon.png",
+   "portrait": "assets/portrait/WM_Mediamon.png"
+  },
+  "WM_Raidramon": {
+   "img": "assets/units/WM_Raidramon.png",
+   "portrait": "assets/portrait/WM_Raidramon.png"
+  },
+  "WM_Timemon": {
+   "img": "assets/units/WM_Timemon.png",
+   "portrait": "assets/portrait/WM_Timemon.png"
+  },
+  "WM_Coachmon": {
+   "img": "assets/units/WM_Coachmon.png",
+   "portrait": "assets/portrait/WM_Coachmon.png"
+  },
+  "WM_Dreammon": {
+   "img": "assets/units/WM_Dreammon.png",
+   "portrait": "assets/portrait/WM_Dreammon.png"
+  },
+  "WM_Dezipmon": {
+   "img": "assets/units/WM_Dezipmon.png",
+   "portrait": "assets/portrait/WM_Dezipmon.png"
+  },
+  "WM_Globemon": {
+   "img": "assets/units/WM_Globemon.png",
+   "portrait": "assets/portrait/WM_Globemon.png"
+  },
+  "WM_Oujamon": {
+   "img": "assets/units/WM_Oujamon.png",
+   "portrait": "assets/portrait/WM_Oujamon.png"
+  },
+  "WM_Entermon": {
+   "img": "assets/units/WM_Entermon.png",
+   "portrait": "assets/portrait/WM_Entermon.png"
+  },
+  "WM_Revivemon": {
+   "img": "assets/units/WM_Revivemon.png",
+   "portrait": "assets/portrait/WM_Revivemon.png"
+  },
+  "WM_Charismon": {
+   "img": "assets/units/WM_Charismon.png",
+   "portrait": "assets/portrait/WM_Charismon.png"
+  },
+  "WM_Beautymon": {
+   "img": "assets/units/WM_Beautymon.png",
+   "portrait": "assets/portrait/WM_Beautymon.png"
+  },
+  "WM_Fakemon": {
+   "img": "assets/units/WM_Fakemon.png",
+   "portrait": "assets/portrait/WM_Fakemon.png"
+  },
+  "WM_Biomon": {
+   "img": "assets/units/WM_Biomon.png",
+   "portrait": "assets/portrait/WM_Biomon.png"
+  },
+  "WM_GaiamonAppmon": {
+   "img": "assets/units/WM_GaiamonAppmon.png",
+   "portrait": "assets/portrait/WM_GaiamonAppmon.png"
+  },
+  "WM_Poseidomon": {
+   "img": "assets/units/WM_Poseidomon.png",
+   "portrait": "assets/portrait/WM_Poseidomon.png"
+  },
+  "WM_Uranusmon": {
+   "img": "assets/units/WM_Uranusmon.png",
+   "portrait": "assets/portrait/WM_Uranusmon.png"
+  },
+  "WM_Hadesmon": {
+   "img": "assets/units/WM_Hadesmon.png",
+   "portrait": "assets/portrait/WM_Hadesmon.png"
   }
  },
  "sfx": {
