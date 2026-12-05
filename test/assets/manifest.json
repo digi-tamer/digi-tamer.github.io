@@ -24434,6 +24434,10 @@
   "WM_CraniummonEnbarrmon": {
    "img": "assets/units/WM_CraniummonEnbarrmon.png",
    "portrait": "assets/portrait/WM_CraniummonEnbarrmon.png"
+  },
+  "WM_OgudomonXAntibody": {
+   "img": "assets/units/WM_OgudomonXAntibody.png",
+   "portrait": "assets/portrait/WM_OgudomonXAntibody.png"
   }
  },
  "sfx": {
