@@ -24375,6 +24375,29 @@
    },
    "img": "assets/units/ShineGreymonRuin_dot.png",
    "portrait": "assets/portrait/ShineGreymonRuin_dot.png"
+  },
+  "OD_vbbe_shout_x7": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_shout_x7.png",
+    "cw": 66,
+    "ch": 52,
+    "refW": 62,
+    "refH": 52,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_shout_x7.png",
+   "portrait": "assets/portrait/OD_vbbe_shout_x7.png"
   }
  },
  "sfx": {
