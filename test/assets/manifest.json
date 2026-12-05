@@ -24398,6 +24398,42 @@
    },
    "img": "assets/units/OD_vbbe_shout_x7.png",
    "portrait": "assets/portrait/OD_vbbe_shout_x7.png"
+  },
+  "WM_OmegamonXAntibody": {
+   "img": "assets/units/WM_OmegamonXAntibody.png",
+   "portrait": "assets/portrait/WM_OmegamonXAntibody.png"
+  },
+  "WM_UlforceVdramonXAntibody": {
+   "img": "assets/units/WM_UlforceVdramonXAntibody.png",
+   "portrait": "assets/portrait/WM_UlforceVdramonXAntibody.png"
+  },
+  "WM_SleipmonXAntibody": {
+   "img": "assets/units/WM_SleipmonXAntibody.png",
+   "portrait": "assets/portrait/WM_SleipmonXAntibody.png"
+  },
+  "WM_ExamonXAntibody": {
+   "img": "assets/units/WM_ExamonXAntibody.png",
+   "portrait": "assets/portrait/WM_ExamonXAntibody.png"
+  },
+  "WM_GankoomonXAntibody": {
+   "img": "assets/units/WM_GankoomonXAntibody.png",
+   "portrait": "assets/portrait/WM_GankoomonXAntibody.png"
+  },
+  "WM_JESmonXAntibody": {
+   "img": "assets/units/WM_JESmonXAntibody.png",
+   "portrait": "assets/portrait/WM_JESmonXAntibody.png"
+  },
+  "WM_JESmonGX": {
+   "img": "assets/units/WM_JESmonGX.png",
+   "portrait": "assets/portrait/WM_JESmonGX.png"
+  },
+  "WM_Enbarrmon": {
+   "img": "assets/units/WM_Enbarrmon.png",
+   "portrait": "assets/portrait/WM_Enbarrmon.png"
+  },
+  "WM_CraniummonEnbarrmon": {
+   "img": "assets/units/WM_CraniummonEnbarrmon.png",
+   "portrait": "assets/portrait/WM_CraniummonEnbarrmon.png"
   }
  },
  "sfx": {
