@@ -21020,6 +21020,29 @@
   "WM_ApollomonWhispered": {
    "img": "assets/units/WM_ApollomonWhispered.png",
    "portrait": "assets/portrait/WM_ApollomonWhispered.png"
+  },
+  "OD_vbdm_bom": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_bom.png",
+    "cw": 36,
+    "ch": 24,
+    "refW": 23,
+    "refH": 24,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_bom.png",
+   "portrait": "assets/portrait/OD_vbdm_bom.png"
   }
  },
  "sfx": {
