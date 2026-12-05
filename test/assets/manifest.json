@@ -20780,6 +20780,246 @@
    },
    "img": "assets/units/OD_vbdm_galgo.png",
    "portrait": "assets/portrait/OD_vbdm_galgo.png"
+  },
+  "OD_vbbe_commandra": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_commandra.png",
+    "cw": 46,
+    "ch": 40,
+    "refW": 39,
+    "refH": 40,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_commandra.png",
+   "portrait": "assets/portrait/OD_vbbe_commandra.png"
+  },
+  "OD_vbbe_sealsdra": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_sealsdra.png",
+    "cw": 56,
+    "ch": 44,
+    "refW": 51,
+    "refH": 44,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_sealsdra.png",
+   "portrait": "assets/portrait/OD_vbbe_sealsdra.png"
+  },
+  "OD_vbbe_hicommandra": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_hicommandra.png",
+    "cw": 70,
+    "ch": 54,
+    "refW": 59,
+    "refH": 54,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_hicommandra.png",
+   "portrait": "assets/portrait/OD_vbbe_hicommandra.png"
+  },
+  "OD_vbbe_cargodra": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_cargodra.png",
+    "cw": 84,
+    "ch": 49,
+    "refW": 64,
+    "refH": 49,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_cargodra.png",
+   "portrait": "assets/portrait/OD_vbbe_cargodra.png"
+  },
+  "OD_vbbe_brigadra": {
+   "anim": {
+    "src": "assets/anim/OD_vbbe_brigadra.png",
+    "cw": 68,
+    "ch": 56,
+    "refW": 64,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_brigadra.png",
+   "portrait": "assets/portrait/OD_vbbe_brigadra.png"
+  },
+  "OD_vbdm_aegisdra": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_aegisdra.png",
+    "cw": 68,
+    "ch": 55,
+    "refW": 63,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_aegisdra.png",
+   "portrait": "assets/portrait/OD_vbdm_aegisdra.png"
+  },
+  "OD_vbdm_neovamde": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_neovamde.png",
+    "cw": 56,
+    "ch": 55,
+    "refW": 54,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_neovamde.png",
+   "portrait": "assets/portrait/OD_vbdm_neovamde.png"
+  },
+  "OD_vbdm_oleg": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_oleg.png",
+    "cw": 70,
+    "ch": 55,
+    "refW": 60,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_oleg.png",
+   "portrait": "assets/portrait/OD_vbdm_oleg.png"
+  },
+  "OD_vbdm_splash": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_splash.png",
+    "cw": 48,
+    "ch": 56,
+    "refW": 44,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_splash.png",
+   "portrait": "assets/portrait/OD_vbdm_splash.png"
+  },
+  "OD_vbdm_zamiel": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_zamiel.png",
+    "cw": 66,
+    "ch": 55,
+    "refW": 63,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_zamiel.png",
+   "portrait": "assets/portrait/OD_vbdm_zamiel.png"
+  },
+  "WM_Invisimon": {
+   "img": "assets/units/WM_Invisimon.webp",
+   "portrait": "assets/portrait/WM_Invisimon.webp",
+   "hd": 3,
+   "base": 90
+  },
+  "WM_ApollomonWhispered": {
+   "img": "assets/units/WM_ApollomonWhispered.png",
+   "portrait": "assets/portrait/WM_ApollomonWhispered.png"
   }
  },
  "sfx": {
