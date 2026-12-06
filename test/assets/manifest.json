@@ -24438,6 +24438,14 @@
   "WM_OgudomonXAntibody": {
    "img": "assets/units/WM_OgudomonXAntibody.png",
    "portrait": "assets/portrait/WM_OgudomonXAntibody.png"
+  },
+  "WM_Blimpmon": {
+   "img": "assets/units/WM_Blimpmon.png",
+   "portrait": "assets/portrait/WM_Blimpmon.png"
+  },
+  "WM_MasterBlimpmon": {
+   "img": "assets/units/WM_MasterBlimpmon.png",
+   "portrait": "assets/portrait/WM_MasterBlimpmon.png"
   }
  },
  "sfx": {
