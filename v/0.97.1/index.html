@@ -16,8 +16,8 @@
     <link rel="icon" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>디지 테이머 · 랜덤 디펜스</title>
-    <script type="module" crossorigin src="v/0.95.6/assets/index-sQkhCd22.js"></script>
-    <link rel="stylesheet" crossorigin href="v/0.95.6/assets/index-CB_BIpgY.css">
+    <script type="module" crossorigin src="v/0.97.1/assets/index-afOKZAC-.js"></script>
+    <link rel="stylesheet" crossorigin href="v/0.97.1/assets/index-DlcXtBrp.css">
   </head>
   <body>
     <!-- 450×800 세로 고정 무대: 창 크기에 맞춰 통째로 확대/축소 -->
@@ -30,8 +30,8 @@
       <div class="pill" id="pill-round"><span id="stage-info"></span></div>
       <div class="pill" id="pill-enemy" title="내 필드 적 수 / 패배 한도"><div class="pe-t"><span id="enemy-count"></span><span id="wave"></span></div><div class="gb"><i id="enemy-bar"></i></div></div>
       <div class="pill" id="pill-res">
-        <span class="r" id="res-wisps" title="데이터 (라운드마다 3개)"><img class="ico pxi" src="assets/img/res_data.png" alt=""><b id="wisps"></b></span>
-        <span class="r" id="res-ult" title="궁극체 데이터 (가운데 「궁극체 소환」)" hidden><img class="ico pxi" src="assets/img/res_ult.png" alt=""><b id="ult-n"></b></span>
+        <span class="r" id="res-wisps" title="라운드마다 지급되는 데이터입니다."><img class="ico pxi" src="assets/img/res_data.png" alt=""><b id="wisps"></b></span>
+        <span class="r" id="res-ult" title="가운데 「궁극체 소환」에 사용하는 궁극체 데이터입니다." hidden><img class="ico pxi" src="assets/img/res_ult.png" alt=""><b id="ult-n"></b></span>
         <span class="r" title="목재"><img class="ico pxi" id="wood-ico" alt=""><b id="wood"></b></span>
         <span class="r" title="골드"><img class="ico pxi" src="assets/img/res_gold.png" alt=""><b id="gold"></b></span>
       </div>
@@ -72,7 +72,7 @@
       <div id="rs-list"></div>
       <div id="rs-send"><div class="rs-send-h"><span id="rs-send-n">디지몬을 골라서 보내기 (＋로 여러 종류)</span></div>
         <div class="rs-send-b"><button data-to="lane" title="내 라인으로">🌿<small>라인</small></button><button data-to="story" title="스토리 보스 구역">📖<small>스토리</small></button><button data-to="boss" title="파일섬 보스 구역">👑<small>섬보스</small></button><button data-to="pouch" title="대기석으로 보냅니다. 싸우지 않고 조합 재료로만 사용합니다.">💤<small>대기</small></button><button data-sell class="sell" title="고른 디지몬을 모두 판매합니다. 한 번 더 누르면 확정됩니다.">💰<small>판매</small></button></div></div>
-      <div class="rs-foot"><button id="rs-boss" class="btn pink small">⚔ 보스 집중</button><button id="rs-raid" class="btn small" title="라인을 지킬 화력은 남기고, 남는 디지몬을 섬 보스(없으면 스토리 보스)에게 보냅니다.">🏝 공격대</button></div>
+      <div class="rs-foot"><button id="rs-boss" class="btn pink small">⚔ 보스 집중</button><button id="rs-raid" class="btn small" title="라인을 지킬 화력은 남기고, 남는 디지몬을 섬 보스에게 보냅니다. 섬 보스가 없으면 스토리 보스에게 보냅니다.">🏝 공격대</button></div>
       <div id="rs-pouch" class="rs-foot" hidden><button id="rs-pack" class="btn navy small" title="이 등급 디지몬을 모두 주머니에 담습니다. 섬에 간 디지몬은 제외됩니다.">📥 일괄 담기</button><button id="rs-unpack" class="btn small" title="주머니에 담은 이 등급 디지몬을 모두 대기석으로 보냅니다.">💤 모두 대기석</button><button data-sell class="btn small rs-sell-all" title="고른 디지몬을 모두 판매합니다. 한 번 더 누르면 확정됩니다.">💰 판매</button></div>
     </section>
     <!-- 도박 · 강화 시트 -->
@@ -92,7 +92,7 @@
       <!-- 가로 · 함께하기: 플레이어 라인 버튼 (위쪽 탭 줄 대신 사이드바에) -->
       <div id="side-players" hidden></div>
       <div id="dock">
-        <button class="db" id="dk-gamble"><span class="ic">🎲</span>도박</button>
+        <button class="db" id="dk-gamble"><span class="ic">🎲</span>교환소</button>
         <button class="db" id="dk-upgrade"><span class="ic">⚔️</span>강화<small id="dk-upg-lv"></small></button>
         <button id="dk-summon"><img data-img="digivice" alt=""><span id="dk-summon-l">소환</span><small id="dk-wisps"></small></button>
         <button class="db" id="btn-book"><img class="ico" data-img="book" alt="">조합표</button>
@@ -124,7 +124,7 @@
       </div>
     </div>
 
-    <div id="pause" class="overlay"><div class="panel"><h1>메뉴</h1><p class="dim" id="pause-sub">일시정지 중 · P 키로 계속</p>
+    <div id="pause" class="overlay"><div class="panel"><h1>메뉴</h1><p class="dim" id="pause-sub">일시정지 중입니다. P 키를 누르면 계속합니다.</p>
       <div class="vol-rows"><section class="set-grp set-snd"><h4 class="set-gh">소리</h4><div class="vol-row"><span>배경음</span><button type="button" class="vol-mute" id="vol-bgm-m" title="음소거"></button><input id="vol-bgm" type="range" min="0" max="100" step="5" aria-label="배경음"><b id="vol-bgm-v"></b></div>
         <div class="vol-row"><span>효과음</span><button type="button" class="vol-mute" id="vol-sfx-m" title="음소거"></button><input id="vol-sfx" type="range" min="0" max="100" step="5" aria-label="효과음"><b id="vol-sfx-v"></b></div></section>
         <section class="set-grp set-view"><h4 class="set-gh">화면</h4><div class="vol-row orient-row" id="dot-row"><span>디지몬 도트</span><div class="seg orient-seg"><button type="button" data-ds="up">디지몬업</button><button type="button" data-ds="vital">바이탈브레스</button></div></div>
@@ -184,13 +184,21 @@
           </div>
           <div id="loading"></div>
           <div class="main-menu">
-            <button id="btn-solo" class="btn gold big" disabled><img data-img="ui_icPlay" alt="">혼자하기</button>
-            <button id="btn-together" class="btn big" disabled><img data-img="ui_icPeople" alt="">함께하기</button>
-            <button id="btn-coop" class="btn green big" disabled><span class="ic-emoji">🤝</span>협동하기</button>
+            <div class="solo-row">
+              <button id="btn-solo" class="btn gold big" disabled><img data-img="ui_icPlay" alt="">혼자하기</button>
+              <button id="btn-daily" class="btn big daily" disabled><span class="ic-emoji">📅</span>데일리런</button>
+            </div>
+            <div class="solo-row">
+              <button id="btn-together" class="btn big" disabled><img data-img="ui_icPeople" alt="">함께하기</button>
+              <button id="btn-coop" class="btn green big" disabled><span class="ic-emoji">🤝</span>협동하기</button>
+            </div>
+            <div class="solo-row">
+              <button id="btn-rank" class="btn gold big"><img data-img="ui_icStar" alt="">랭킹</button>
+              <button id="btn-stats" class="btn big mm-stats"><span class="ic-emoji">📊</span>통계</button>
+            </div>
             <div class="menu-row">
               <button id="btn-shop" class="btn purple"><img data-img="ui_ruby" alt="">유물</button>
               <button id="btn-codex" class="btn green"><span class="ic-emoji">📖</span>도감</button>
-              <button id="btn-rank" class="btn gold"><img data-img="ui_icStar" alt="">랭킹</button>
               <button id="btn-help" class="btn navy"><img data-img="ui_icHelp" alt="">방법</button>
               <button id="btn-settings" class="btn navy" title="설정"><span class="ic-emoji">⚙️</span>설정</button>
             </div>
@@ -198,14 +206,14 @@
             <button id="btn-live" class="btn pink" hidden>본서버로 이동</button>
             <p id="test-hint" class="dim small" hidden>테스트 서버에서는 기록 · 랭킹이 저장되지 않습니다.</p>
           </div>
-          <p id="install-hint" class="dim small" hidden>아이폰/아이패드: Safari 하단 <b>공유</b> 버튼 → <b>홈 화면에 추가</b></p>
+          <p id="install-hint" class="dim small" hidden>아이폰과 아이패드에서는 Safari 하단의 <b>공유</b> 버튼을 누른 뒤 <b>홈 화면에 추가</b>를 선택해 주십시오.</p>
         </div>
       </div>
-      <p class="start-foot">비영리 팬게임 · 원작 맵 디지몬 랜덤 디펜스 R3.11 · 디지몬UP · 바이탈 브레스 · Wikimon<br>디지몬 관련 권리는 원저작권자에게 있습니다 · <button id="btn-credits" class="foot-link">크레딧 ›</button></p>
+      <p class="start-foot">비영리 팬게임 · 원본 맵 디지몬 랜덤 디펜스 R3.11 · 디지몬UP · 바이탈 브레스 · Wikimon<br>디지몬 관련 권리는 원저작권자에게 있습니다 · <button id="btn-credits" class="foot-link">크레딧 ›</button></p>
     </div>
 
     </div>
     </div>
-    <div id="rotate"><div class="phone"></div><div>화면을 <b>세로</b>로 회전</div><small>디지 테이머는 세로 화면 전용</small></div>
+    <div id="rotate"><div class="phone"></div><div>화면을 <b>세로</b>로 회전해 주십시오.</div><small>디지 테이머는 세로 화면 전용입니다.</small></div>
   </body>
 </html>
