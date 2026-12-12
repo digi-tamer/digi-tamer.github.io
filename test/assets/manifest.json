@@ -5200,23 +5200,16 @@
     "refH": 97,
     "idle": [
      0,
-     1,
-     2,
      3,
-     4,
-     5
+     4
     ],
     "move": [
-     6,
-     7,
-     8
+     7
     ],
     "attack": [
      9,
      10,
-     11,
-     12,
-     13
+     12
     ]
    },
    "img": "assets/units/Angewomon.png",
