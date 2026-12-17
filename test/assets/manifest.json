@@ -24498,6 +24498,9 @@
    },
    "img": "assets/units/OD_custom_santaagu.png",
    "portrait": "assets/portrait/OD_custom_santaagu.png"
+  },
+  "SantaGiftBox": {
+   "img": "assets/units/SantaGiftBox.png"
   }
  },
  "sfx": {
