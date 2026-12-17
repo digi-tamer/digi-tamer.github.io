@@ -24466,14 +24466,15 @@
     ]
    },
    "img": "assets/units/SantaAgumon.png",
-   "proj": "assets/fx/anim/Fx_Agumon_Attack_Projectile.png",
-   "hit": "assets/fx/anim/Fx_Agumon_Attack_Projectile_Hit.png",
+   "proj": "assets/fx/anim/SantaGift.png",
+   "hit": "assets/fx/anim/common/dotFreeze.png",
    "sfxHit": "assets/sfx/Agumon_sfxHit.ogg",
    "sfxSkill": "assets/sfx/Agumon_sfxSkill.ogg",
    "portrait": "assets/portrait/SantaAgumon.png",
    "skillIcon": "assets/skillIcon/Agumon.png",
-   "projN": 9,
-   "hitN": 5
+   "projN": 4,
+   "hitN": 6,
+   "projFixed": true
   },
   "OD_custom_santaagu": {
    "anim": {
