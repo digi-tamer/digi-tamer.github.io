@@ -24439,6 +24439,64 @@
   "WM_MasterBlimpmon": {
    "img": "assets/units/WM_MasterBlimpmon.png",
    "portrait": "assets/portrait/WM_MasterBlimpmon.png"
+  },
+  "SantaAgumon": {
+   "anim": {
+    "src": "assets/anim/SantaAgumon.png",
+    "cw": 54,
+    "ch": 61,
+    "refW": 44,
+    "refH": 60,
+    "idle": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "move": [
+     4,
+     5,
+     6
+    ],
+    "attack": [
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "img": "assets/units/SantaAgumon.png",
+   "proj": "assets/fx/anim/Fx_Agumon_Attack_Projectile.png",
+   "hit": "assets/fx/anim/Fx_Agumon_Attack_Projectile_Hit.png",
+   "sfxHit": "assets/sfx/Agumon_sfxHit.ogg",
+   "sfxSkill": "assets/sfx/Agumon_sfxSkill.ogg",
+   "portrait": "assets/portrait/SantaAgumon.png",
+   "skillIcon": "assets/skillIcon/Agumon.png",
+   "projN": 9,
+   "hitN": 5
+  },
+  "OD_custom_santaagu": {
+   "anim": {
+    "src": "assets/anim/OD_custom_santaagu.png",
+    "cw": 50,
+    "ch": 43,
+    "refW": 35,
+    "refH": 43,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_custom_santaagu.png",
+   "portrait": "assets/portrait/OD_custom_santaagu.png"
   }
  },
  "sfx": {
