@@ -24500,6 +24500,38 @@
   },
   "SantaGiftBox": {
    "img": "assets/units/SantaGiftBox.png"
+  },
+  "RosemonBM": {
+   "anim": {
+    "src": "assets/anim/RosemonBM.png",
+    "cw": 106,
+    "ch": 101,
+    "refW": 56,
+    "refH": 80,
+    "idle": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "move": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "attack": [
+     16
+    ]
+   },
+   "img": "assets/units/RosemonBM.png",
+   "hit": "assets/fx/anim/Fx_Rosemon_Attack_Hit.png",
+   "portrait": "assets/portrait/RosemonBM.png",
+   "skillIcon": "assets/skillIcon/Rosemon.png",
+   "hitN": 9
   }
  },
  "sfx": {
