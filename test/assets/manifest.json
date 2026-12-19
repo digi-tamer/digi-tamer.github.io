@@ -4715,7 +4715,8 @@
      0,
      1,
      2,
-     1
+     4,
+     5
     ],
     "move": [
      7,
@@ -5020,19 +5021,30 @@
   "Garudamon": {
    "anim": {
     "src": "assets/anim/Garudamon.png",
-    "cw": 182,
-    "ch": 132,
+    "cw": 88,
+    "ch": 88,
     "refW": 63,
     "refH": 79,
     "idle": [
+     0,
+     3,
+     4,
+     3,
+     0,
      1,
-     2
+     2,
+     1
     ],
     "move": [
-     3
+     5,
+     6,
+     7
     ],
     "attack": [
-     0
+     8,
+     9,
+     10,
+     11
     ]
    },
    "img": "assets/units/Garudamon.png",
