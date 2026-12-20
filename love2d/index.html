@@ -73,7 +73,16 @@
     file: function (a, id) {
       var path = a[0];
       if (!/^assets\/[A-Za-z0-9_\/.\-]+$/.test(path)) return Promise.reject(new Error('허용하지 않는 경로입니다.'));
-      return fetch(ASSET_BASE + path).then(function (r) { if (!r.ok) throw new Error('그림 응답 ' + r.status); return r.arrayBuffer(); })
+      return fetch(ASSET_BASE + path).then(function (r) { if (!r.ok) throw new Error('그림 응답 ' + r.status); return /\.webp$/.test(path) ? r.blob() : r.arrayBuffer(); })
+        // webp 는 러브가 읽지 못한다: 브라우저가 풀어서 PNG 바이트로 바꿔 넘긴다
+        .then(function (d) {
+          if (!(d instanceof Blob)) return d;
+          return createImageBitmap(d).then(function (bm) {
+            var c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+            c.getContext('2d').drawImage(bm, 0, 0);
+            return new Promise(function (ok, no) { c.toBlob(function (o) { o ? ok(o.arrayBuffer()) : no(new Error('그림 변환 실패')); }, 'image/png'); });
+          });
+        })
         .then(function (buf) {
           var name = 'f' + id + '.bin';
           try { Module.FS_unlink('/bridge/' + name); } catch (e) {}
