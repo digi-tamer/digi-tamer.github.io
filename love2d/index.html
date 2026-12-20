@@ -7,21 +7,43 @@
 <style>
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
   canvas#canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; visibility: hidden; touch-action: none; outline: none; }
-  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #46e6ff; font: 16px monospace; background: #0a1230; }
+  /* 시작 로딩: 본서버 #boot 와 같은 모양 (가운데 로고, 진행 글, 진행 막대) */
+  #loading { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px; box-sizing: border-box;
+    background: radial-gradient(ellipse at 50% 40%, #10214a 0%, #060b1a 70%); transition: opacity 0.35s ease; }
+  #loading.done { opacity: 0; pointer-events: none; }
+  #loading .logo { text-align: center; margin-bottom: 16px; }
+  #loading .logo-en { display: block; font: 700 13px/1 sans-serif; letter-spacing: 4px; color: #5fd6ff; text-shadow: 0 0 8px rgba(79, 214, 255, 0.8); margin-bottom: 6px; }
+  #loading .logo-ko { margin: 0; font: 400 min(78px, 17vw)/1.02 "Black Han Sans", "Jua", sans-serif; letter-spacing: 2px;
+    background: linear-gradient(180deg, #fffbd0 0%, #ffe14a 38%, #ff9a1a 68%, #ff5a00 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 2px #0b2a66; filter: drop-shadow(0 4px 0 #0b2a66) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5)); }
+  #boot-text { font-family: "Jua", "Black Han Sans", sans-serif; color: #5fd6ff; min-height: 1.2em; text-align: center; font-size: 18px; }
+  #load-bar { width: min(340px, 72vw); height: 10px; margin-top: 8px; padding: 2px; border-radius: 4px; background: #071230; box-shadow: inset 0 0 0 2px #2a4a8a; }
+  #load-bar i { display: block; height: 100%; width: var(--p, 0%); border-radius: 1px; background: repeating-linear-gradient(90deg, #5fd6ff 0 6px, #2fa8e6 6px 8px); transition: width 0.2s; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="loading">불러오는 중</div>
+<div id="loading">
+  <div class="logo"><span class="logo-en">DIGITAL MONSTER RANDOM DEFENSE</span><h1 class="logo-ko">디지 테이머</h1></div>
+  <div id="boot-text">에셋 불러오는 중…</div>
+  <div id="load-bar" aria-hidden="true"><i></i></div>
+</div>
 <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
 <script>
   var loading = document.getElementById('loading');
   var shown = false;
+  var bootText = document.getElementById('boot-text'), loadBar = document.querySelector('#load-bar i');
+  function bootStep(text, p) { bootText.textContent = text; loadBar.style.setProperty('--p', Math.round(p * 100) + '%'); }
   // 신호가 끝내 오지 않아도 화면이 막히지 않게 한다
   setTimeout(function () { showGame(); }, 25000);
   function showGame() {
     if (shown) return; shown = true;
     document.getElementById('canvas').style.visibility = 'visible';
-    loading.style.display = 'none';
+    bootStep('', 1);
+    loading.classList.add('done');
+    setTimeout(function () { loading.style.display = 'none'; }, 400);
   }
   var Module = {
     arguments: ["./game.love"],
@@ -30,7 +52,12 @@
     print: function (t) { if (t === '@@READY') { showGame(); return; } if (typeof t === 'string' && t.indexOf('@@BR ') === 0) bridgeIn(t); else console.log(t); },
     canvas: document.getElementById('canvas'),
     setStatus: function (t) {
-      if (t) { loading.textContent = '불러오는 중'; }
+      if (shown) return;
+      // 받은 양 "(받은 양/전체)" 이 오면 진행 막대에 반영한다 (받기 80%, 그 뒤 게임 준비)
+      var m = t && /\((\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\)/.exec(t);
+      if (m && +m[2] > 0) { var p = Math.min(1, +m[1] / +m[2]); bootStep('에셋 불러오는 중… ' + Math.round(p * 100) + '%', p * 0.8); }
+      else if (!t && Module.totalDependencies > 0 && Module.remainingDependencies === 0) bootStep('게임 준비 중…', 0.9);
+      if (t) { }
       else if (Module.remainingDependencies === 0) {
         // 파일을 다 받아도 게임이 첫 화면을 그릴 때까지 불러오는 중 화면을 유지한다 (showGame)
       }
