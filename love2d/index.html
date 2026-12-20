@@ -19,7 +19,7 @@
     arguments: ["./game.love"],
     INITIAL_MEMORY: 67108864,
     printErr: console.error.bind(console),
-    print: console.log.bind(console),
+    print: function (t) { if (typeof t === 'string' && t.indexOf('@@BR ') === 0) bridgeIn(t); else console.log(t); },
     canvas: document.getElementById('canvas'),
     setStatus: function (t) {
       if (t) { loading.textContent = '불러오는 중'; }
@@ -35,6 +35,55 @@
       Module.setStatus(left ? '불러오는 중' : '');
     }
   };
+
+  // 자바스크립트 다리: Lua 가 출력한 "@@BR 번호 종류 인자" 한 줄을 받아 인터넷 요청을 대신 하고,
+  // 결과를 Lua 표 문장으로 /bridge/r<번호>.lua 에 써 준다 (bridge.lua 가 읽음)
+  var SB_URL = 'https://qlqvnzfllozxrxpmtptb.supabase.co';
+  var SB_KEY = 'sb_publishable_UtuusZS92D-Ff5ctmTw1eQ_-Ho5I23_';
+  function luaStr(s) {
+    s = String(s == null ? '' : s);
+    var o = '"';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i), n = s.charCodeAt(i);
+      if (c === '\\') o += '\\\\'; else if (c === '"') o += '\\"'; else if (c === '\n') o += '\\n';
+      else if (n < 32) o += '\\' + n; else o += c;
+    }
+    return o + '"';
+  }
+  function toLua(v) {
+    if (v === null || v === undefined) return 'nil';
+    if (typeof v === 'boolean') return v ? 'true' : 'false';
+    if (typeof v === 'number') return isFinite(v) ? String(v) : '0';
+    if (typeof v === 'string') return luaStr(v);
+    if (Array.isArray(v)) return '{' + v.map(toLua).join(',') + '}';
+    var parts = [];
+    for (var k in v) if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)) parts.push(k + '=' + toLua(v[k]));
+    return '{' + parts.join(',') + '}';
+  }
+  function bridgeOut(id, value) {
+    var name = 'r' + id + '.lua';
+    var bytes = new TextEncoder().encode('return ' + toLua(value));
+    try { Module.FS_unlink('/bridge/' + name); } catch (e) {}
+    try { Module.FS_createPath('/', 'bridge', true, true); } catch (e) {}
+    Module.FS_createDataFile('/bridge', name, bytes, true, true);
+  }
+  var HANDLERS = {
+    board: function (a) {
+      return fetch(SB_URL + '/rest/v1/rpc/digitamer_board2', {
+        method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_diff: a[0], p_week: null, p_season: Number(a[1]), p_limit: Number(a[2]) })
+      }).then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.json(); })
+        .then(function (rows) {
+          return rows.map(function (r, i) { return { rank: i + 1, nick: r.nickname || '', round: r.round, time: r.time_ms, cleared: !!r.cleared }; });
+        });
+    }
+  };
+  function bridgeIn(line) {
+    var p = line.split(' '), id = p[1], kind = p[2], args = p.slice(3);
+    var h = HANDLERS[kind];
+    if (!h) { bridgeOut(id, { error: '알 수 없는 요청입니다.' }); return; }
+    h(args).then(function (v) { bridgeOut(id, v); }, function (e) { bridgeOut(id, { error: String(e && e.message || e) }); });
+  }
   window.onerror = function () { loading.style.display = 'flex'; loading.textContent = '실행 중 오류가 발생했습니다.'; };
   window.addEventListener('keydown', function (e) { if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) e.preventDefault(); });
 </script>
