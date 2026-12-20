@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>디지테이머 러브2D 시험판</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+  canvas#canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; visibility: hidden; touch-action: none; outline: none; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #46e6ff; font: 16px monospace; background: #0a1230; }
+</style>
+</head>
+<body>
+<div id="loading">불러오는 중</div>
+<canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+<script>
+  var loading = document.getElementById('loading');
+  var Module = {
+    arguments: ["./game.love"],
+    INITIAL_MEMORY: 67108864,
+    printErr: console.error.bind(console),
+    print: console.log.bind(console),
+    canvas: document.getElementById('canvas'),
+    setStatus: function (t) {
+      if (t) { loading.textContent = '불러오는 중'; }
+      else if (Module.remainingDependencies === 0) {
+        loading.style.display = 'none';
+        document.getElementById('canvas').style.visibility = 'visible';
+      }
+    },
+    totalDependencies: 0, remainingDependencies: 0,
+    monitorRunDependencies: function (left) {
+      this.remainingDependencies = left;
+      this.totalDependencies = Math.max(this.totalDependencies, left);
+      Module.setStatus(left ? '불러오는 중' : '');
+    }
+  };
+  window.onerror = function () { loading.style.display = 'flex'; loading.textContent = '실행 중 오류가 발생했습니다.'; };
+  window.addEventListener('keydown', function (e) { if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) e.preventDefault(); });
+</script>
+<script src="game.js"></script>
+<script async src="love.js" onload="Love(Module)"></script>
+</body>
+</html>
