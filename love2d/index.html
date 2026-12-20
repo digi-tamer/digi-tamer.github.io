@@ -82,6 +82,19 @@
           return { path: '/bridge/' + name };
         });
     },
+    // 시험판 자리의 파일 (미리 구운 맵 maps/)
+    lfile: function (a, id) {
+      var path = a[0];
+      if (!/^maps\/[A-Za-z0-9_.\-]+$/.test(path)) return Promise.reject(new Error('허용하지 않는 경로입니다.'));
+      return fetch(path).then(function (r) { if (!r.ok) throw new Error('맵 응답 ' + r.status); return r.arrayBuffer(); })
+        .then(function (buf) {
+          var name = 'm' + id + '.bin';
+          try { Module.FS_unlink('/bridge/' + name); } catch (e) {}
+          try { Module.FS_createPath('/', 'bridge', true, true); } catch (e) {}
+          Module.FS_createDataFile('/bridge', name, new Uint8Array(buf), true, true);
+          return { path: '/bridge/' + name };
+        });
+    },
     // 원래 게임 주소로 이동 (digi-tamer.github.io 안만 허용)
     open: function (a) {
       var path = a[0] || '';
