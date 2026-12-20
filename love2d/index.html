@@ -110,6 +110,55 @@
       if (!rq) return Promise.reject(new Error('전체 화면을 지원하지 않는 기기입니다.'));
       return Promise.resolve(rq.call(el)).then(function () { return { on: true }; });
     },
+    // 서버 시각 (원래 src/net/clock.ts): Supabase 응답의 Date 머리말. 0.5초를 더하고 왕복 시간 절반을 더한 지금 시각 (밀리초)
+    clock: function () {
+      var t0 = performance.now();
+      return fetch(SB_URL + '/rest/v1/digitamer_grants?select=user_id&limit=0', { headers: { apikey: SB_KEY }, cache: 'no-store' })
+        .then(function (r) {
+          var t1 = performance.now(), d = Date.parse(r.headers.get('Date') || '');
+          if (isNaN(d)) throw new Error('서버 시각을 받지 못했습니다.');
+          return { ms: d + 500 + (t1 - t0) / 2 + (performance.now() - t1) };
+        });
+    },
+    // 데일리런 날짜별 랭킹: a[0] = 날짜(YYYY-MM-DD), a[1] = 시즌
+    dboard: function (a) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a[0] || '')) return Promise.reject(new Error('잘못된 날짜입니다.'));
+      return fetch(SB_URL + '/rest/v1/rpc/digitamer_board2', {
+        method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_diff: 'daily', p_week: a[0], p_season: Number(a[1]), p_limit: 100 })
+      }).then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.json(); })
+        .then(function (rows) {
+          return rows.map(function (r, i) { return { rank: i + 1, nick: r.nickname || '', round: r.round, time: r.time_ms, cleared: !!r.cleared }; });
+        });
+    },
+    // 데일리런 클리어 횟수 랭킹: a[0] = 시즌. sub = 달성 시각 (한국 시간 「월.일 시:분 달성」)
+    dclears: function (a) {
+      return fetch(SB_URL + '/rest/v1/rpc/digitamer_daily_clear_ranking', {
+        method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_season: Number(a[0]), max_rows: 200 })
+      }).then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.json(); })
+        .then(function (rows) {
+          return rows.slice(0, 100).map(function (r) {
+            var t = new Date(Date.parse(r.reached_at) + 9 * 3600000), p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+            return { rnk: r.rnk, nick: r.nickname || '', total: r.total, sub: (t.getUTCMonth() + 1) + '.' + t.getUTCDate() + ' ' + p2(t.getUTCHours()) + ':' + p2(t.getUTCMinutes()) + ' 달성' };
+          });
+        });
+    },
+    // 원래 게임 서버 읽기 (랭킹 · 통계 창): a[0] = "rpc" 또는 "get", a[1] = 함수 · 표 이름, a[2] = encodeURIComponent(JSON 인자 또는 조회 문자열)
+    // 결과는 받은 JSON 글 그대로 { json = "..." } 로 넘기고 Lua 가 JSON.parse 로 읽는다 (키 이름 · 빈 값이 그대로 남게)
+    sb: function (a) {
+      var RPC = { digitamer_board2: 1, digitamer_board: 1, digitamer_tags: 1, digitamer_tags_by_name: 1, digitamer_tags_by_code: 1,
+        digitamer_replay_ids: 1, digitamer_replay: 1, digitamer_clear_ranking: 1, digitamer_daily_clear_ranking: 1,
+        digitamer_deck_stats: 1, digitamer_boss_stats: 1, digitamer_syn_stats: 1, digitamer_start_stats: 1,
+        digitamer_exp_ranking_s: 1, digitamer_codex_ranking_s: 1, digitamer_codex_ranking: 1, digitamer_tamer_ranking: 1 };
+      var kind = a[0], name = a[1], arg = decodeURIComponent(a[2] || '');
+      var req;
+      if (kind === 'rpc' && RPC[name]) req = fetch(SB_URL + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: arg || '{}' });
+      else if (kind === 'get' && name === 'digitamer_records') req = fetch(SB_URL + '/rest/v1/' + name + '?' + arg, { headers: { apikey: SB_KEY } });
+      else return Promise.reject(new Error('허용하지 않는 요청입니다.'));
+      return req.then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.text(); })
+        .then(function (t) { return { json: t }; });
+    },
     board: function (a) {
       return fetch(SB_URL + '/rest/v1/rpc/digitamer_board2', {
         method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
