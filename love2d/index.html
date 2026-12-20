@@ -15,17 +15,24 @@
 <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
 <script>
   var loading = document.getElementById('loading');
+  var shown = false;
+  // 신호가 끝내 오지 않아도 화면이 막히지 않게 한다
+  setTimeout(function () { showGame(); }, 25000);
+  function showGame() {
+    if (shown) return; shown = true;
+    document.getElementById('canvas').style.visibility = 'visible';
+    loading.style.display = 'none';
+  }
   var Module = {
     arguments: ["./game.love"],
     INITIAL_MEMORY: 67108864,
     printErr: console.error.bind(console),
-    print: function (t) { if (typeof t === 'string' && t.indexOf('@@BR ') === 0) bridgeIn(t); else console.log(t); },
+    print: function (t) { if (t === '@@READY') { showGame(); return; } if (typeof t === 'string' && t.indexOf('@@BR ') === 0) bridgeIn(t); else console.log(t); },
     canvas: document.getElementById('canvas'),
     setStatus: function (t) {
       if (t) { loading.textContent = '불러오는 중'; }
       else if (Module.remainingDependencies === 0) {
-        loading.style.display = 'none';
-        document.getElementById('canvas').style.visibility = 'visible';
+        // 파일을 다 받아도 게임이 첫 화면을 그릴 때까지 불러오는 중 화면을 유지한다 (showGame)
       }
     },
     totalDependencies: 0, remainingDependencies: 0,
