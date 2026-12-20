@@ -82,6 +82,13 @@
           return { path: '/bridge/' + name };
         });
     },
+    // 원래 게임 주소로 이동 (digi-tamer.github.io 안만 허용)
+    open: function (a) {
+      var path = a[0] || '';
+      if (!/^[A-Za-z0-9_\/.\-]*$/.test(path)) return Promise.reject(new Error('허용하지 않는 주소입니다.'));
+      location.href = 'https://digi-tamer.github.io/' + path;
+      return Promise.resolve({ ok: true });
+    },
     board: function (a) {
       return fetch(SB_URL + '/rest/v1/rpc/digitamer_board2', {
         method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
