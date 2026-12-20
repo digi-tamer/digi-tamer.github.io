@@ -67,7 +67,21 @@
     try { Module.FS_createPath('/', 'bridge', true, true); } catch (e) {}
     Module.FS_createDataFile('/bridge', name, bytes, true, true);
   }
+  // 디지몬 그림: 원래 게임 시험 서버(/test/)의 assets 를 받아 파일 계통에 쓴다
+  var ASSET_BASE = location.hostname === 'digi-tamer.github.io' ? '../test/' : 'https://digi-tamer.github.io/test/';
   var HANDLERS = {
+    file: function (a, id) {
+      var path = a[0];
+      if (!/^assets\/[A-Za-z0-9_\/.\-]+$/.test(path)) return Promise.reject(new Error('허용하지 않는 경로입니다.'));
+      return fetch(ASSET_BASE + path).then(function (r) { if (!r.ok) throw new Error('그림 응답 ' + r.status); return r.arrayBuffer(); })
+        .then(function (buf) {
+          var name = 'f' + id + '.bin';
+          try { Module.FS_unlink('/bridge/' + name); } catch (e) {}
+          try { Module.FS_createPath('/', 'bridge', true, true); } catch (e) {}
+          Module.FS_createDataFile('/bridge', name, new Uint8Array(buf), true, true);
+          return { path: '/bridge/' + name };
+        });
+    },
     board: function (a) {
       return fetch(SB_URL + '/rest/v1/rpc/digitamer_board2', {
         method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
@@ -82,7 +96,7 @@
     var p = line.split(' '), id = p[1], kind = p[2], args = p.slice(3);
     var h = HANDLERS[kind];
     if (!h) { bridgeOut(id, { error: '알 수 없는 요청입니다.' }); return; }
-    h(args).then(function (v) { bridgeOut(id, v); }, function (e) { bridgeOut(id, { error: String(e && e.message || e) }); });
+    h(args, id).then(function (v) { bridgeOut(id, v); }, function (e) { bridgeOut(id, { error: String(e && e.message || e) }); });
   }
   window.onerror = function () { loading.style.display = 'flex'; loading.textContent = '실행 중 오류가 발생했습니다.'; };
   window.addEventListener('keydown', function (e) { if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) e.preventDefault(); });
