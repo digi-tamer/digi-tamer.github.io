@@ -126,6 +126,24 @@
       if (!rq) return Promise.reject(new Error('전체 화면을 지원하지 않는 기기입니다.'));
       return Promise.resolve(rq.call(el)).then(function () { return { on: true }; });
     },
+    // 이어하기 저장: 브라우저 localStorage 에 바로 쓴다 (러브 판 저장 폴더는 창을 닫을 때만 내려써져서 앱이 꺼지면 사라진다)
+    // a[0] = 키 (digi-tamer.love.* 만), a[1] = 값 (%, 빈칸, 줄바꿈만 %XX 로 바꾼 글)
+    lsset: function (a) {
+      if (!/^digi-tamer\.love\.[a-z]+$/.test(a[0] || '')) return Promise.reject(new Error('허용하지 않는 키입니다.'));
+      try { localStorage.setItem(a[0], decodeURIComponent(a[1] || '')); } catch (e) { return Promise.reject(e); }
+      return Promise.resolve({ ok: true });
+    },
+    lsget: function (a) {
+      if (!/^digi-tamer\.love\.[a-z]+$/.test(a[0] || '')) return Promise.reject(new Error('허용하지 않는 키입니다.'));
+      var v = null;
+      try { v = localStorage.getItem(a[0]); } catch (e) {}
+      return Promise.resolve({ v: v || '' });
+    },
+    lsdel: function (a) {
+      if (!/^digi-tamer\.love\.[a-z]+$/.test(a[0] || '')) return Promise.reject(new Error('허용하지 않는 키입니다.'));
+      try { localStorage.removeItem(a[0]); } catch (e) {}
+      return Promise.resolve({ ok: true });
+    },
     // 서버 시각 (원래 src/net/clock.ts): Supabase 응답의 Date 머리말. 0.5초를 더하고 왕복 시간 절반을 더한 지금 시각 (밀리초)
     clock: function () {
       var t0 = performance.now();
