@@ -76,11 +76,15 @@
   }
   // 디지몬 그림: 원래 게임 시험 서버(/test/)의 assets 를 받아 파일 계통에 쓴다
   var ASSET_BASE = location.hostname === 'digi-tamer.github.io' ? '../test/' : 'https://digi-tamer.github.io/test/';
+  // 그림 내용 지문 (원래 게임 assets.ts assetUrl 과 같은 방식): 주소 뒤에 ?h= 를 붙여, 내용이 바뀐 시트를
+  // 본서버 서비스 워커 캐시가 옛 그림으로 돌려주지 않게 한다 (칸 정보는 새것인데 시트만 옛것이면 대기 동작 발 위치가 어긋난다)
+  var ASSET_HASHES = fetch(ASSET_BASE + 'assets/hashes.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   var HANDLERS = {
     file: function (a, id) {
       var path = a[0];
       if (!/^assets\/[A-Za-z0-9_\/.\-]+$/.test(path)) return Promise.reject(new Error('허용하지 않는 경로입니다.'));
-      return fetch(ASSET_BASE + path).then(function (r) { if (!r.ok) throw new Error('그림 응답 ' + r.status); return /\.webp$/.test(path) ? r.blob() : r.arrayBuffer(); })
+      return ASSET_HASHES.then(function (H) { return fetch(ASSET_BASE + path + (H[path] ? '?h=' + H[path] : '')); }).then(function (r) { if (!r.ok) throw new Error('그림 응답 ' + r.status); return /\.webp$/.test(path) ? r.blob() : r.arrayBuffer(); })
         // webp 는 러브가 읽지 못한다: 브라우저가 풀어서 PNG 바이트로 바꿔 넘긴다
         .then(function (d) {
           if (!(d instanceof Blob)) return d;
