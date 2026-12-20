@@ -168,6 +168,26 @@
       return req.then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.text(); })
         .then(function (t) { return { json: t }; });
     },
+    // 화면 방향 고정 (pwa.ts orientSupported · setOrientPref): a[0] = q(묻기) · any · portrait · landscape
+    orient: function (a) {
+      var o = screen.orientation, ua = navigator.userAgent;
+      var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var touch = matchMedia('(pointer: coarse)').matches;
+      var ok = !ios && touch && !!o && typeof o.lock === 'function';
+      var standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+      var p = a[0] || 'q';
+      if (p === 'q' || !ok) return Promise.resolve({ ok: ok, standalone: standalone, touch: touch });
+      var d = document, full = !!(d.fullscreenElement || d.webkitFullscreenElement);
+      var apply = function () {
+        try { if (p === 'any') { o.unlock(); return; } var r = o.lock(p === 'portrait' ? 'portrait-primary' : p); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+      };
+      if (p !== 'any' && !full && !standalone) {
+        var el = d.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (rq) return Promise.resolve(rq.call(el)).then(apply, apply).then(function () { return { ok: true }; });
+      }
+      apply();
+      return Promise.resolve({ ok: true });
+    },
     board: function (a) {
       return fetch(SB_URL + '/rest/v1/rpc/digitamer_board2', {
         method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
