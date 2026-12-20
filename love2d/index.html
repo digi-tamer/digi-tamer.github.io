@@ -102,6 +102,14 @@
       location.href = 'https://digi-tamer.github.io/' + path;
       return Promise.resolve({ ok: true });
     },
+    // 전체 화면 켜고 끄기 (누른 직후라 브라우저가 허용)
+    full: function () {
+      var d = document;
+      if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return Promise.resolve({ on: false }); }
+      var el = d.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!rq) return Promise.reject(new Error('전체 화면을 지원하지 않는 기기입니다.'));
+      return Promise.resolve(rq.call(el)).then(function () { return { on: true }; });
+    },
     board: function (a) {
       return fetch(SB_URL + '/rest/v1/rpc/digitamer_board2', {
         method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
