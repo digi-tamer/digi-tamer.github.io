@@ -279,6 +279,33 @@
     window.close();
     setTimeout(function () { if (onGuard()) { backLeaving = true; history.back(); } }, 300);
   }
+  // 저장 폴더 내려쓰기: love.js 는 페이지를 떠날 때(beforeunload)만 저장 폴더(로그인 전 기록, 설정)를 IndexedDB 로 내려쓴다.
+  // 휴대폰은 앱을 내리거나 구글 로그인으로 넘어갈 때 beforeunload 가 오지 않거나 내려쓰기가 끝나기 전에 꺼질 수 있어서,
+  // 앱을 내릴 때(visibilitychange hidden, pagehide)와 로그인으로 넘어가기 전(cloud.js clogin)에도 내려쓴다.
+  // 게임이 시작되기 전(저장 폴더를 아직 다 읽지 않았을 때)에는 빈 폴더로 덮어쓰지 않게 내려쓰지 않는다.
+  var fsChain = Promise.resolve(true);
+  function fsSyncOnce() {
+    return new Promise(function (ok) {
+      try {
+        Module.FS.syncfs(false, function (err) { if (err) console.log('저장 폴더 내려쓰기 실패 ' + err); ok(!err); });
+      } catch (e) { ok(false); }
+    });
+  }
+  window.LOVE_FLUSH = function (maxMs) {
+    if (!Module.calledRun) return Promise.resolve(false);
+    var run;
+    if (Module.FS && Module.FS.syncfs) {
+      // 앞 내려쓰기가 끝난 뒤에 한 번 더 (그사이 바뀐 파일까지)
+      run = fsChain = fsChain.then(fsSyncOnce, fsSyncOnce);
+    } else {
+      // FS 를 내놓지 않은 love.js: love.js 의 beforeunload 처리기로 내려쓰기를 시작시키고 잠시 기다린다
+      try { window.dispatchEvent(new Event('beforeunload')); } catch (e) {}
+      run = new Promise(function (ok) { setTimeout(function () { ok(true); }, 600); });
+    }
+    return Promise.race([run, new Promise(function (ok) { setTimeout(function () { ok(false); }, maxMs || 4000); })]);
+  };
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') window.LOVE_FLUSH(); });
+  window.addEventListener('pagehide', function () { window.LOVE_FLUSH(); });
   window.onerror = function () { loading.style.display = 'flex'; loading.textContent = '실행 중 오류가 발생했습니다.'; };
   window.addEventListener('keydown', function (e) { if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) e.preventDefault(); });
 </script>

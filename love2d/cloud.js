@@ -348,7 +348,11 @@
   var json = function (v) { return { json: JSON.stringify(v === undefined ? null : v) }; };
   window.CLOUD_HANDLERS = {
     cinit: function () { return initP.then(function (u) { return { user: userOut(u) }; }); },
-    clogin: function () { return signInGoogle().then(function () { return { ok: true }; }); },
+    // 구글로 넘어가기 전에 저장 폴더(로그인 전 기록)를 IndexedDB 로 내려쓰고, 끝나기를 기다린 뒤 이동한다 (index.html LOVE_FLUSH)
+    clogin: function () {
+      var flush = window.LOVE_FLUSH ? window.LOVE_FLUSH(4000) : Promise.resolve(false);
+      return flush.then(function () { return signInGoogle(); }).then(function () { return { ok: true }; });
+    },
     cout: function () { return signOut().then(function () { return { ok: true }; }); },
     cload: function () {
       return loadCloudProfile().then(function (row) {
