@@ -257,7 +257,7 @@
   };
   function bridgeIn(line) {
     var p = line.split(' '), id = p[1], kind = p[2], args = p.slice(3);
-    var h = HANDLERS[kind];
+    var h = HANDLERS[kind] || (/^c[a-z]+$/.test(kind) && window.CLOUD_HANDLERS && window.CLOUD_HANDLERS[kind]);
     if (!h) { bridgeOut(id, { error: '알 수 없는 요청입니다.' }); return; }
     h(args, id).then(function (v) { bridgeOut(id, v); }, function (e) { bridgeOut(id, { error: String(e && e.message || e) }); });
   }
@@ -283,6 +283,8 @@
   window.addEventListener('keydown', function (e) { if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) e.preventDefault(); });
 </script>
 <script src="net.js"></script>
+<!-- 구글 로그인, 클라우드 프로필 (본서버 src/net/cloud.ts 를 옮긴 것) -->
+<script src="cloud.js"></script>
 <script src="game.js"></script>
 <script async src="love.js" onload="Love(Module)"></script>
 </body>

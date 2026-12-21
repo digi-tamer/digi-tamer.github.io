@@ -1,0 +1,384 @@
+// 구글 로그인, 프로필 클라우드 저장 (러브 판)
+// 본서버 src/net/cloud.ts 의 로그인, 프로필 불러오기와 저장, 한 계정 한 기기, 우편함, 읽기 함수를 그대로 옮긴 것이다.
+// 여러 기기 저장 합치기(mergeProfiles)는 본서버 src/profile.ts merge3 를 그대로 옮겼다.
+// 저장 대기, 0.8초 모으기, 판 도중 모으기, 앱을 내릴 때 바로 보내기는 Lua 가 멈춰 있어도(탭이 숨겨짐) 돌아야 해서 여기서 한다.
+// Lua 쪽(game/cloudnet.lua)은 다리(index.html HANDLERS 의 c* 요청)로 부르고, 이쪽에서 생긴 일(합친 프로필, 친구 코드,
+// 계정 초기화, 운영 되돌리기, 다른 기기 접속, 로그인 상태 바뀜)은 /bridge/cev<번호>.lua 파일로 알린다.
+// 판 기록 제출(digitamer_records, digitamer_pending)은 이 판의 범위가 아니라 옮기지 않았다.
+(function () {
+  'use strict';
+  var SB_URL = window.SB_URL, KEY = window.SB_KEY;
+  var client = null, clientP = null, user = null;
+
+  // ───────── 첫 방문 정보 (본서버 src/net/firstVisit.ts 그대로) ─────────
+  var FIRST_VISIT_KEY = 'first_visit_info', REF_MAX = 300, PROFILE_KEY = 'digi-tamer.profile';
+  (function recordFirstVisit() {
+    try {
+      if (localStorage.getItem(FIRST_VISIT_KEY)) return;
+      var before = localStorage.getItem(PROFILE_KEY) !== null;
+      var ref = document.referrer.trim().slice(0, REF_MAX);
+      var v = before ? { referrer: 'before', at: null } : { referrer: ref || 'direct', at: new Date().toISOString() };
+      localStorage.setItem(FIRST_VISIT_KEY, JSON.stringify(v));
+    } catch (e) { /* 저장소를 못 쓰는 브라우저 */ }
+  })();
+  function firstVisit() {
+    try {
+      var v = JSON.parse(localStorage.getItem(FIRST_VISIT_KEY) || 'null');
+      if (!v || typeof v.referrer !== 'string') return null;
+      var at = typeof v.at === 'string' && !Number.isNaN(Date.parse(v.at)) ? v.at : null;
+      return { referrer: v.referrer.slice(0, REF_MAX) || 'direct', at: at };
+    } catch (e) { return null; }
+  }
+
+  // ───────── Lua 에 알리기 ─────────
+  var evN = 0;
+  function luaEvent(obj) {
+    evN++;
+    var bytes = new TextEncoder().encode('return ' + window.toLua(obj));
+    try { Module.FS_createPath('/', 'bridge', true, true); } catch (e) {}
+    try { Module.FS_unlink('/bridge/cev' + evN + '.lua'); } catch (e) {}
+    try { Module.FS_createDataFile('/bridge', 'cev' + evN + '.lua', bytes, true, true); } catch (e) { console.error('클라우드 알림 실패', e); }
+  }
+  function userOut(u) { return u ? { id: u.id, email: u.email || '' } : null; }
+
+  // ───────── 클라이언트 (본서버 sb) ─────────
+  function loadLib() {
+    if (window.supabase) return Promise.resolve();
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = 'supabase.js';
+      s.onload = function () { ok(); };
+      s.onerror = function () { no(new Error('supabase.js 를 받지 못했습니다.')); };
+      document.head.appendChild(s);
+    });
+  }
+  function sb() {
+    if (!clientP) {
+      clientP = loadLib().then(function () {
+        client = window.supabase.createClient(SB_URL, KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true } });
+        client.auth.onAuthStateChange(function (_e, s) {
+          var nu = (s && s.user) || null;
+          if ((nu && nu.id) !== (user && user.id)) { user = nu; if (inited) luaEvent({ kind: 'user', user: userOut(user) }); }
+        });
+        return client;
+      });
+      clientP.catch(function () { clientP = null; });
+    }
+    return clientP;
+  }
+
+  /** 앱 시작 때: 저장된 로그인, 구글에서 돌아온 경우 처리 (본서버 initCloud) */
+  var inited = false;
+  async function initCloud() {
+    try {
+      var c = await sb();
+      var r = await c.auth.getSession();
+      user = (r.data && r.data.session && r.data.session.user) || null;
+      // 주소창의 로그인 코드 정리 (뒤로 버튼 지킴 칸 history.state 는 그대로 둔다)
+      if (location.search.includes('code=')) {
+        var u = new URL(location.href);
+        u.searchParams.delete('code');
+        history.replaceState(history.state, '', u.pathname + (u.search ? u.search : '') + u.hash);
+      }
+    } catch (e) {
+      user = null;
+    }
+    inited = true;
+    return user;
+  }
+  // 페이지를 열자마자 시작한다 (게임 파일을 받는 동안 구글에서 받은 코드를 세션으로 바꾼다)
+  var initP = initCloud();
+
+  async function signInGoogle() {
+    var c = await sb();
+    var r = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.pathname === '/' ? location.origin : location.origin + location.pathname } });
+    if (r.error) throw r.error;
+  }
+  async function signOut() {
+    var c = await sb();
+    await c.auth.signOut().catch(function () {});
+    user = null;
+  }
+
+  /** 이번 로그인에서 처음 만든 계정인가 */
+  var newAccount = false;
+  async function sendFirstVisit(c, uid) {
+    var v = firstVisit();
+    if (!v) { newAccount = false; return; }
+    var r = await c.from('digitamer_profiles').update({ first_referrer: v.referrer, first_visit_at: v.at }).eq('user_id', uid).is('first_referrer', null);
+    if (!r.error) newAccount = false;
+  }
+  async function loadCloudProfile() {
+    if (!user) return null;
+    try {
+      var c = await sb();
+      var r = await c.from('digitamer_profiles').select('nickname,friend_code,data,updated_at').eq('user_id', user.id).maybeSingle();
+      if (r.error) return 'error';
+      if (!r.data) newAccount = true;
+      return r.data || null;
+    } catch (e) {
+      return 'error';
+    }
+  }
+
+  // ───────── 한 계정 한 기기 (본서버와 같은 저장 키: 같은 주소의 본서버 창과 같은 기기로 본다) ─────────
+  var SESSION_ID = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  var kicked = false, claimed = false;
+  var SESSION_KEY = 'digi-tamer.sessionId';
+  var prevSession = (function () { try { return localStorage.getItem(SESSION_KEY); } catch (e) { return null; } })();
+  var OPENED_AT = Date.now();
+  function judge(s, at) {
+    if (!s || s === SESSION_ID) { if (s) claimed = true; else void claimSession(); return; }
+    if (!claimed && prevSession && s === prevSession && at !== undefined && at < OPENED_AT) { void claimSession(); return; }
+    kick();
+  }
+  function kick() { if (kicked) return; kicked = true; pending = null; clearTimeout(saveTimer); luaEvent({ kind: 'kick' }); }
+  async function claimSession() {
+    if (!user) return false;
+    try {
+      var c = await sb();
+      var r = await c.from('digitamer_sessions').upsert({ user_id: user.id, session: SESSION_ID, updated_at: new Date().toISOString() });
+      if (!r.error) { claimed = true; try { localStorage.setItem(SESSION_KEY, SESSION_ID); } catch (e) { /* */ } }
+      return !r.error;
+    } catch (e) { return false; }
+  }
+  var sessionAt = 0;
+  async function checkSession(maxAge) {
+    maxAge = maxAge || 0;
+    if (!user || kicked) return !kicked;
+    if (maxAge && Date.now() - sessionAt < maxAge) return true;
+    sessionAt = Date.now();
+    try {
+      var c = await sb();
+      var r = await c.from('digitamer_sessions').select('session,updated_at').eq('user_id', user.id).maybeSingle();
+      if (r.error) return true;
+      var row = r.data;
+      judge(row ? row.session : null, row && row.updated_at ? Date.parse(row.updated_at) : undefined);
+    } catch (e) { /* 확인 실패는 끊지 않는다 */ }
+    return !kicked;
+  }
+
+  // ───────── 여러 기기 저장 합치기 (본서버 src/profile.ts merge3 그대로) ─────────
+  var COUNTERS = new Set(['exp', 'hexp', 'powerSpent', 'hexpSpent', 'stats.games', 'stats.wins', 'stats.kills', 'stats.bossKills', 'stats.crafts', 'stats.expEarned', 's2Exp', 's2HExp', 's2Spent', 's2HSpent', 's2Shop', 's2HShop']);
+  var MAXES = new Set(['round', 'bestRound', 'rushBest', 'raidBest', 'rushBestH', 'raidBestH']);
+  var isObj = function (v) { return !!v && typeof v === 'object' && !Array.isArray(v); };
+  function merge3(s, b, m, path) {
+    var last = path.slice(path.lastIndexOf('.') + 1);
+    if (path === 'codex') {
+      var out = Object.assign({}, isObj(s) ? s : {});
+      if (isObj(m)) for (var e of Object.entries(m)) { var k = e[0], v = e[1]; if (!out[k] || v < out[k]) out[k] = v; }
+      return out;
+    }
+    if (path === 'savedAt') return m;
+    if (path === 'dailyStarted') return String(s != null ? s : '') > String(m != null ? m : '') ? s : m;
+    if (path === 'dailyWins') return Array.from(new Set([].concat(Array.isArray(s) ? s : [], Array.isArray(m) ? m : []))).sort();
+    if (path === 'doneRuns') return Array.from(new Set([].concat(Array.isArray(s) ? s : [], Array.isArray(m) ? m : []))).slice(-300);
+    if (COUNTERS.has(path) && typeof m === 'number') return (typeof s === 'number' ? s : 0) + m - (typeof b === 'number' ? b : 0);
+    if (MAXES.has(last) && (typeof m === 'number' || typeof s === 'number')) return Math.max(Number(s != null ? s : 0), Number(m != null ? m : 0));
+    if (last === 'cleared' && (typeof m === 'boolean' || typeof s === 'boolean')) return !!s || !!m;
+    if (isObj(m) && isObj(s)) {
+      var o = {};
+      for (var key of new Set(Object.keys(s).concat(Object.keys(m)))) {
+        var mv = merge3(s[key], isObj(b) ? b[key] : undefined, m[key], path ? path + '.' + key : key);
+        if (mv !== undefined) o[key] = mv;
+      }
+      return o;
+    }
+    return JSON.stringify(m) === JSON.stringify(b) ? s : m;
+  }
+  /** 본서버 setProfileMerger 에 넣는 함수: 합친 것을 이 기기 프로필로 (계정 정보는 이 기기 것), Lua 의 current 는 알림으로 바꾼다 */
+  function merger(server, base, mine) {
+    var merged = merge3(server, base, mine, '');
+    merged.account = mine.account;
+    return merged;
+  }
+
+  // ───────── 저장 (본서버 saveCloudProfile, flush 그대로) ─────────
+  var saveTimer = 0;
+  var pending = null;
+  var base = null;
+  var lastLoaded = null;
+  var lastSent = null;
+  function sentKey(row) { return JSON.stringify([row.nickname, row.friend_code, Object.assign({}, row.data, { savedAt: undefined })]); }
+  function setCloudBase(d) { base = d && typeof d === 'object' ? JSON.parse(JSON.stringify(d)) : null; lastSent = null; }
+  var fixFired = false;
+  async function resetCloudProfile() {
+    if (!user) return false;
+    try {
+      var c = await sb();
+      var r1 = await c.from('digitamer_profiles').delete().eq('user_id', user.id);
+      if (r1.error) return false;
+      var r2 = await c.from('digitamer_profiles').insert({ user_id: user.id, nickname: '', friend_code: null, data: { reset: true, resetAt: Date.now() }, updated_at: new Date().toISOString() });
+      clearTimeout(saveTimer); pending = null; base = null; lastSent = null;
+      return !r2.error;
+    } catch (e) { return false; }
+  }
+  var lazy = false;
+  function setCloudLazy(on) {
+    if (lazy === on) return;
+    lazy = on;
+    if (!on && pending) { clearTimeout(saveTimer); saveTimer = window.setTimeout(function () { void flush(); }, 800); }
+  }
+  function saveCloudNow() {
+    if (!pending) return;
+    clearTimeout(saveTimer);
+    void flush();
+  }
+  function saveCloudProfile(row) {
+    if (!user || kicked) return;
+    pending = row;
+    if (lazy) { clearTimeout(saveTimer); return; }
+    clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(function () { void flush(); }, 800);
+  }
+  async function flush() {
+    var row = pending;
+    pending = null;
+    if (!row || !user || kicked) return;
+    var key = sentKey(row);
+    if (key === lastSent) return;
+    if (!(await checkSession(60000))) return;
+    var ok = false;
+    try {
+      var c = await sb();
+      var data = JSON.parse(JSON.stringify(row.data));
+      var merged = false;
+      if (base) {
+        var r1 = await c.from('digitamer_profiles').select('saved:data->savedAt, reset:data->resetAt, fix:data->fixAt').eq('user_id', user.id).maybeSingle();
+        var at = r1.data, e1 = r1.error;
+        var srvAt = at ? at.saved : undefined;
+        var resetAt = Number(at ? at.reset : undefined) || 0;
+        if (!e1 && resetAt && resetAt > (Number(data.account ? data.account.since : undefined) || 0)) { luaEvent({ kind: 'reset' }); return; }
+        var fixAt = Number(at ? at.fix : undefined) || 0;
+        if (!e1 && fixAt && fixAt > (Number(data.fixSeen) || 0)) { if (!fixFired) { fixFired = true; luaEvent({ kind: 'fix' }); } return; }
+        if (!e1 && srvAt != null && srvAt !== base.savedAt) {
+          var r0 = await c.from('digitamer_profiles').select('data').eq('user_id', user.id).maybeSingle();
+          var srv = r0.data ? r0.data.data : undefined;
+          if (!r0.error && srv && srv.savedAt !== base.savedAt) { data = merger(srv, base, data); merged = true; }
+        }
+      }
+      data.dev = deviceId();
+      var r = await c.from('digitamer_profiles').upsert({ user_id: user.id, nickname: row.nickname, friend_code: row.friend_code, data: data, updated_at: new Date().toISOString() }).select('friend_code').maybeSingle();
+      ok = !r.error;
+      var srvCode = r.data ? r.data.friend_code : null;
+      // 합친 프로필은 본서버처럼 이 기기 프로필이 된다 (Lua current 를 바꾼다)
+      if (merged) luaEvent({ kind: 'merged', json: JSON.stringify(data) });
+      if (ok && srvCode && srvCode !== row.friend_code) { data.friendCode = srvCode; luaEvent({ kind: 'code', code: srvCode }); }
+      if (ok) { base = data; lastSent = key; if (newAccount) await sendFirstVisit(c, user.id).catch(function () {}); }
+    } catch (e) { /* 아래에서 다시 */ }
+    if (!ok && !pending) { pending = row; clearTimeout(saveTimer); saveTimer = window.setTimeout(function () { void flush(); }, 10000); }
+  }
+  // 앱을 내리거나 닫을 때 모아 둔 저장을 바로 보낸다
+  var now = function () { if (pending) { clearTimeout(saveTimer); void flush(); } };
+  window.addEventListener('pagehide', now);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') now(); });
+
+  // ───────── 우편함, 읽기 (본서버 그대로) ─────────
+  async function claimGrants() {
+    if (!user) return [];
+    try {
+      var c = await sb();
+      var r = await c.rpc('digitamer_claim_grants2');
+      if (r.error) r = await c.rpc('digitamer_claim_grants');
+      if (r.error || !Array.isArray(r.data)) return [];
+      return r.data.filter(function (g) { return (g.kind === 'exp' || g.kind === 'hexp') && Number.isFinite(Number(g.amount)); })
+        .map(function (g) { return Object.assign({}, g, { amount: Math.round(Number(g.amount)) }); });
+    } catch (e) { return []; }
+  }
+  async function fetchMyCoopClears() {
+    if (!user) return null;
+    try {
+      var c = await sb();
+      var r = await c.from('digitamer_records').select('difficulty,created_at,deck').eq('user_id', user.id).eq('mode', 'coop').eq('cleared', true).limit(200);
+      return r.error || !r.data ? null : r.data;
+    } catch (e) { return null; }
+  }
+  async function fetchVerifiedDeck(difficulty, season) {
+    if (!user) return null;
+    try {
+      var c = await sb();
+      var r = await c.from('digitamer_decks').select('deck,updated_at').eq('user_id', user.id).eq('difficulty', difficulty).limit(1);
+      var row = !r.error && r.data && r.data[0];
+      if (!row || !row.deck || !row.deck.units || !row.deck.units.length || (row.deck.season || 0) !== season) return null;
+      return { units: row.deck.units, upg: row.deck.upg || [], at: Date.parse(row.updated_at) || Date.now() };
+    } catch (e) { return null; }
+  }
+  async function hasDarkClear(season) {
+    if (!user) return false;
+    try {
+      var c = await sb();
+      var r = await c.from('digitamer_records').select('user_id').eq('user_id', user.id).eq('difficulty', 'dark').eq('cleared', true).eq('season', season).limit(1);
+      return !r.error && !!(r.data && r.data.length);
+    } catch (e) { return false; }
+  }
+  async function fetchChampionBoards(season) {
+    if (!user) return null;
+    try {
+      var c = await sb();
+      var r = await c.rpc('digitamer_champion_boards2', { p_season: season });
+      return r.error ? null : (r.data || []);
+    } catch (e) { return null; }
+  }
+  async function fetchDailyFirsts() {
+    if (!user) return null;
+    try {
+      var c = await sb();
+      var r = await c.rpc('digitamer_daily_firsts');
+      return r.error ? null : (r.data || []);
+    } catch (e) { return null; }
+  }
+
+  var DEVICE_KEY = 'digi-tamer.device';
+  var device = '';
+  function deviceId() {
+    if (device) return device;
+    try { device = localStorage.getItem(DEVICE_KEY) || ''; } catch (e) { /* */ }
+    if (!/^[0-9a-f]{32}$/.test(device)) {
+      var b = new Uint8Array(16);
+      crypto.getRandomValues(b);
+      device = Array.from(b).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+      try { localStorage.setItem(DEVICE_KEY, device); } catch (e) { /* */ }
+    }
+    return device;
+  }
+
+  // ───────── 다리 요청 (index.html HANDLERS 에 붙인다) ─────────
+  // 인자 a[0] 은 Lua 가 %, 빈칸, 줄바꿈만 %XX 로 바꾼 글이다 (solorun.lua esc 와 같은 방식)
+  var dec = function (s) { return decodeURIComponent(s || ''); };
+  var json = function (v) { return { json: JSON.stringify(v === undefined ? null : v) }; };
+  window.CLOUD_HANDLERS = {
+    cinit: function () { return initP.then(function (u) { return { user: userOut(u) }; }); },
+    clogin: function () { return signInGoogle().then(function () { return { ok: true }; }); },
+    cout: function () { return signOut().then(function () { return { ok: true }; }); },
+    cload: function () {
+      return loadCloudProfile().then(function (row) {
+        if (row === 'error') return { state: 'error' };
+        if (!row) return { state: 'none' };
+        lastLoaded = row.data;
+        return { state: 'row', nickname: row.nickname, friend_code: row.friend_code, updated_at: row.updated_at, data: JSON.stringify(row.data === undefined ? null : row.data) };
+      });
+    },
+    // 기준: N = 없음, L = 방금 불러온 서버 것, 그 밖은 JSON
+    cbase: function (a) {
+      var v = a[0] || 'N';
+      if (v === 'N') setCloudBase(null);
+      else if (v === 'L') setCloudBase(lastLoaded);
+      else setCloudBase(JSON.parse(dec(v)));
+      return Promise.resolve({ ok: true });
+    },
+    csave: function (a) { saveCloudProfile(JSON.parse(dec(a[0]))); return Promise.resolve({ ok: true }); },
+    cnow: function () { saveCloudNow(); return Promise.resolve({ ok: true }); },
+    clazy: function (a) { setCloudLazy(a[0] === '1'); return Promise.resolve({ ok: true }); },
+    creset: function () { return resetCloudProfile().then(function (ok) { return { ok: ok }; }); },
+    cclaim: function () { return claimSession().then(function (ok) { return { ok: ok }; }); },
+    ccheck: function (a) { return checkSession(Number(a[0]) || 0).then(function (ok) { return { ok: ok }; }); },
+    cgrants: function () { return claimGrants().then(json); },
+    ccoop: function () { return fetchMyCoopClears().then(json); },
+    cvdeck: function (a) { return fetchVerifiedDeck(dec(a[0]), Number(a[1])).then(json); },
+    cdark: function (a) { return hasDarkClear(Number(a[0])).then(function (ok) { return { ok: ok }; }); },
+    cchamp: function (a) { return fetchChampionBoards(Number(a[0])).then(json); },
+    cdfirst: function () { return fetchDailyFirsts().then(json); },
+    // 다른 기기 접속 뒤 "이 기기로 다시 접속" (본서버 location.reload)
+    creload: function () { location.reload(); return Promise.resolve({ ok: true }); }
+  };
+})();
