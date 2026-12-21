@@ -1185,9 +1185,15 @@
   // 방장 대신 턴 보내기 켜고 끄기 (n = 마지막으로 보낸 턴)
   CMD.keeper = function (on, n) { keeper.on = !!on; if (typeof n === 'number') keeper.n = n; keeper.at = performance.now(); };
   // 친구 (PeerJS 로 직접): 상태 확인, 요청, 수락, 초대
+  // 친구 상태 (online.ts statusOfFriends): 서버 접속 상태 먼저 (P2P 가 막혀도 보임) → 서버에 없으면 P2P 로 직접 확인
   CMD.fstatus = async function (codes) {
+    codes = codes || [];
     if (presence.status === 'off') await presence.start();
-    await Promise.all((codes || []).map(async function (code) { emit({ e: 'fstatus', code: code, st: await presence.status_of(code) }); }));
+    const srv = await onlineOf(codes);
+    await Promise.all(codes.map(async function (code) {
+      const o = srv && srv.get(code);
+      emit({ e: 'fstatus', code: code, st: o ? (o.ver !== APP_VERSION ? 'version' : o.status) : await presence.status_of(code) });
+    }));
   };
   CMD.freq = async function (code) { if (presence.status === 'off') await presence.start(); const r = await presence.friendRequest(String(code)); emit({ e: 'freqRes', code: code, ok: r.ok, name: r.name || '' }); };
   CMD.facc = async function (code) { if (presence.status === 'off') await presence.start(); await presence.acceptFriend(String(code)); };
@@ -1200,8 +1206,69 @@
   };
   CMD.presence = function () { if (presence.status === 'off') return presence.start(); };
 
+  // ───────────── 내 접속 표시 (online.ts start, ping, pingNow, mail.ts heartbeat, onlinePing, onlineBye, onlineOf) ─────────────
+  // 본서버처럼 앱이 켜져 있는 동안 내 사용자 피어(P2P 상태 확인, 친구 요청, 초대)를 열어 두고, 서버에 접속 신호를 2분마다 올린다.
+  // 친구 목록의 접속 표시는 서버 표(digitamer_online_of, 90초 안에 신호가 있었던 사람)를 먼저 보고 없으면 P2P 로 묻는다.
+  // 친구 우편(요청, 수락, 초대를 서버에 맡겨 두는 것)은 러브 판에 아직 없어서 접속 신호로 우편을 꺼내지 않는다 (p_mail false).
+  // Lua 가 pres 로 알려 주는 것: 친구 코드, 우편함 비밀값, 판 진행 중인지 (본서버 hooks.inGame = 판이 준비나 전투 중)
+  var PRES = { code: '', secret: '', playing: false, started: false };
+  var myStatus = function () { return (PRES.playing || inGame) ? 'busy' : (online.host || online.guest) ? 'room' : 'on'; };
+  async function rpc(name, args) {
+    const c = await realtimeClient();
+    return c.rpc(name, args);
+  }
+  async function heartbeat() {
+    try {
+      const r = await rpc('digitamer_heartbeat', { p_code: PRES.code, p_secret: PRES.secret, p_ver: APP_VERSION, p_status: myStatus(), p_mail: false });
+      if (r.error || !r.data) return null;
+      return { ok: !!r.data.ok };
+    } catch (e) { return null; }
+  }
+  async function onlinePing() {
+    try { const r = await rpc('digitamer_ping', { p_code: PRES.code, p_secret: PRES.secret, p_ver: APP_VERSION, p_status: myStatus() }); return !r.error && r.data === true; }
+    catch (e) { return false; }
+  }
+  function onlineBye() {
+    if (!PRES.code || !PRES.secret) return;
+    // 본서버 onlineBye 와 같다: 창을 닫을 때 한 번 (실패하면 90초 뒤 저절로 오프라인)
+    rpc('digitamer_bye', { p_code: PRES.code, p_secret: PRES.secret }).catch(function () {});
+  }
+  /** 친구들 상태 (90초 안에 소식이 있었던 사람만), 함수가 없거나 실패하면 null */
+  async function onlineOf(codes) {
+    if (!codes.length) return new Map();
+    try {
+      const r = await rpc('digitamer_online_of', { codes: codes });
+      if (r.error) return null;
+      return new Map((r.data || []).map(function (x) { return [x.code, { ver: x.ver, status: x.status }]; }));
+    } catch (e) { return null; }
+  }
+  var lastPing = 0, hbOk = null;
+  async function ping() {
+    if (!PRES.code || !PRES.secret) return;
+    const gap = hbOk === false ? 55000 : 115000;
+    if (lastPing && Date.now() - lastPing < gap) return;
+    lastPing = Date.now();
+    if (hbOk !== false) {
+      const r = await heartbeat();
+      if (r) { hbOk = true; return; }
+      if (hbOk === null) hbOk = false; // 함수가 아직 없음: 예전 방식
+    }
+    await onlinePing();
+  }
+  function pingNow() { if (Date.now() - lastPing > 5000) { lastPing = 0; void ping(); } }
+  CMD.pres = function (code, secret, playing) {
+    PRES.code = String(code || ''); PRES.secret = String(secret || ''); PRES.playing = !!playing;
+    if (PRES.started) return;
+    PRES.started = true;
+    if (presence.status === 'off') void presence.start().catch(function () {});
+    setInterval(function () { if (document.visibilityState === 'visible') void ping(); }, 60000);
+    setTimeout(function () { void ping(); }, 2000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pingNow(); });
+    window.addEventListener('pagehide', onlineBye);
+  };
+
   // 방장이 창을 닫거나 새로 고칠 때: 바로 위임 메시지 (안 가도 참가자가 알아챈다)
   window.addEventListener('pagehide', function () { if (online.host) online.host.close(); });
   // 시험용 손잡이
-  window.__net = { online: online, presence: presence, keeper: keeper, emit: emit, stat: stat };
+  window.__net = { online: online, presence: presence, keeper: keeper, emit: emit, stat: stat, PRES: PRES, myStatus: myStatus };
 })();
