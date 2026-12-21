@@ -4,7 +4,7 @@
 // 저장 대기, 0.8초 모으기, 판 도중 모으기, 앱을 내릴 때 바로 보내기는 Lua 가 멈춰 있어도(탭이 숨겨짐) 돌아야 해서 여기서 한다.
 // Lua 쪽(game/cloudnet.lua)은 다리(index.html HANDLERS 의 c* 요청)로 부르고, 이쪽에서 생긴 일(합친 프로필, 친구 코드,
 // 계정 초기화, 운영 되돌리기, 다른 기기 접속, 로그인 상태 바뀜)은 /bridge/cev<번호>.lua 파일로 알린다.
-// 판 기록 제출(digitamer_records, digitamer_pending)은 이 판의 범위가 아니라 옮기지 않았다.
+// 판 기록 제출(digitamer_pending)은 records.js 가 한다 (아래 window.CLOUD_API 로 로그인과 접속 확인을 같이 쓴다).
 (function () {
   'use strict';
   var SB_URL = window.SB_URL, KEY = window.SB_KEY;
@@ -341,6 +341,9 @@
     }
     return device;
   }
+
+  // 기록 제출(records.js)이 같이 쓰는 것: 클라이언트, 로그인한 사용자, 다른 기기 접속, 접속 확인
+  window.CLOUD_API = { sb: sb, user: function () { return user; }, kicked: function () { return kicked; }, checkSession: checkSession };
 
   // ───────── 다리 요청 (index.html HANDLERS 에 붙인다) ─────────
   // 인자 a[0] 은 Lua 가 %, 빈칸, 줄바꿈만 %XX 로 바꾼 글이다 (solorun.lua esc 와 같은 방식)
