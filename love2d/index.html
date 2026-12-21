@@ -255,6 +255,45 @@
         });
     }
   };
+  // ───────── 자동 업데이트 (본서버 src/pwa.ts watchForUpdates, applyPendingUpdate 그대로) ─────────
+  // 배포된 version.json 의 빌드가 이 빌드(배포가 넣는 window.DT_BUILD)보다 새것이면: 판을 시작하기 전이면 바로 새로 고치고,
+  // 판 중이면 알림만 띄운 뒤 판이 끝나 메인으로 가거나 다시 하기를 누를 때 새로 고친다. 빌드 번호가 없는 시험 빌드는 확인하지 않는다
+  var UPD = { pending: 0, inGame: false };
+  var RELOAD_KEY = 'digi-tamer-upd';
+  function appBuild() { return Number(window.DT_BUILD || 0); }
+  function fetchNewerBuild() {
+    return fetch('version.json?' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { var b = Number(j && j.build); return b > appBuild() ? b : 0; })
+      .catch(function () { return 0; });
+  }
+  // 새로 고침. 같은 빌드로 2분 안에 또 새로 고치지는 않는다 (무한 새로 고침 방지). 저장 폴더를 내려쓴 뒤 새로 고친다
+  function reloadFor(build) {
+    try {
+      var last = JSON.parse(sessionStorage.getItem(RELOAD_KEY) || 'null');
+      if (last && last.build === build && Date.now() - last.at < 120000) return false;
+      sessionStorage.setItem(RELOAD_KEY, JSON.stringify({ build: build, at: Date.now() }));
+    } catch (e) {}
+    var go = function () { location.reload(); };
+    if (window.LOVE_FLUSH) window.LOVE_FLUSH(2000).then(go, go); else go();
+    return true;
+  }
+  function updCheck() {
+    if (!appBuild()) return;
+    fetchNewerBuild().then(function (b) {
+      if (!b || b === UPD.pending) return;
+      UPD.pending = b;
+      if (!UPD.inGame) reloadFor(b);
+      else if (window.CLOUD_API && window.CLOUD_API.event) window.CLOUD_API.event({ kind: 'update' });
+    });
+  }
+  setTimeout(updCheck, 300);
+  setInterval(updCheck, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') updCheck(); });
+  // Lua 가 알려 주는 판 진행 여부 (본서버 inGame: 판을 시작한 뒤 메인으로 돌아갈 때까지): a[0] = "1" 또는 "0"
+  HANDLERS.upds = function (a) { UPD.inGame = a[0] === '1'; return Promise.resolve({ ok: true }); };
+  // 판이 끝난 뒤 (메인으로, 다시 하기): 받아 둔 업데이트가 있으면 새로 고침하고 reload = true
+  HANDLERS.updapply = function () { return Promise.resolve({ reload: UPD.pending ? reloadFor(UPD.pending) : false }); };
   function bridgeIn(line) {
     var p = line.split(' '), id = p[1], kind = p[2], args = p.slice(3);
     var h = HANDLERS[kind] || (/^c[a-z]+$/.test(kind) && window.CLOUD_HANDLERS && window.CLOUD_HANDLERS[kind]);

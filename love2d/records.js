@@ -81,7 +81,7 @@
     if (!l.length || !API || !API.user() || API.kicked()) return 0;
     flushing = true;
     try {
-      var week = weekKey(), sent = 0, left = [];
+      var week = weekKey(), sent = 0, left = [], marks = [];
       for (var i = 0; i < l.length; i++) {
         var r = l[i];
         // 주간 레이드는 그 주 보스로만 검증: 지난주 판은 버린다
@@ -90,10 +90,14 @@
         if (!ok) { left.push(r); continue; }
         sent++;
         addMyPending(Object.assign({}, r.row, { week: r.row.difficulty === 'daily' ? r.row.week : week }), r.row.season || SEASON);
+        // 로그인 전에 깬 판의 덱이 아직 그대로면 랭킹 반영 덱으로 (본서버 markDeckRanked: Lua 프로필이 한다)
+        if (r.row.cleared && r.deckAt) marks.push({ diff: r.diff, at: r.deckAt });
       }
       // 제출하는 사이 새로 보관된 판은 남긴다
       var added = readOffline().filter(function (x) { return !l.some(function (y) { return y.at === x.at && y.row.time_ms === x.row.time_ms; }); });
       writeOffline(left.concat(added));
+      // 제출한 판이 있으면 Lua 에 알린다 (덱 랭킹 반영 표시, 검증 중 기록 다시 읽기, 알림). 2분마다 하는 제출도 같은 길
+      if (sent && API && API.event) API.event({ kind: 'recflush', sent: sent, marks: marks });
       return sent;
     } finally { flushing = false; }
   }
@@ -114,9 +118,14 @@
     try { addMyPending(JSON.parse(dec(a[0])), Number(a[1]) || 0); } catch (e) { /* 잘못된 줄은 버린다 */ }
     return Promise.resolve({ ok: true });
   };
-  // a[0] = 리플레이 JSON, a[1] = 기록 줄 JSON, a[2] = 버전, a[3] = 난이도
+  // a[0] = 리플레이 JSON, a[1] = 기록 줄 JSON, a[2] = 버전, a[3] = 난이도, a[4] = 저장한 클리어 덱 시각 (없으면 "-", 본서버 deckAt)
   H.creckeep = function (a) {
-    try { keepOffline({ snap: JSON.parse(dec(a[0])), row: JSON.parse(dec(a[1])), version: dec(a[2]), diff: dec(a[3]) }); } catch (e) { return Promise.resolve({ ok: false }); }
+    try {
+      var r = { snap: JSON.parse(dec(a[0])), row: JSON.parse(dec(a[1])), version: dec(a[2]), diff: dec(a[3]) };
+      var deckAt = Number(a[4]);
+      if (a[4] && a[4] !== '-' && Number.isFinite(deckAt)) r.deckAt = deckAt;
+      keepOffline(r);
+    } catch (e) { return Promise.resolve({ ok: false }); }
     return Promise.resolve({ ok: true });
   };
   // 로그인 확인 뒤 보관한 판 제출: a[0] = 닉네임, a[1] = 지금 시즌. 이 뒤로 2분마다, 다시 연결될 때도 제출한다
@@ -134,5 +143,66 @@
     }
     location.href = url;
     return Promise.resolve({ ok: true });
+  };
+  // ───────── 웹판에서 하던 판 (본서버 src/net/record.ts loadResume, clearResume 의 저장 자리 "digi-tamer.resume") ─────────
+  // 러브 판 이어하기는 "digi-tamer.love.resume" 에 따로 둔다. 웹판 판은 그 규칙 보관 빌드(v/lh-<지문>/)가 같은 자리를 읽어 이어한다
+  var WEB_RESUME = 'digi-tamer.resume';
+  H.crecweb = function () {
+    var v = null;
+    try { v = localStorage.getItem(WEB_RESUME); } catch (e) { /* 저장소를 못 쓰는 브라우저 */ }
+    return Promise.resolve({ v: v || '' });
+  };
+  H.crecwebdel = function () {
+    try { localStorage.removeItem(WEB_RESUME); } catch (e) { /* */ }
+    return Promise.resolve({ ok: true });
+  };
+
+  // ───────── 운영 통계 (본서버 cloud.ts logUsage, logGame, logPractice 그대로) ─────────
+  // 테스트 빌드(본서버 TEST_BUILD, 러브 판 records.lua M.SUBMIT = false)에서는 Lua 가 부르지 않는다
+  var usageSent = new Set();
+  // a[0] = 모드, a[1] = 버전. 접속 통계: 하루, 모드마다 한 번
+  H.clogu = function (a) {
+    var mode = dec(a[0]), version = dec(a[1]);
+    var day = new Date().toDateString() + mode;
+    if (usageSent.has(day)) return Promise.resolve({ ok: false });
+    usageSent.add(day);
+    return (async function () {
+      try {
+        var c = await API.sb();
+        await c.rpc('digitamer_log_usage', { p_device: API.deviceId(), p_mode: mode, p_version: version });
+      } catch (e) { /* 통계 실패는 무시 */ }
+      return { ok: true };
+    })();
+  };
+  // a[0] = 판 통계 JSON. 판 통계: 승리, 패배, 포기 모두
+  H.clogg = function (a) {
+    var s;
+    try { s = JSON.parse(dec(a[0])); } catch (e) { return Promise.resolve({ ok: false }); }
+    return (async function () {
+      try {
+        var c = await API.sb();
+        await c.rpc('digitamer_log_game', { p: Object.assign({}, s, { device: API.deviceId() }) });
+      } catch (e) { /* 통계 실패는 무시 */ }
+      return { ok: true };
+    })();
+  };
+  // a[0] = 연습 측정 JSON. 측정이 끝날 때마다 한 줄 (기기당 하루 PRACTICE_LOG_DAY 개까지)
+  var PRACTICE_LOG_DAY = 200;
+  H.clogp = function (a) {
+    var s;
+    try { s = JSON.parse(dec(a[0])); } catch (e) { return Promise.resolve({ ok: false }); }
+    return (async function () {
+      try {
+        var k = 'digi-tamer.practiceLog', day = new Date().toDateString();
+        var cnt = { day: day, n: 0 };
+        try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && v.day === day) cnt = v; } catch (e) { /* */ }
+        if (cnt.n >= PRACTICE_LOG_DAY) return { ok: false };
+        cnt.n++;
+        try { localStorage.setItem(k, JSON.stringify(cnt)); } catch (e) { /* */ }
+        var cl = await API.sb();
+        await cl.rpc('digitamer_log_practice', { p: Object.assign({}, s, { device: API.deviceId() }) });
+      } catch (e) { /* 통계 실패는 무시 */ }
+      return { ok: true };
+    })();
   };
 })();

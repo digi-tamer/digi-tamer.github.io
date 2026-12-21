@@ -558,10 +558,11 @@
   }
 
   // ───────────── supaLobby.ts (대기실: Supabase 실시간 Presence) ─────────────
-  // 본서버 cloud.ts realtimeClient 와 같은 주소, 같은 공개 키 (index.html 의 SB_URL, SB_KEY 를 그대로 쓴다).
-  // 로그인은 이 판의 범위가 아니라서 로그인 정보는 읽지도 저장하지도 않는다.
+  // 본서버 cloud.ts realtimeClient (= sb()) 처럼 로그인과 같은 클라이언트 하나를 같이 쓴다 (cloud.js window.CLOUD_API.sb).
+  // 클라이언트를 따로 만들면 브라우저 콘솔에 "Multiple GoTrueClient" 경고가 난다. cloud.js 가 없을 때만 따로 만든다
   var sbClient = null, sbLib = null;
   async function realtimeClient() {
+    if (window.CLOUD_API && window.CLOUD_API.sb) return window.CLOUD_API.sb();
     if (!sbClient) {
       if (!window.supabase) { if (!sbLib) sbLib = loadScript('supabase.js'); await sbLib; }
       sbClient = window.supabase.createClient(window.SB_URL, window.SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });

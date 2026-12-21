@@ -342,8 +342,9 @@
     return device;
   }
 
-  // 기록 제출(records.js)이 같이 쓰는 것: 클라이언트, 로그인한 사용자, 다른 기기 접속, 접속 확인
-  window.CLOUD_API = { sb: sb, user: function () { return user; }, kicked: function () { return kicked; }, checkSession: checkSession };
+  // 기록 제출(records.js), 여럿이 하는 판 대기실(net.js)이 같이 쓰는 것: 클라이언트 하나(본서버 sb, realtimeClient 와 같이 하나만 만든다),
+  // 로그인한 사용자, 다른 기기 접속, 접속 확인, 기기 번호(본서버 deviceId), Lua 에 알리기
+  window.CLOUD_API = { sb: sb, user: function () { return user; }, kicked: function () { return kicked; }, checkSession: checkSession, deviceId: deviceId, event: luaEvent };
 
   // ───────── 다리 요청 (index.html HANDLERS 에 붙인다) ─────────
   // 인자 a[0] 은 Lua 가 %, 빈칸, 줄바꿈만 %XX 로 바꾼 글이다 (solorun.lua esc 와 같은 방식)
