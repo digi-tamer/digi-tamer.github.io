@@ -19,6 +19,39 @@
     }
   }
 
+  // ───────── 함께하기, 협동하기 기록 (본서버 submitRecord, submitMultiReplay 그대로) ─────────
+  // 기록은 검증기를 거치지 않고 표 digitamer_records 에 바로 넣는다. row 는 Lua 가 만든 기록 줄 (user_id, week, season 은 여기서 붙인다)
+  async function submitRecord(r, season) {
+    if (!API || !API.user() || API.kicked()) return false; // 다른 기기로 넘어간 기기는 기록을 올리지 않는다
+    if (!(await API.checkSession())) return false;
+    try {
+      var c = await API.sb();
+      var row = Object.assign({}, r, { user_id: API.user().id, week: weekKey(), season: season });
+      var res = await c.from('digitamer_records').insert(row);
+      var error = res.error;
+      // season 칸을 아직 안 만든 데이터베이스면 빼고 다시
+      var drop = function (keys) { var o = Object.assign({}, row); keys.forEach(function (k) { delete o[k]; }); return o; };
+      if (error) { error = (await c.from('digitamer_records').insert(drop(['season']))).error; if (!error) return true; }
+      // score, deck 칸을 아직 안 만든 데이터베이스면 빼고 다시
+      if (error && row.score !== undefined) error = (await c.from('digitamer_records').insert(drop(['score', 'season']))).error;
+      if (error && row.deck) error = (await c.from('digitamer_records').insert(drop(['deck', 'score', 'season']))).error;
+      return !error;
+    } catch (e) {
+      return false;
+    }
+  }
+  // 같은 판은 팀원 모두가 같은 key 로 올리고, 서버는 가장 긴 것 하나만 남긴다
+  async function submitMultiReplay(key, replay) {
+    if (!API || !API.user() || API.kicked()) return false;
+    try {
+      var c = await API.sb();
+      var r = await c.rpc('digitamer_mreplay_put', { p_key: key, p_replay: replay });
+      return !r.error && r.data === true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   // ───────── 검증 중인 내 기록 (이 기기, 본서버 readMyPending, addMyPending 그대로) ─────────
   var MY_PENDING = 'digi-tamer.myPending';
   function readMyPending() {
@@ -111,6 +144,18 @@
     var replay;
     try { replay = JSON.parse(dec(a[2])); } catch (e) { return Promise.resolve({ ok: false }); }
     return submitPending(dec(a[0]), dec(a[1]), replay).then(function (ok) { return { ok: ok }; });
+  };
+  // a[0] = 기록 줄 JSON, a[1] = 시즌 (본서버 seasonOf(version))
+  H.crecrec = function (a) {
+    var row;
+    try { row = JSON.parse(dec(a[0])); } catch (e) { return Promise.resolve({ ok: false }); }
+    return submitRecord(row, Number(a[1]) || 0).then(function (ok) { return { ok: ok }; });
+  };
+  // a[0] = 판 key, a[1] = 리플레이 JSON
+  H.crecmrep = function (a) {
+    var replay;
+    try { replay = JSON.parse(dec(a[1])); } catch (e) { return Promise.resolve({ ok: false }); }
+    return submitMultiReplay(dec(a[0]), replay).then(function (ok) { return { ok: ok }; });
   };
   H.crecmy = function () { return Promise.resolve({ json: JSON.stringify(readMyPending()) }); };
   // a[0] = 기록 줄 JSON, a[1] = 지금 시즌
