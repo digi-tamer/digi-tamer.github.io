@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!--DT:iso-->
-<script src="testiso.js?b=1798004992367"></script>
+<script src="testiso.js?b=1798008692529"></script>
 <!--/DT:iso-->
 <title>디지 테이머 · 시험 배포</title>
 <style>
@@ -34,7 +34,7 @@
 <meta name="application-name" content="디지 테이머">
 <meta name="theme-color" content="#151a2a">
 <meta name="dt-version" content="0.99.14">
-<meta name="dt-build" content="1798004992367">
+<meta name="dt-build" content="1798008692529">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
@@ -232,7 +232,7 @@
         digitamer_replay_ids: 1, digitamer_replay: 1, digitamer_clear_ranking: 1, digitamer_daily_clear_ranking: 1,
         digitamer_deck_stats: 1, digitamer_boss_stats: 1, digitamer_syn_stats: 1, digitamer_start_stats: 1,
         digitamer_exp_ranking_s: 1, digitamer_codex_ranking_s: 1, digitamer_codex_ranking: 1, digitamer_tamer_ranking: 1,
-        digitamer_profile_card: 1 }; // digitamer_profile_card: 공개 프로필 읽기 (stable 함수, 쓰기 없음)
+        digitamer_user_by_code: 1, digitamer_profile_card: 1 }; // digitamer_profile_card: 공개 프로필 읽기 (stable 함수, 쓰기 없음)
       var kind = a[0], name = a[1], arg = decodeURIComponent(a[2] || '');
       var req;
       if (kind === 'rpc' && RPC[name]) req = fetch(SB_URL + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: arg || '{}' });
@@ -367,21 +367,21 @@
 <!--DT:cfg-->
 <script>
   // 배포 정보: 빌드 번호(캐시 무효화), 배포 자리(root 본서버, test 시험 배포, sub 하위 폴더)
-  window.DT_BUILD = '1798004992367'; window.DT_VERSION = '0.99.14'; window.DT_MODE = 'test';
+  window.DT_BUILD = '1798008692529'; window.DT_VERSION = '0.99.14'; window.DT_MODE = 'test';
   // love.wasm, game.data 도 빌드 번호를 붙인 주소로 받는다 (Emscripten locateFile)
-  Module.locateFile = function (p) { return /\.(wasm|data)$/.test(p) ? p + '?b=1798004992367' : p; };
+  Module.locateFile = function (p) { return /\.(wasm|data)$/.test(p) ? p + '?b=1798008692529' : p; };
 </script>
 <!--/DT:cfg-->
-<script src="net.js?b=1798004992367"></script>
+<script src="net.js?b=1798008692529"></script>
 <!-- 구글 로그인, 클라우드 프로필 (본서버 src/net/cloud.ts 를 옮긴 것) -->
-<script src="cloud.js?b=1798004992367"></script>
+<script src="cloud.js?b=1798008692529"></script>
 <!-- 판 기록 제출, 옛 규칙 보관 빌드 연결 (본서버 submitPending, archiveUrl) -->
 <script src="records.js"></script>
 <!-- 본서버(웹판) localStorage 기록과 러브 판 저장 폴더 맞추기 -->
 <script src="lsmig.js"></script>
 <!-- 소리 엔진 켜기와 쉬기 (본서버 audio.ts unlockAudio, onHide, onShow) -->
 <script src="webaudio.js"></script>
-<script src="game.js?b=1798004992367"></script>
-<script async src="love.js?b=1798004992367" onload="Love(Module)"></script>
+<script src="game.js?b=1798008692529"></script>
+<script async src="love.js?b=1798008692529" onload="Love(Module)"></script>
 </body>
 </html>

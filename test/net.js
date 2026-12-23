@@ -1198,13 +1198,16 @@
       emit({ e: 'fstatus', code: code, st: o ? (o.ver !== APP_VERSION ? 'version' : o.status) : await presence.status_of(code) });
     }));
   };
-  CMD.freq = async function (code) { if (presence.status === 'off') await presence.start(); const r = await presence.friendRequest(String(code)); emit({ e: 'freqRes', code: code, ok: r.ok, name: r.name || '' }); };
-  CMD.facc = async function (code) { if (presence.status === 'off') await presence.start(); await presence.acceptFriend(String(code)); };
+  CMD.freq = async function (code) { if (presence.status === 'off') await presence.start(); const r = await presence.friendRequest(String(code)); const mail = !r.ok && await mailSend(String(code), 'freq'); emit({ e: 'freqRes', code: code, ok: r.ok, mail: mail, name: r.name || '' }); };
+  CMD.facc = async function (code) { if (presence.status === 'off') await presence.start(); if (!(await presence.acceptFriend(String(code)))) void mailSend(String(code), 'facc'); };
   CMD.invite = async function (code) {
     const r = online.host || online.guest, s = r && r.state;
     if (!s) return;
     if (online.host) online.host.invited.add(String(code));
-    const res = await presence.invite(String(code), { room: s.code, roomName: s.name, pw: online.host ? online.host.password : '', diff: s.diff });
+    const inv = { room: s.code, roomName: s.name, pw: online.host ? online.host.password : '', diff: s.diff };
+    let res = await presence.invite(String(code), inv);
+    // P2P 로 안 닿으면 서버 우편
+    if (res === 'off' && (await mailSend(String(code), 'inv', inv, MAIL_VER()))) res = 'ok';
     emit({ e: 'inviteRes', code: code, r: res });
   };
   CMD.presence = function () { if (presence.status === 'off') return presence.start(); };
@@ -1212,21 +1215,21 @@
   // ───────────── 내 접속 표시 (online.ts start, ping, pingNow, mail.ts heartbeat, onlinePing, onlineBye, onlineOf) ─────────────
   // 본서버처럼 앱이 켜져 있는 동안 내 사용자 피어(P2P 상태 확인, 친구 요청, 초대)를 열어 두고, 서버에 접속 신호를 2분마다 올린다.
   // 친구 목록의 접속 표시는 서버 표(digitamer_online_of, 90초 안에 신호가 있었던 사람)를 먼저 보고 없으면 P2P 로 묻는다.
-  // 친구 우편(요청, 수락, 초대를 서버에 맡겨 두는 것)은 러브 판에 아직 없어서 접속 신호로 우편을 꺼내지 않는다 (p_mail false).
+  // 친구 우편도 같은 신호로 꺼낸다 (아래 checkMail, handleMail).
   // Lua 가 pres 로 알려 주는 것: 친구 코드, 우편함 비밀값, 판 진행 중인지 (본서버 hooks.inGame = 판이 준비나 전투 중)
-  var PRES = { code: '', secret: '', playing: false, started: false };
+  var PRES = { code: '', secret: '', playing: false, started: false, pending: [] };
   var myStatus = function () { return (PRES.playing || inGame) ? 'busy' : (online.host || online.guest) ? 'room' : 'on'; };
   async function rpc(name, args) {
     const c = await realtimeClient();
     return c.rpc(name, args);
   }
   // 시험 배포(/test/)에서는 접속 신호를 올리지 않는다
-  async function heartbeat() {
+  async function heartbeat(takeMail) {
     if (window.DT_MODE === 'test') return null;
     try {
-      const r = await rpc('digitamer_heartbeat', { p_code: PRES.code, p_secret: PRES.secret, p_ver: APP_VERSION, p_status: myStatus(), p_mail: false });
+      const r = await rpc('digitamer_heartbeat', { p_code: PRES.code, p_secret: PRES.secret, p_ver: APP_VERSION, p_status: myStatus(), p_mail: takeMail });
       if (r.error || !r.data) return null;
-      return { ok: !!r.data.ok };
+      return { ok: !!r.data.ok, mail: r.data.mail || [] };
     } catch (e) { return null; }
   }
   async function onlinePing() {
@@ -1248,27 +1251,103 @@
       return new Map((r.data || []).map(function (x) { return [x.code, { ver: x.ver, status: x.status }]; }));
     } catch (e) { return null; }
   }
+  // ───────────── 친구 우편 (mail.ts, mailWake.ts, online.ts checkMail, handleMail) ─────────────
+  // 상대가 꺼져 있거나 P2P 가 안 닿으면 요청, 수락, 초대를 서버에 맡기고, 받는 쪽은 "우편 왔음" 신호가 오면 꺼낸다.
+  // 방은 배포 자리마다 이름(PREFIX)이 달라 서로 못 들어가므로, 초대의 버전 값에 배포 자리를 붙여 다른 자리의 초대는 버린다.
+  // 시험 배포(/test/)는 서버에 쓰지 않으므로 우편도 쓰지 않는다.
+  var MAIL_VER = function () { return PREFIX === 'digitamer1-' ? APP_VERSION : APP_VERSION + ' ' + PREFIX; };
+  var mailBusy = false, mailResent = false, mailWaiting = false, mailCh = null, mailCode = '', mailLive = false;
+  var mailChName = function (code) { return (PREFIX + 'mail-' + code).replace(/[^A-Za-z0-9_-]/g, '_'); };
+  async function mailSend(to, kind, payload, ver) {
+    if (window.DT_MODE === 'test') return false;
+    try {
+      const me = meOf();
+      const r = await rpc('digitamer_mail_send', { p_to: to, p_from: me.code, p_name: me.name, p_kind: kind, p_payload: payload || {}, p_ver: ver || '' });
+      const ok = !r.error && r.data === true;
+      if (ok) void wakeMail(to);
+      return ok;
+    } catch (e) { return false; }
+  }
+  async function wakeMail(to) {
+    try {
+      const c = await realtimeClient(), t = c.channel(mailChName(to));
+      await t.send({ type: 'broadcast', event: 'wake', payload: {} });
+      void c.removeChannel(t);
+    } catch (e) { /* 상대는 접속 신호나 10초 꺼내기로 받는다 */ }
+  }
+  async function listenMail(code) {
+    if (window.DT_MODE === 'test' || !code || (code === mailCode && mailCh)) return;
+    try {
+      const c = await realtimeClient();
+      if (mailCh) { void c.removeChannel(mailCh); mailCh = null; mailLive = false; }
+      mailCode = code;
+      const wake = function () { if (myStatus() === 'busy') mailWaiting = true; else void checkMail(); };
+      const ch = c.channel(mailChName(code), { config: { broadcast: { self: false } } });
+      ch.on('broadcast', { event: 'wake' }, wake);
+      ch.subscribe(function (st) { mailLive = st === 'SUBSCRIBED'; if (mailLive) wake(); });
+      mailCh = ch;
+    } catch (e) { mailLive = false; }
+  }
+  // 처음 한 번: 수락 대기 중인 친구 요청을 서버로 다시 보내 둔다
+  function resendPending() {
+    if (mailResent) return;
+    mailResent = true;
+    PRES.pending.forEach(function (code) { void mailSend(code, 'freq'); });
+  }
+  async function checkMail() {
+    if (window.DT_MODE === 'test' || mailBusy || !PRES.code || !PRES.secret) return;
+    mailBusy = true;
+    try {
+      resendPending();
+      const r = await rpc('digitamer_mail_take', { p_code: PRES.code, p_secret: PRES.secret });
+      if (!r.error) handleMail(r.data);
+    } catch (e) { /* 다음에 다시 */ } finally { mailBusy = false; }
+  }
+  function handleMail(list) {
+    (list || []).forEach(function (m) {
+      const from = { code: String(m.from_code), name: String(m.from_name || '').slice(0, 8) };
+      if (m.kind === 'freq' || m.kind === 'facc') emit({ e: m.kind, code: from.code, name: from.name });
+      else if (m.kind === 'inv') {
+        if (m.ver !== MAIL_VER() || myStatus() === 'busy') return;
+        const pl = m.payload || {};
+        emit({ e: 'inv', from: from, room: String(pl.room || ''), roomName: String(pl.roomName || ''), pw: String(pl.pw || ''), diff: String(pl.diff || '') });
+      }
+    });
+  }
   var lastPing = 0, hbOk = null;
   async function ping() {
     if (!PRES.code || !PRES.secret) return;
     const gap = hbOk === false ? 55000 : 115000;
     if (lastPing && Date.now() - lastPing < gap) return;
     lastPing = Date.now();
+    const takeMail = myStatus() !== 'busy' && !mailBusy;
+    resendPending();
     if (hbOk !== false) {
-      const r = await heartbeat();
-      if (r) { hbOk = true; return; }
-      if (hbOk === null) hbOk = false; // 함수가 아직 없음: 예전 방식
+      if (takeMail) mailBusy = true;
+      try {
+        const r = await heartbeat(takeMail);
+        if (r) { hbOk = true; if (takeMail) handleMail(r.mail); return; }
+        if (hbOk === null) hbOk = false; // 함수가 아직 없음: 예전 방식
+      } finally { if (takeMail) mailBusy = false; }
     }
     await onlinePing();
+    if (takeMail) void checkMail();
   }
   function pingNow() { if (Date.now() - lastPing > 5000) { lastPing = 0; void ping(); } }
-  CMD.pres = function (code, secret, playing) {
+  CMD.pres = function (code, secret, playing, pending) {
+    PRES.pending = String(pending || '').split(',').filter(Boolean);
     PRES.code = String(code || ''); PRES.secret = String(secret || ''); PRES.playing = !!playing;
     if (PRES.started) return;
     PRES.started = true;
     if (presence.status === 'off') void presence.start().catch(function () {});
     setInterval(function () { if (document.visibilityState === 'visible') void ping(); }, 60000);
     setTimeout(function () { void ping(); }, 2000);
+    void listenMail(PRES.code);
+    setInterval(function () {
+      void listenMail(PRES.code); // 친구 코드가 바뀌었으면 다시 연결
+      if (document.visibilityState !== 'visible' || myStatus() === 'busy') return;
+      if (!mailLive || mailWaiting) { mailWaiting = false; void checkMail(); }
+    }, 10000);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pingNow(); });
     window.addEventListener('pagehide', onlineBye);
   };
