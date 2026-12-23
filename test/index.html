@@ -1,217 +1,387 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="디지 테이머" />
-    <meta name="application-name" content="디지 테이머" />
-    <meta name="theme-color" content="#151a2a" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet" />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="icon" href="icons/icon-192.png" />
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-    <title>디지 테이머 · 랜덤 디펜스</title>
-    <script type="module" crossorigin src="./assets/index-DAadoyS4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-95_LLtcy.css">
-  </head>
-  <body>
-    <!-- 450×800 세로 고정 무대: 창 크기에 맞춰 통째로 확대/축소 -->
-    <div id="wrap">
-    <div id="stage">
-    <canvas id="view"></canvas>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!--DT:iso-->
+<script src="testiso.js?b=1798004992367"></script>
+<!--/DT:iso-->
+<title>디지 테이머 · 시험 배포</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+  canvas#canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; visibility: hidden; touch-action: none; outline: none; }
+  /* 시작 로딩: 본서버 #boot 와 같은 모양 (가운데 로고, 진행 글, 진행 막대) */
+  #loading { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px; box-sizing: border-box;
+    background: radial-gradient(ellipse at 50% 40%, #10214a 0%, #060b1a 70%); transition: opacity 0.35s ease; }
+  #loading.done { opacity: 0; pointer-events: none; }
+  #loading .logo { text-align: center; margin-bottom: 16px; }
+  #loading .logo-en { display: block; font: 700 13px/1 sans-serif; letter-spacing: 4px; color: #5fd6ff; text-shadow: 0 0 8px rgba(79, 214, 255, 0.8); margin-bottom: 6px; }
+  #loading .logo-ko { margin: 0; font: 400 min(78px, 17vw)/1.02 "Black Han Sans", "Jua", sans-serif; letter-spacing: 2px;
+    background: linear-gradient(180deg, #fffbd0 0%, #ffe14a 38%, #ff9a1a 68%, #ff5a00 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 2px #0b2a66; filter: drop-shadow(0 4px 0 #0b2a66) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5)); }
+  #boot-text { font-family: "Jua", "Black Han Sans", sans-serif; color: #5fd6ff; min-height: 1.2em; text-align: center; font-size: 18px; }
+  #load-bar { width: min(340px, 72vw); height: 10px; margin-top: 8px; padding: 2px; border-radius: 4px; background: #071230; box-shadow: inset 0 0 0 2px #2a4a8a; }
+  #load-bar i { display: block; height: 100%; width: var(--p, 0%); border-radius: 1px; background: repeating-linear-gradient(90deg, #5fd6ff 0 6px, #2fa8e6 6px 8px); transition: width 0.2s; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<!--DT:head-->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="디지 테이머">
+<meta name="application-name" content="디지 테이머">
+<meta name="theme-color" content="#151a2a">
+<meta name="dt-version" content="0.99.14">
+<meta name="dt-build" content="1798004992367">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<!--/DT:head-->
+</head>
+<body>
+<div id="loading">
+  <div class="logo"><span class="logo-en">DIGITAL MONSTER RANDOM DEFENSE</span><h1 class="logo-ko">디지 테이머</h1></div>
+  <div id="boot-text">에셋 불러오는 중…</div>
+  <div id="load-bar" aria-hidden="true"><i></i></div>
+</div>
+<canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+<script>
+  var loading = document.getElementById('loading');
+  var shown = false;
+  var bootText = document.getElementById('boot-text'), loadBar = document.querySelector('#load-bar i');
+  function bootStep(text, p) { bootText.textContent = text; loadBar.style.setProperty('--p', Math.round(p * 100) + '%'); }
+  // 신호가 끝내 오지 않아도 화면이 막히지 않게 한다
+  setTimeout(function () { showGame(); }, 25000);
+  function showGame() {
+    if (shown) return; shown = true;
+    document.getElementById('canvas').style.visibility = 'visible';
+    bootStep('', 1);
+    loading.classList.add('done');
+    setTimeout(function () { loading.style.display = 'none'; }, 400);
+  }
+  var Module = {
+    arguments: ["./game.love"],
+    INITIAL_MEMORY: 67108864,
+    printErr: console.error.bind(console),
+    print: function (t) { if (t === '@@READY') { showGame(); return; } if (t === '@@QUIT') { backQuit(); return; } if (typeof t === 'string' && t.indexOf('@@BR ') === 0) bridgeIn(t); else console.log(t); },
+    canvas: document.getElementById('canvas'),
+    setStatus: function (t) {
+      if (shown) return;
+      // 받은 양 "(받은 양/전체)" 이 오면 진행 막대에 반영한다 (받기 80%, 그 뒤 게임 준비)
+      var m = t && /\((\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\)/.exec(t);
+      if (m && +m[2] > 0) { var p = Math.min(1, +m[1] / +m[2]); bootStep('에셋 불러오는 중… ' + Math.round(p * 100) + '%', p * 0.8); }
+      else if (!t && Module.totalDependencies > 0 && Module.remainingDependencies === 0) bootStep('게임 준비 중…', 0.9);
+      if (t) { }
+      else if (Module.remainingDependencies === 0) {
+        // 파일을 다 받아도 게임이 첫 화면을 그릴 때까지 불러오는 중 화면을 유지한다 (showGame)
+      }
+    },
+    totalDependencies: 0, remainingDependencies: 0,
+    monitorRunDependencies: function (left) {
+      this.remainingDependencies = left;
+      this.totalDependencies = Math.max(this.totalDependencies, left);
+      Module.setStatus(left ? '불러오는 중' : '');
+    }
+  };
 
-    <!-- 위: 라운드 · 적 수 · 재화 · 메뉴 -->
-    <header id="topbar">
-      <div class="pill" id="pill-round"><span id="stage-info"></span></div>
-      <div class="pill" id="pill-enemy" title="내 필드 적 수 / 패배 한도"><div class="pe-t"><span id="enemy-count"></span><span id="wave"></span></div><div class="gb"><i id="enemy-bar"></i></div></div>
-      <div class="pill" id="pill-res">
-        <span class="r" id="res-wisps" title="라운드마다 지급되는 데이터입니다."><img class="ico pxi" src="assets/img/res_data.png" alt=""><b id="wisps"></b></span>
-        <span class="r" id="res-ult" title="가운데 「궁극체 소환」에 사용하는 궁극체 데이터입니다." hidden><img class="ico pxi" src="assets/img/res_ult.png" alt=""><b id="ult-n"></b></span>
-        <span class="r" title="목재"><img class="ico pxi" id="wood-ico" alt=""><b id="wood"></b></span>
-        <span class="r" title="골드"><img class="ico pxi" src="assets/img/res_gold.png" alt=""><b id="gold"></b></span>
-      </div>
-      <button id="btn-pause" class="pill" title="메뉴 (P)">⏸</button>
-    </header>
-    <!-- 그 아래: 라인이면 보스 칩, 파일섬이면 보스 체력 + 구역 넘기기 -->
-    <div id="ctx">
-      <div id="bosses"></div>
-      <div id="zonebar" hidden>
-        <div id="zb-switch"><button id="zb-prev" class="pill"></button><div id="zb-dots"></div><button id="zb-next" class="pill"></button></div>
-        <div id="zb-boss"></div>
-      </div>
-    </div>
-    <div id="guide"><div id="g-island" class="g-line"></div><div id="g-target" class="g-line"></div></div>
-    <!-- 오른쪽: 화면 바꾸기 (나 · 파일섬 · 다른 플레이어) -->
-    <nav id="players"></nav>
-    <div id="danger"></div>
-    <div id="groups"></div>
-    <div id="chat-log"></div>
-    <div id="chat-box">
-      <div class="chat-row"><input id="chat-input" type="text" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="메시지 · Enter 보내기 · -명령어" /><button id="chat-close" type="button">✕</button></div>
-      <div id="chat-quick"></div>
-    </div>
-    <div id="messages"></div>
-    <div id="boss-banner"></div>
-    <div id="announce"></div>
-    <div id="mode"></div>
-    <button id="boss-focus" class="btn pink" hidden></button>
-    <button id="coop-arrow" hidden></button>
-    <button id="recall-btn" class="btn navy" hidden></button>
-
-    <!-- 선택한 디지몬 · 적 정보 (아래 도크 위에 뜬다) -->
-    <section id="info-card" hidden><div id="info"></div><div id="commands"></div><div id="card-send"></div></section>
-    <!-- 내 디지몬 목록 (열고 닫는 시트) -->
-    <section id="roster" class="sheet">
-      <div class="rs-head"><b>내 디지몬</b><span id="rs-count" class="dim"></span><span id="rs-ready" class="rs-badge" hidden></span><button id="rs-close" class="x-btn" title="닫기">✕</button></div>
-      <div id="rs-ptabs" class="seg" hidden></div>
-      <div id="rs-list"></div>
-      <div id="rs-send"><div class="rs-send-h"><span id="rs-send-n">디지몬을 골라서 보내기 (＋로 여러 종류)</span></div>
-        <div class="rs-send-b"><button data-to="lane" title="내 라인으로">🌿<small>라인</small></button><button data-to="story" title="스토리 보스 구역">📖<small>스토리</small></button><button data-to="boss" title="파일섬 보스 구역">👑<small>섬보스</small></button><button data-to="pouch" title="대기석으로 보냅니다. 싸우지 않고 조합 재료로만 사용합니다.">💤<small>대기</small></button><button data-sell class="sell" title="고른 디지몬을 모두 판매합니다. 한 번 더 누르면 확정됩니다.">💰<small>판매</small></button></div></div>
-      <div class="rs-foot"><button id="rs-boss" class="btn pink small">⚔ 보스 집중</button><button id="rs-raid" class="btn small" title="라인을 지킬 화력은 남기고, 남는 디지몬을 섬 보스에게 보냅니다. 섬 보스가 없으면 스토리 보스에게 보냅니다.">🏝 공격대</button></div>
-      <div id="rs-pouch" class="rs-foot" hidden><button id="rs-pack" class="btn navy small" title="이 등급 디지몬을 모두 주머니에 담습니다. 섬에 간 디지몬은 제외됩니다.">📥 일괄 담기</button><button id="rs-unpack" class="btn small" title="주머니에 담은 이 등급 디지몬을 모두 대기석으로 보냅니다.">💤 모두 대기석</button><button data-sell class="btn small rs-sell-all" title="고른 디지몬을 모두 판매합니다. 한 번 더 누르면 확정됩니다.">💰 판매</button></div>
-    </section>
-    <!-- 도박 · 강화 시트 -->
-    <section id="sheet" class="sheet"><div class="sh-head"><b id="sheet-title"></b><button id="sheet-close" class="x-btn" title="닫기">✕</button></div><div id="sheet-body"></div></section>
-
-    <!-- 아래: 도크 -->
-    <footer id="hud">
-      <div id="hud-row">
-        <button id="btn-roster" class="pill"><span class="ic">📋</span><span id="br-label">전체</span><span id="br-ready" class="rs-badge" hidden></span></button>
-        <div id="wisp-row"></div>
-        <button id="btn-skip" type="button" class="pill skip-pill" hidden title="다음 라운드 바로 시작"><span class="sk-ic">⏭</span><b id="skip-label">스킵</b></button>
-        <button id="btn-form" type="button" class="pill" title="편성: 라인 · 섬 보스 · 스토리 자리 바꾸기"><span class="ic">⇄</span><b>편성</b></button>
-        <button id="btn-chat" class="pill" title="채팅 (Enter)">💬</button>
-      </div>
-      <!-- 내 디지몬 카드덱 (종류별 한 장 · 유년기는 개수만) -->
-      <div id="deck"></div>
-      <!-- 가로 · 함께하기: 플레이어 라인 버튼 (위쪽 탭 줄 대신 사이드바에) -->
-      <div id="side-players" hidden></div>
-      <div id="dock">
-        <button class="db" id="dk-gamble"><span class="ic">🎲</span>교환소</button>
-        <button class="db" id="dk-upgrade"><span class="ic">⚔️</span>강화<small id="dk-upg-lv"></small></button>
-        <button id="dk-summon"><img data-img="digivice" alt=""><span id="dk-summon-l">소환</span><small id="dk-wisps"></small></button>
-        <button class="db" id="btn-book"><img class="ico" data-img="book" alt="">조합표</button>
-        <button class="db" id="dk-bag"><span class="ic">🎒</span>가방<span id="dk-bag-n" class="badge" hidden></span></button>
-      </div>
-      <div id="minimap-wrap" hidden><canvas id="minimap"></canvas></div>
-    </footer>
-
-    <div id="tooltip"></div>
-
-    <div id="book" class="overlay">
-      <div class="panel wide">
-        <div class="panel-head"><h2>조합표</h2><button class="x-btn" title="닫기 (T)" onclick="document.getElementById('btn-book').click()">✕</button></div>
-        <div id="book-body"></div>
-      </div>
-    </div>
-
-    <div id="formation" class="overlay">
-      <div class="panel fm-panel">
-        <div class="panel-head"><h2>편성</h2><button id="fm-close" class="x-btn" title="닫기">✕</button></div>
-        <div id="fm-body"></div>
-      </div>
-    </div>
-
-    <div id="picker" class="overlay">
-      <div class="panel wide">
-        <div class="panel-head"><h2 id="picker-title">선택권</h2><button id="picker-close" class="x-btn" title="닫기 (Esc)">✕</button></div>
-        <div id="picker-body"></div>
-      </div>
-    </div>
-
-    <div id="pause" class="overlay"><div class="panel"><h1>메뉴</h1><p class="dim" id="pause-sub">일시정지 중입니다. P 키를 누르면 계속합니다.</p>
-      <div class="vol-rows"><section class="set-grp set-snd"><h4 class="set-gh">소리</h4><div class="vol-row"><span>배경음</span><button type="button" class="vol-mute" id="vol-bgm-m" title="음소거"></button><input id="vol-bgm" type="range" min="0" max="100" step="5" aria-label="배경음"><b id="vol-bgm-v"></b></div>
-        <div class="vol-row"><span>효과음</span><button type="button" class="vol-mute" id="vol-sfx-m" title="음소거"></button><input id="vol-sfx" type="range" min="0" max="100" step="5" aria-label="효과음"><b id="vol-sfx-v"></b></div></section>
-        <section class="set-grp set-view"><h4 class="set-gh">화면</h4><div class="vol-row orient-row" id="dot-row"><span>디지몬 도트</span><div class="seg orient-seg"><button type="button" data-ds="up">디지몬업</button><button type="button" data-ds="vital">바이탈브레스</button></div></div>
-        <div class="vol-row orient-row" id="fx-row"><span>전투 효과</span><div class="seg orient-seg"><button type="button" data-fx="full">전부</button><button type="button" data-fx="lite">간단</button></div></div>
-        <div class="vol-row orient-row" id="dmgnum-row"><span>피해량 표</span><div class="seg orient-seg"><button type="button" data-dn="1">표시</button><button type="button" data-dn="0">숨김</button></div></div>
-        <div class="vol-row orient-row" id="gfx-row"><span>그래픽</span><div class="seg orient-seg"><button type="button" data-gfx="high">상</button><button type="button" data-gfx="mid">중</button><button type="button" data-gfx="low">하</button></div></div>
-        <div class="vol-row orient-row" id="orient-row" hidden><span>화면</span><div class="seg orient-seg"><button type="button" data-o="any"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4a8 8 0 0 1 7.4 5M20 4v5h-5M12 20a8 8 0 0 1-7.4-5M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>자동</button><button type="button" data-o="portrait"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="17.5" width="4" height="1.6" rx="0.8" fill="currentColor"/></svg>세로</button><button type="button" data-o="landscape"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17.5" y="10" width="1.6" height="4" rx="0.8" fill="currentColor"/></svg>가로</button></div></div><p class="orient-hint dim small" id="orient-hint" hidden>웹에서는 전체 화면일 때만 고정됩니다. 항상 고정하려면 앱으로 설치해 주세요.</p></section>
-        <section class="set-grp set-play"><h4 class="set-gh">게임 진행</h4><div class="vol-row orient-row" id="bret-row"><span>보스 처치 후</span><div class="seg orient-seg"><button type="button" data-br="1">라인 복귀</button><button type="button" data-br="0">그대로</button></div></div>
-        <div class="vol-row orient-row" id="sauto-row"><span>스토리 진행</span><div class="seg orient-seg"><button type="button" data-sa="0">직접 선택</button><button type="button" data-sa="1">자동</button></div></div>
-        <div class="vol-row orient-row" id="skipc-row"><span>라운드 스킵</span><div class="seg orient-seg"><button type="button" data-sc="1">두 번 클릭</button><button type="button" data-sc="0">한 번 클릭</button></div></div>
-        <div class="vol-row orient-row" id="keys-row"><span>단축키</span><div class="seg orient-seg"><button type="button" id="btn-keymap">변경</button></div></div></section></div>
-      <div class="pause-opts"><button id="btn-full" class="btn navy">⛶ 전체 화면</button><button id="btn-help-in" class="btn navy">❔ 방법</button></div>
-      <div class="start-actions"><button id="btn-resume" class="btn gold">계속하기</button><button id="btn-giveup" class="btn pink">포기하기</button></div></div></div>
-    <div id="online" class="overlay"><div class="panel wide online-panel"><div class="panel-head"><h2 id="online-title">함께하기</h2><button id="online-close" class="x-btn" title="닫기">✕</button></div><div id="online-body"></div></div></div>
-    <div id="net-toast"></div>
-    <div id="menu-modal" class="overlay"><div class="panel wide menu-panel"><div class="panel-head"><h2 id="mm-title"></h2><button id="mm-close" class="x-btn" title="닫기">✕</button></div><div id="mm-body"></div></div></div>
-    <div id="settings" class="overlay"><div class="panel"><div class="panel-head"><h2>설정</h2><button id="settings-close" class="x-btn" title="닫기">✕</button></div>
-      <div id="settings-vol"></div>
-      <div class="pause-opts"><button id="set-full" class="btn navy">⛶ 전체 화면</button></div>
-      <p class="dim small set-note">설정은 이 기기에 저장됩니다.</p></div></div>
-    <div id="end" class="overlay"></div>
-
-    <div id="start" class="overlay show booting">
-      <div class="start-bg"></div>
-      <div class="start-hex"></div>
-      <div class="start-shade"></div>
-      <div id="version-badge"></div>
-      <button id="me-chip" class="me-chip" title="프로필">
-        <span class="me-icon"><img data-img="digivice" alt=""></span>
-        <span class="me-text"><span class="nick">테이머</span><span class="exp"><i class="exp-tag">EXP</i> <b>0</b></span></span>
-        <span class="me-go" aria-hidden="true">›</span>
-      </button>
-      <div id="boot">
-        <div class="logo">
-          <span class="logo-en">DIGITAL MONSTER RANDOM DEFENSE</span>
-          <h1 class="logo-ko">디지 테이머</h1>
-        </div>
-        <div id="boot-text">에셋 불러오는 중…</div>
-        <div id="load-bar" aria-hidden="true"><i></i></div>
-      </div>
-      <div class="start-wrap">
-        <div class="start-art">
-          <img class="cone" data-img="ui_cone" alt="">
-          <img class="isl isl2" data-img="island2" alt="">
-          <img class="isl isl1" data-img="island" alt="">
-          <img class="isl isl3" data-img="island3" alt="">
-          <img class="ring" data-img="ui_ring" alt="">
-          <img class="glow" data-img="ui_glow" alt="">
-          <img class="dv" data-img="digivice" alt="">
-        </div>
-        <div class="start-menu">
-          <div class="logo">
-            <span class="logo-en">DIGITAL MONSTER RANDOM DEFENSE</span>
-            <h1 class="logo-ko">디지 테이머</h1>
-          </div>
-          <div id="loading"></div>
-          <div class="main-menu">
-            <div class="solo-row">
-              <button id="btn-solo" class="btn gold big" disabled><img data-img="ui_icPlay" alt="">혼자하기</button>
-              <button id="btn-daily" class="btn big daily" disabled><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="2.4"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 13.2l1.6-1v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>데일리런</button>
-            </div>
-            <div class="solo-row">
-              <button id="btn-together" class="btn big" disabled><img data-img="ui_icPeople" alt="">함께하기</button>
-              <button id="btn-coop" class="btn green big" disabled><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><circle cx="16" cy="8" r="3.2" fill="currentColor"/><path d="M2.5 19.5c0-3.3 2.5-5.5 5.5-5.5 1.6 0 3 .6 4 1.6 1-1 2.4-1.6 4-1.6 3 0 5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M10.2 17.2l1.8 1.6 1.8-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>협동하기</button>
-            </div>
-            <div class="solo-row">
-              <button id="btn-rank" class="btn navy big"><img data-img="ui_icStar" alt="">랭킹</button>
-              <button id="btn-stats" class="btn navy big mm-stats"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="12" width="3.6" height="6.5" rx="1" fill="currentColor"/><rect x="10.2" y="7" width="3.6" height="11.5" rx="1" fill="currentColor"/><rect x="15.4" y="3.5" width="3.6" height="15" rx="1" fill="currentColor"/></svg>통계</button>
-            </div>
-            <div class="menu-row">
-              <button id="btn-shop" class="btn purple"><img data-img="ui_ruby" alt="">유물</button>
-              <button id="btn-codex" class="btn green"><span class="ic-emoji">📖</span>도감</button>
-              <button id="btn-help" class="btn navy"><img data-img="ui_icHelp" alt="">방법</button>
-              <button id="btn-settings" class="btn navy" title="설정"><span class="ic-emoji">⚙️</span>설정</button>
-            </div>
-            <button id="btn-install" class="btn green install" hidden>📲 앱으로 설치</button>
-            <button id="btn-live" class="btn pink" hidden>본서버로 이동</button>
-            <p id="test-hint" class="dim small" hidden>테스트 서버에서는 기록과 랭킹이 저장되지 않습니다.</p>
-          </div>
-          <p id="install-hint" class="dim small" hidden>아이폰과 아이패드에서는 Safari 하단의 <b>공유</b> 버튼을 누른 뒤 <b>홈 화면에 추가</b>를 선택해 주십시오.</p>
-        </div>
-      </div>
-      <p class="start-foot">비영리 팬게임 · 원본 맵 디지몬 랜덤 디펜스 R3.11 · 디지몬UP · 바이탈 브레스 · Wikimon<br>디지몬 관련 권리는 원저작권자에게 있습니다 · <button id="btn-credits" class="foot-link">크레딧 ›</button></p>
-    </div>
-
-    </div>
-    </div>
-    <div id="rotate"><div class="phone"></div><div>화면을 <b>세로</b>로 회전해 주십시오.</div><small>디지 테이머는 세로 화면 전용입니다.</small></div>
-  </body>
+  // 자바스크립트 다리: Lua 가 출력한 "@@BR 번호 종류 인자" 한 줄을 받아 인터넷 요청을 대신 하고,
+  // 결과를 Lua 표 문장으로 /bridge/r<번호>.lua 에 써 준다 (bridge.lua 가 읽음)
+  var SB_URL = 'https://qlqvnzfllozxrxpmtptb.supabase.co';
+  var SB_KEY = 'sb_publishable_UtuusZS92D-Ff5ctmTw1eQ_-Ho5I23_';
+  function luaStr(s) {
+    s = String(s == null ? '' : s);
+    var o = '"';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i), n = s.charCodeAt(i);
+      if (c === '\\') o += '\\\\'; else if (c === '"') o += '\\"'; else if (c === '\n') o += '\\n';
+      else if (n < 32) o += '\\' + n; else o += c;
+    }
+    return o + '"';
+  }
+  function toLua(v) {
+    if (v === null || v === undefined) return 'nil';
+    if (typeof v === 'boolean') return v ? 'true' : 'false';
+    if (typeof v === 'number') return isFinite(v) ? String(v) : '0';
+    if (typeof v === 'string') return luaStr(v);
+    if (Array.isArray(v)) return '{' + v.map(toLua).join(',') + '}';
+    var parts = [];
+    for (var k in v) if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)) parts.push(k + '=' + toLua(v[k]));
+    return '{' + parts.join(',') + '}';
+  }
+  function bridgeOut(id, value) {
+    var name = 'r' + id + '.lua';
+    var bytes = new TextEncoder().encode('return ' + toLua(value));
+    try { Module.FS_unlink('/bridge/' + name); } catch (e) {}
+    try { Module.FS_createPath('/', 'bridge', true, true); } catch (e) {}
+    Module.FS_createDataFile('/bridge', name, bytes, true, true);
+  }
+  // 디지몬 그림: 원래 게임 시험 서버(/test/)의 assets 를 받아 파일 계통에 쓴다
+  var ASSET_BASE = './'; // DT:asset
+  // 그림 내용 지문 (원래 게임 assets.ts assetUrl 과 같은 방식): 주소 뒤에 ?h= 를 붙여, 내용이 바뀐 시트를
+  // 본서버 서비스 워커 캐시가 옛 그림으로 돌려주지 않게 한다 (칸 정보는 새것인데 시트만 옛것이면 대기 동작 발 위치가 어긋난다)
+  var ASSET_HASHES = fetch(ASSET_BASE + 'assets/hashes.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+  var HANDLERS = {
+    file: function (a, id) {
+      var path = a[0];
+      if (!/^assets\/[A-Za-z0-9_\/.\-]+$/.test(path)) return Promise.reject(new Error('허용하지 않는 경로입니다.'));
+      return ASSET_HASHES.then(function (H) { return fetch(ASSET_BASE + path + (H[path] ? '?h=' + H[path] : '')); }).then(function (r) { if (!r.ok) throw new Error('그림 응답 ' + r.status); return /\.webp$/.test(path) ? r.blob() : r.arrayBuffer(); })
+        // webp 는 러브가 읽지 못한다: 브라우저가 풀어서 PNG 바이트로 바꿔 넘긴다
+        .then(function (d) {
+          if (!(d instanceof Blob)) return d;
+          return createImageBitmap(d).then(function (bm) {
+            var c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+            c.getContext('2d').drawImage(bm, 0, 0);
+            return new Promise(function (ok, no) { c.toBlob(function (o) { o ? ok(o.arrayBuffer()) : no(new Error('그림 변환 실패')); }, 'image/png'); });
+          });
+        })
+        .then(function (buf) {
+          var name = 'f' + id + '.bin';
+          try { Module.FS_unlink('/bridge/' + name); } catch (e) {}
+          try { Module.FS_createPath('/', 'bridge', true, true); } catch (e) {}
+          Module.FS_createDataFile('/bridge', name, new Uint8Array(buf), true, true);
+          return { path: '/bridge/' + name };
+        });
+    },
+    // 시험판 자리의 파일 (미리 구운 맵 maps/)
+    lfile: function (a, id) {
+      var path = a[0];
+      if (!/^maps\/[A-Za-z0-9_.\-]+$/.test(path)) return Promise.reject(new Error('허용하지 않는 경로입니다.'));
+      return fetch(path).then(function (r) { if (!r.ok) throw new Error('맵 응답 ' + r.status); return r.arrayBuffer(); })
+        .then(function (buf) {
+          var name = 'm' + id + '.bin';
+          try { Module.FS_unlink('/bridge/' + name); } catch (e) {}
+          try { Module.FS_createPath('/', 'bridge', true, true); } catch (e) {}
+          Module.FS_createDataFile('/bridge', name, new Uint8Array(buf), true, true);
+          return { path: '/bridge/' + name };
+        });
+    },
+    // 원래 게임 주소로 이동 (digi-tamer.github.io 안만 허용)
+    open: function (a) {
+      var path = a[0] || '';
+      if (!/^[A-Za-z0-9_\/.\-]*$/.test(path)) return Promise.reject(new Error('허용하지 않는 주소입니다.'));
+      location.href = new URL('../' + path, location.href).href; // DT:open
+      return Promise.resolve({ ok: true });
+    },
+    // 전체 화면 켜고 끄기 (누른 직후라 브라우저가 허용)
+    full: function () {
+      var d = document;
+      if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return Promise.resolve({ on: false }); }
+      var el = d.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!rq) return Promise.reject(new Error('전체 화면을 지원하지 않는 기기입니다.'));
+      return Promise.resolve(rq.call(el)).then(function () { return { on: true }; });
+    },
+    // 이어하기 저장: 브라우저 localStorage 에 바로 쓴다 (러브 판 저장 폴더는 창을 닫을 때만 내려써져서 앱이 꺼지면 사라진다)
+    // a[0] = 키 (digi-tamer.love.* 만), a[1] = 값 (%, 빈칸, 줄바꿈만 %XX 로 바꾼 글)
+    lsset: function (a) {
+      if (!/^digi-tamer\.love\.[a-z]+$/.test(a[0] || '')) return Promise.reject(new Error('허용하지 않는 키입니다.'));
+      try { localStorage.setItem(a[0], decodeURIComponent(a[1] || '')); } catch (e) { return Promise.reject(e); }
+      return Promise.resolve({ ok: true });
+    },
+    lsget: function (a) {
+      if (!/^digi-tamer\.love\.[a-z]+$/.test(a[0] || '')) return Promise.reject(new Error('허용하지 않는 키입니다.'));
+      var v = null;
+      try { v = localStorage.getItem(a[0]); } catch (e) {}
+      return Promise.resolve({ v: v || '' });
+    },
+    lsdel: function (a) {
+      if (!/^digi-tamer\.love\.[a-z]+$/.test(a[0] || '')) return Promise.reject(new Error('허용하지 않는 키입니다.'));
+      try { localStorage.removeItem(a[0]); } catch (e) {}
+      return Promise.resolve({ ok: true });
+    },
+    // 서버 시각 (원래 src/net/clock.ts): Supabase 응답의 Date 머리말. 0.5초를 더하고 왕복 시간 절반을 더한 지금 시각 (밀리초)
+    clock: function () {
+      var t0 = performance.now();
+      return fetch(SB_URL + '/rest/v1/digitamer_grants?select=user_id&limit=0', { headers: { apikey: SB_KEY }, cache: 'no-store' })
+        .then(function (r) {
+          var t1 = performance.now(), d = Date.parse(r.headers.get('Date') || '');
+          if (isNaN(d)) throw new Error('서버 시각을 받지 못했습니다.');
+          return { ms: d + 500 + (t1 - t0) / 2 + (performance.now() - t1) };
+        });
+    },
+    // 데일리런 날짜별 랭킹: a[0] = 날짜(YYYY-MM-DD), a[1] = 시즌
+    dboard: function (a) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a[0] || '')) return Promise.reject(new Error('잘못된 날짜입니다.'));
+      return fetch(SB_URL + '/rest/v1/rpc/digitamer_board2', {
+        method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_diff: 'daily', p_week: a[0], p_season: Number(a[1]), p_limit: 100 })
+      }).then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.json(); })
+        .then(function (rows) {
+          return rows.map(function (r, i) { return { rank: i + 1, nick: r.nickname || '', round: r.round, time: r.time_ms, cleared: !!r.cleared }; });
+        });
+    },
+    // 데일리런 클리어 횟수 랭킹: a[0] = 시즌. sub = 달성 시각 (한국 시간 「월.일 시:분 달성」)
+    dclears: function (a) {
+      return fetch(SB_URL + '/rest/v1/rpc/digitamer_daily_clear_ranking', {
+        method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_season: Number(a[0]), max_rows: 200 })
+      }).then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.json(); })
+        .then(function (rows) {
+          return rows.slice(0, 100).map(function (r) {
+            var t = new Date(Date.parse(r.reached_at) + 9 * 3600000), p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+            return { rnk: r.rnk, nick: r.nickname || '', total: r.total, sub: (t.getUTCMonth() + 1) + '.' + t.getUTCDate() + ' ' + p2(t.getUTCHours()) + ':' + p2(t.getUTCMinutes()) + ' 달성' };
+          });
+        });
+    },
+    // 원래 게임 서버 읽기 (랭킹 · 통계 창): a[0] = "rpc" 또는 "get", a[1] = 함수 · 표 이름, a[2] = encodeURIComponent(JSON 인자 또는 조회 문자열)
+    // 결과는 받은 JSON 글 그대로 { json = "..." } 로 넘기고 Lua 가 JSON.parse 로 읽는다 (키 이름 · 빈 값이 그대로 남게)
+    sb: function (a) {
+      var RPC = { digitamer_board2: 1, digitamer_board: 1, digitamer_tags: 1, digitamer_tags_by_name: 1, digitamer_tags_by_code: 1,
+        digitamer_replay_ids: 1, digitamer_replay: 1, digitamer_clear_ranking: 1, digitamer_daily_clear_ranking: 1,
+        digitamer_deck_stats: 1, digitamer_boss_stats: 1, digitamer_syn_stats: 1, digitamer_start_stats: 1,
+        digitamer_exp_ranking_s: 1, digitamer_codex_ranking_s: 1, digitamer_codex_ranking: 1, digitamer_tamer_ranking: 1,
+        digitamer_profile_card: 1 }; // digitamer_profile_card: 공개 프로필 읽기 (stable 함수, 쓰기 없음)
+      var kind = a[0], name = a[1], arg = decodeURIComponent(a[2] || '');
+      var req;
+      if (kind === 'rpc' && RPC[name]) req = fetch(SB_URL + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: arg || '{}' });
+      else if (kind === 'get' && name === 'digitamer_records') req = fetch(SB_URL + '/rest/v1/' + name + '?' + arg, { headers: { apikey: SB_KEY } });
+      else return Promise.reject(new Error('허용하지 않는 요청입니다.'));
+      return req.then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.text(); })
+        .then(function (t) { return { json: t }; });
+    },
+    // 화면 방향 고정 (pwa.ts orientSupported · setOrientPref): a[0] = q(묻기) · any · portrait · landscape
+    orient: function (a) {
+      var o = screen.orientation, ua = navigator.userAgent;
+      var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var touch = matchMedia('(pointer: coarse)').matches;
+      var ok = !ios && touch && !!o && typeof o.lock === 'function';
+      var standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+      var p = a[0] || 'q';
+      if (p === 'q' || !ok) return Promise.resolve({ ok: ok, standalone: standalone, touch: touch });
+      var d = document, full = !!(d.fullscreenElement || d.webkitFullscreenElement);
+      var apply = function () {
+        try { if (p === 'any') { o.unlock(); return; } var r = o.lock(p === 'portrait' ? 'portrait-primary' : p); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+      };
+      if (p !== 'any' && !full && !standalone) {
+        var el = d.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (rq) return Promise.resolve(rq.call(el)).then(apply, apply).then(function () { return { ok: true }; });
+      }
+      apply();
+      return Promise.resolve({ ok: true });
+    },
+    board: function (a) {
+      return fetch(SB_URL + '/rest/v1/rpc/digitamer_board2', {
+        method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_diff: a[0], p_week: null, p_season: Number(a[1]), p_limit: Number(a[2]) })
+      }).then(function (r) { if (!r.ok) throw new Error('서버 응답 ' + r.status); return r.json(); })
+        .then(function (rows) {
+          return rows.map(function (r, i) { return { rank: i + 1, nick: r.nickname || '', round: r.round, time: r.time_ms, cleared: !!r.cleared }; });
+        });
+    }
+  };
+  // ───────── 자동 업데이트 (본서버 src/pwa.ts watchForUpdates, applyPendingUpdate 그대로) ─────────
+  // 배포된 version.json 의 빌드가 이 빌드(배포가 넣는 window.DT_BUILD)보다 새것이면: 판을 시작하기 전이면 바로 새로 고치고,
+  // 판 중이면 알림만 띄운 뒤 판이 끝나 메인으로 가거나 다시 하기를 누를 때 새로 고친다. 빌드 번호가 없는 시험 빌드는 확인하지 않는다
+  var UPD = { pending: 0, inGame: false };
+  var RELOAD_KEY = 'digi-tamer-upd';
+  function appBuild() { return Number(window.DT_BUILD || 0); }
+  function fetchNewerBuild() {
+    return fetch('version.json?' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { var b = Number(j && j.build); return b > appBuild() ? b : 0; })
+      .catch(function () { return 0; });
+  }
+  // 새로 고침. 같은 빌드로 2분 안에 또 새로 고치지는 않는다 (무한 새로 고침 방지). 저장 폴더를 내려쓴 뒤 새로 고친다
+  function reloadFor(build) {
+    try {
+      var last = JSON.parse(sessionStorage.getItem(RELOAD_KEY) || 'null');
+      if (last && last.build === build && Date.now() - last.at < 120000) return false;
+      sessionStorage.setItem(RELOAD_KEY, JSON.stringify({ build: build, at: Date.now() }));
+    } catch (e) {}
+    var go = function () { location.reload(); };
+    if (window.LOVE_FLUSH) window.LOVE_FLUSH(2000).then(go, go); else go();
+    return true;
+  }
+  function updCheck() {
+    if (!appBuild()) return;
+    fetchNewerBuild().then(function (b) {
+      if (!b || b === UPD.pending) return;
+      UPD.pending = b;
+      if (!UPD.inGame) reloadFor(b);
+      else if (window.CLOUD_API && window.CLOUD_API.event) window.CLOUD_API.event({ kind: 'update' });
+    });
+  }
+  setTimeout(updCheck, 300);
+  setInterval(updCheck, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') updCheck(); });
+  // Lua 가 알려 주는 판 진행 여부 (본서버 inGame: 판을 시작한 뒤 메인으로 돌아갈 때까지): a[0] = "1" 또는 "0"
+  HANDLERS.upds = function (a) { UPD.inGame = a[0] === '1'; return Promise.resolve({ ok: true }); };
+  // 판이 끝난 뒤 (메인으로, 다시 하기): 받아 둔 업데이트가 있으면 새로 고침하고 reload = true
+  HANDLERS.updapply = function () { return Promise.resolve({ reload: UPD.pending ? reloadFor(UPD.pending) : false }); };
+  function bridgeIn(line) {
+    var p = line.split(' '), id = p[1], kind = p[2], args = p.slice(3);
+    var h = HANDLERS[kind] || (/^c[a-z]+$/.test(kind) && window.CLOUD_HANDLERS && window.CLOUD_HANDLERS[kind]);
+    if (!h) { bridgeOut(id, { error: '알 수 없는 요청입니다.' }); return; }
+    h(args, id).then(function (v) { bridgeOut(id, v); }, function (e) { bridgeOut(id, { error: String(e && e.message || e) }); });
+  }
+  // 안드로이드 뒤로 버튼 (본서버 src/ui/backKey.ts 그대로): 방문 기록에 지킴 칸을 넣어 두고,
+  // 뒤로 버튼이 오면 앱이 꺼지는 대신 Lua 에 알려 창 닫기, 일시정지, 종료 확인 창을 처리하게 한다
+  var backLeaving = false;
+  function onGuard() { return !!(history.state && history.state.backGuard); }
+  function backArm() { if (!onGuard()) { try { history.pushState({ backGuard: 1 }, '', location.href); } catch (e) {} } }
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (t) { window.addEventListener(t, backArm, { capture: true, passive: true }); });
+  window.addEventListener('popstate', function () {
+    if (onGuard()) return;
+    if (backLeaving) { backLeaving = false; return; }
+    try { Module.FS_createPath('/', 'bridge', true, true); } catch (e) {}
+    try { Module.FS_unlink('/bridge/back'); } catch (e) {}
+    try { Module.FS_createDataFile('/bridge', 'back', new Uint8Array([49]), true, true); } catch (e) {}
+    if (!onGuard()) history.forward();
+  });
+  function backQuit() {
+    window.close();
+    setTimeout(function () { if (onGuard()) { backLeaving = true; history.back(); } }, 300);
+  }
+  // 저장 폴더 내려쓰기: love.js 는 페이지를 떠날 때(beforeunload)만 저장 폴더(로그인 전 기록, 설정)를 IndexedDB 로 내려쓴다.
+  // 휴대폰은 앱을 내리거나 구글 로그인으로 넘어갈 때 beforeunload 가 오지 않거나 내려쓰기가 끝나기 전에 꺼질 수 있어서,
+  // 앱을 내릴 때(visibilitychange hidden, pagehide)와 로그인으로 넘어가기 전(cloud.js clogin)에도 내려쓴다.
+  // 게임이 시작되기 전(저장 폴더를 아직 다 읽지 않았을 때)에는 빈 폴더로 덮어쓰지 않게 내려쓰지 않는다.
+  var fsChain = Promise.resolve(true);
+  function fsSyncOnce() {
+    return new Promise(function (ok) {
+      try {
+        Module.FS.syncfs(false, function (err) { if (err) console.log('저장 폴더 내려쓰기 실패 ' + err); ok(!err); });
+      } catch (e) { ok(false); }
+    });
+  }
+  window.LOVE_FLUSH = function (maxMs) {
+    if (!Module.calledRun) return Promise.resolve(false);
+    var run;
+    if (Module.FS && Module.FS.syncfs) {
+      // 앞 내려쓰기가 끝난 뒤에 한 번 더 (그사이 바뀐 파일까지)
+      run = fsChain = fsChain.then(fsSyncOnce, fsSyncOnce);
+    } else {
+      // FS 를 내놓지 않은 love.js: love.js 의 beforeunload 처리기로 내려쓰기를 시작시키고 잠시 기다린다
+      try { window.dispatchEvent(new Event('beforeunload')); } catch (e) {}
+      run = new Promise(function (ok) { setTimeout(function () { ok(true); }, 600); });
+    }
+    return Promise.race([run, new Promise(function (ok) { setTimeout(function () { ok(false); }, maxMs || 4000); })]);
+  };
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') window.LOVE_FLUSH(); });
+  window.addEventListener('pagehide', function () { window.LOVE_FLUSH(); });
+  window.onerror = function () { loading.style.display = 'flex'; loading.textContent = '실행 중 오류가 발생했습니다.'; };
+  window.addEventListener('keydown', function (e) { if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) e.preventDefault(); });
+</script>
+<!--DT:cfg-->
+<script>
+  // 배포 정보: 빌드 번호(캐시 무효화), 배포 자리(root 본서버, test 시험 배포, sub 하위 폴더)
+  window.DT_BUILD = '1798004992367'; window.DT_VERSION = '0.99.14'; window.DT_MODE = 'test';
+  // love.wasm, game.data 도 빌드 번호를 붙인 주소로 받는다 (Emscripten locateFile)
+  Module.locateFile = function (p) { return /\.(wasm|data)$/.test(p) ? p + '?b=1798004992367' : p; };
+</script>
+<!--/DT:cfg-->
+<script src="net.js?b=1798004992367"></script>
+<!-- 구글 로그인, 클라우드 프로필 (본서버 src/net/cloud.ts 를 옮긴 것) -->
+<script src="cloud.js?b=1798004992367"></script>
+<!-- 판 기록 제출, 옛 규칙 보관 빌드 연결 (본서버 submitPending, archiveUrl) -->
+<script src="records.js"></script>
+<!-- 본서버(웹판) localStorage 기록과 러브 판 저장 폴더 맞추기 -->
+<script src="lsmig.js"></script>
+<!-- 소리 엔진 켜기와 쉬기 (본서버 audio.ts unlockAudio, onHide, onShow) -->
+<script src="webaudio.js"></script>
+<script src="game.js?b=1798004992367"></script>
+<script async src="love.js?b=1798004992367" onload="Love(Module)"></script>
+</body>
 </html>
