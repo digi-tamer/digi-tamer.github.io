@@ -12,6 +12,9 @@
   if (!Base) return;
   // love.js 가 만드는 AudioContext 를 붙잡아 둔다 (love.js 보다 먼저 읽어야 한다)
   var Wrapped = function (opts) {
+    // 안드로이드: 기본값(interactive)은 저지연 통로라 이어폰을 꽂아도 본체 스피커로 같이 나오는 기기가 있다는 제보 (2026-12-23).
+    //   배경음까지 이 엔진 하나로 나오므로 일반 재생 통로(playback)로 연다. 효과음은 조금 늦어질 수 있다
+    if (/Android/i.test(navigator.userAgent)) opts = Object.assign({ latencyHint: 'playback' }, opts);
     var c = opts === undefined ? new Base() : new Base(opts);
     ctxs.push(c);
     setTimeout(sync, 0);

@@ -1109,30 +1109,90 @@
 
   // ───────────── 글자 입력칸 (채팅, 방 이름, 비밀번호, 방 코드) ─────────────
   // 러브 판 캔버스는 한글 조합 입력을 받지 못해서, 입력할 때만 페이지 입력칸을 화면 위에 띄운다.
-  var inputEl = null, inputId = '';
+  // 휴대폰은 자판이 올라오면 창이 줄어들어 게임 화면까지 작아지고 입력칸이 위쪽 정보줄을 가렸다. 입력하는 동안에는
+  // 게임 화면 크기를 묶어 두고, 입력칸은 자판 바로 위에 붙인다. 자판을 내리거나 게임 화면을 누르면 입력칸도 닫는다.
+  var inputEl = null, inputId = '', inputWrap = null, pin = null;
+  var TOUCH = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  var VV = window.visualViewport;
+  function viewBottom() { return VV ? Math.min(window.innerHeight, VV.offsetTop + VV.height) : window.innerHeight; }
+  // 묶은 동안에는 창 크기 변경을 게임(love.js)에 알리지 않는다. 이 처리기가 love.js 보다 먼저 등록된다
+  window.addEventListener('resize', function (e) {
+    if (!pin) return;
+    if (window.innerWidth !== pin.w) { unpin(false); return; } // 화면을 돌리면 바로 푼다
+    e.stopImmediatePropagation();
+    layoutInput();
+  }, true);
+  if (VV) { VV.addEventListener('resize', layoutInput); VV.addEventListener('scroll', layoutInput); }
+  function pinCanvas() {
+    clearTimeout(pin && pin.timer);
+    if (pin) return;
+    var cv = document.getElementById('canvas'), h = cv.getBoundingClientRect().height;
+    pin = { w: window.innerWidth, h: window.innerHeight, css: h, timer: 0 };
+    cv.style.height = h + 'px';
+  }
+  function unpin(tell) {
+    if (!pin) return;
+    var same = window.innerHeight === pin.h;
+    clearTimeout(pin.timer); pin = null;
+    document.getElementById('canvas').style.height = '';
+    if (tell && !same) window.dispatchEvent(new Event('resize'));
+  }
+  // 자판이 다 내려가 창 높이가 돌아오면 묶은 것을 푼다 (돌아오지 않아도 1초 뒤에는 푼다)
+  function releasePin() {
+    if (!pin) return;
+    var t0 = performance.now();
+    (function wait() {
+      if (!pin || inputEl) return;
+      if (viewBottom() >= pin.h - 2 || performance.now() - t0 > 1000) { unpin(true); return; }
+      pin.timer = setTimeout(wait, 50);
+    })();
+  }
+  var kbSeen = false, kbSent = -1;
+  function layoutInput() {
+    if (!inputWrap || !pin) return;
+    var b = viewBottom(), up = pin.h - b > 120;
+    if (up) kbSeen = true;
+    else if (kbSeen) { closeInput(inputId !== 'gchat' && inputId !== 'rchat'); return; } // 자판을 내림
+    var top = b - inputWrap.offsetHeight;
+    inputWrap.style.top = top + 'px';
+    // 입력칸 위 끝이 게임 화면의 몇 할 높이인지 알려, 채팅 기록을 자판 위로 올려 그리게 한다
+    var f = Math.max(0, Math.min(1, top / pin.css));
+    if (Math.abs(f - kbSent) > 0.002) { kbSent = f; emit({ e: 'kb', f: f }); }
+  }
   function closeInput(send) {
     if (!inputEl) return;
     var el = inputEl, id = inputId;
     inputEl = null; inputId = '';
     var v = el.value;
-    el.parentNode.remove();
+    inputWrap.remove(); inputWrap = null;
+    if (kbSent >= 0) { kbSent = -1; emit({ e: 'kb', f: -1 }); }
     emit({ e: 'input', id: id, text: send ? v : null });
-    var cv = document.getElementById('canvas'); if (cv) cv.focus();
+    var cv = document.getElementById('canvas'); if (cv) cv.focus({ preventScroll: true });
+    releasePin();
   }
+  // 게임 화면을 누르면 입력을 끝낸다. 러브가 손가락 누름의 기본 동작을 막아 입력칸이 초점을 잃지 않으므로 직접 닫는다
+  ['touchstart', 'mousedown'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      if (inputEl && e.target && e.target.id === 'canvas') closeInput(inputId !== 'gchat' && inputId !== 'rchat');
+    }, true);
+  });
   CMD.input = function (id, value, maxLen, placeholder, numeric, live) {
     closeInput(false);
+    var chat = id === 'gchat' || id === 'rchat';
     var wrap = document.createElement('div');
-    wrap.style.cssText = 'position:fixed;left:0;right:0;top:0;padding:10px 12px;background:rgba(5,12,30,.94);border-bottom:1px solid #1e466e;z-index:50;display:flex;gap:8px;box-sizing:border-box';
+    wrap.style.cssText = 'position:fixed;left:0;right:0;top:0;padding:8px 10px;background:rgba(5,12,30,.96);border-top:1px solid #1e466e;border-bottom:1px solid #1e466e;z-index:50;display:flex;gap:8px;box-sizing:border-box';
     var el = document.createElement('input');
     el.id = 'net-input'; el.maxLength = maxLen || 80; el.value = value || ''; el.placeholder = placeholder || ''; el.autocomplete = 'off';
     if (numeric) el.inputMode = 'numeric';
+    el.enterKeyHint = chat ? 'send' : 'done';
     el.style.cssText = 'flex:1;min-width:0;font:16px monospace;padding:10px;color:#eaf4ff;background:#0b1730;border:1px solid #74c6da;outline:none;border-radius:0';
     var ok = document.createElement('button');
-    ok.id = 'net-input-ok'; ok.textContent = '확인';
-    ok.style.cssText = 'font:bold 15px monospace;padding:0 16px;color:#3e260c;background:#e6c466;border:0';
+    ok.id = 'net-input-ok'; ok.textContent = chat ? '보내기' : '확인';
+    ok.style.cssText = 'font:bold 15px monospace;padding:0 16px;color:#3e260c;background:#e6c466;border:0;white-space:nowrap';
     wrap.appendChild(el); wrap.appendChild(ok);
     document.body.appendChild(wrap);
-    inputEl = el; inputId = id;
+    inputEl = el; inputId = id; inputWrap = wrap; kbSeen = false; kbSent = -1;
+    if (TOUCH) { pinCanvas(); layoutInput(); }
     ['keydown', 'keyup', 'keypress'].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }); });
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); closeInput(true); }
@@ -1141,8 +1201,9 @@
     ok.addEventListener('click', function () { closeInput(true); });
     // 치는 동안의 글자 (이름 검색이 바로 걸러지게). 한글은 조합 중인 글자까지 보낸다
     if (live) el.addEventListener('input', function () { if (inputEl === el) emit({ e: 'inputLive', id: id, text: el.value }); });
-    el.addEventListener('blur', function () { setTimeout(function () { if (inputEl === el && document.activeElement !== ok) closeInput(true); }, 150); });
-    setTimeout(function () { el.focus(); el.select(); }, 30);
+    // 다른 곳을 눌러 끝낸 경우: 이름, 코드 칸은 그대로 받고, 채팅은 치던 글을 보내지 않는다
+    el.addEventListener('blur', function () { setTimeout(function () { if (inputEl === el && document.activeElement !== ok && document.activeElement !== el) closeInput(!chat); }, 150); });
+    setTimeout(function () { if (inputEl === el) { el.focus({ preventScroll: true }); el.select(); } }, 30);
   };
   CMD.inputClose = function () { closeInput(false); };
 
