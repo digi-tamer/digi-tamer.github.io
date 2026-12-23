@@ -16,10 +16,11 @@
   var LOBBY_CH_SIZE = 200, LOBBY_CH_MAX = 1;
 
   // ───────────── Lua 와 주고받기 ─────────────
-  var pending = [], seq = 0, acked = 0;
+  var pending = [], seq = 0, acked = 0, flight = [];
   function flush() {
     if (!pending.length || acked !== seq) return;
     var lines = pending.map(function (o) { return JSON.stringify(o); }).join('\n');
+    flight = pending;
     pending = [];
     seq++;
     var name = 'n' + seq + '.txt';
@@ -31,9 +32,17 @@
   function emit(o) {
     // 방장 대신 보낸 빈 턴은 한 줄로 합친다 (화면이 내려가 있는 동안 쌓이므로)
     var last = pending[pending.length - 1];
-    if (o.e === 'ht' && last && last.e === 'ht') { last.n = o.n; return; }
+    if (o.e === 'ht' && last && last.e === 'ht') { last.n = o.n; if (o.c) last.c = (last.c || []).concat(o.c); return; }
     pending.push(o);
     flush();
+  }
+  // Lua 가 아직 읽지 않은 묶음을 도로 가져온다 (Lua 는 읽자마자 ack 를 내므로, ack 가 없으면 안 읽은 것)
+  function recall() {
+    if (acked === seq) return;
+    try { Module.FS_unlink('/bridge/n' + seq + '.txt'); } catch (e) { return; }
+    seq--;
+    pending = flight.concat(pending);
+    flight = [];
   }
   var CMD = {};
   function netIn(line) {
@@ -1089,18 +1098,32 @@
   // 러브 판은 화면 갱신에 맞춰 도는데, 화면을 내리면 브라우저가 갱신을 멈춰 방장이 턴을 못 보낸다.
   // 본서버는 이때 Worker 타이머로 판을 계속 돌린다. 여기서는 Lua 가 0.3초 넘게 턴을 안 보내면 빈 턴을 대신 보내고
   // 그 번호를 Lua 에 알려 준다 (Lua 는 돌아왔을 때 그 턴들을 받아 따라잡고 다음 번호부터 다시 보낸다).
-  var keeper = { on: false, n: -1, at: 0 };
+  //  그동안 참가자가 누른 명령도 대신 턴에 담는다. 담지 않으면 방장이 돌아올 때까지 참가자의 소환 같은 명령이 모두 멈춘다.
+  var keeper = { on: false, n: -1, at: 0, map: {} };
+  // 아직 Lua 가 못 읽은 참가자 명령을 꺼낸다 → [[번호, 이름, 인자], …]
+  function takeCmds() {
+    recall();
+    var out = [], rest = [];
+    pending.forEach(function (o) {
+      var d = o.e === 'game' && o.d, pi = d && d.k === 'c' && Array.isArray(d.c) ? keeper.map[o.from] : undefined;
+      if (pi === undefined) rest.push(o); else out.push([pi, String(d.c[0]), Array.isArray(d.c[1]) ? d.c[1] : []]);
+    });
+    pending = rest;
+    return out;
+  }
   function keeperTick() {
     if (!keeper.on || !online.host || keeper.n < 0) return;
     var now = performance.now();
     if (now - keeper.at < 300) return;
-    var sent = 0;
+    var sent = 0, cmds = takeCmds(), log = [];
     while (now - keeper.at >= 100 && sent < 50) {
       keeper.at += 100; keeper.n++; sent++;
-      online.host.broadcast({ k: 't', n: keeper.n, c: [] });
+      online.host.broadcast({ k: 't', n: keeper.n, c: cmds });
+      if (cmds.length) { log.push([keeper.n, cmds]); cmds = []; }
     }
     if (now - keeper.at >= 100) keeper.at = now;
-    emit({ e: 'ht', n: keeper.n });
+    emit(log.length ? { e: 'ht', n: keeper.n, c: log } : { e: 'ht', n: keeper.n });
+    flush();
   }
   try {
     var ticker = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 33);'], { type: 'text/javascript' })));
@@ -1247,6 +1270,8 @@
   CMD.to = function (pid, d) { if (online.host) online.host.sendTo(String(pid), d); };
   CMD.g = function (d) { if (d && d.k) { stat.g[d.k] = (stat.g[d.k] || 0) + 1; if (d.k === 'h') { stat.lastH = d; stat.guestH[d.n] = d.h; } } if (online.guest) online.guest.game(d); };
   // 방장 대신 턴 보내기 켜고 끄기 (n = 마지막으로 보낸 턴)
+  // 연결 id → 플레이어 번호 (대신 보내는 턴에 참가자 명령을 담을 때)
+  CMD.pmap = function (m) { keeper.map = m || {}; };
   CMD.keeper = function (on, n) { keeper.on = !!on; if (typeof n === 'number') keeper.n = n; keeper.at = performance.now(); };
   // 친구 (PeerJS 로 직접): 상태 확인, 요청, 수락, 초대
   // 친구 상태 (online.ts statusOfFriends): 서버 접속 상태 먼저 (P2P 가 막혀도 보임) → 서버에 없으면 P2P 로 직접 확인
