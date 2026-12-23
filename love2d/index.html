@@ -216,7 +216,7 @@
         digitamer_replay_ids: 1, digitamer_replay: 1, digitamer_clear_ranking: 1, digitamer_daily_clear_ranking: 1,
         digitamer_deck_stats: 1, digitamer_boss_stats: 1, digitamer_syn_stats: 1, digitamer_start_stats: 1,
         digitamer_exp_ranking_s: 1, digitamer_codex_ranking_s: 1, digitamer_codex_ranking: 1, digitamer_tamer_ranking: 1,
-        digitamer_profile_card: 1 }; // digitamer_profile_card: 공개 프로필 읽기 (stable 함수, 쓰기 없음)
+        digitamer_user_by_code: 1, digitamer_profile_card: 1 }; // digitamer_profile_card: 공개 프로필 읽기 (stable 함수, 쓰기 없음)
       var kind = a[0], name = a[1], arg = decodeURIComponent(a[2] || '');
       var req;
       if (kind === 'rpc' && RPC[name]) req = fetch(SB_URL + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: arg || '{}' });
