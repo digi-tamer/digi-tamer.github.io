@@ -1306,6 +1306,8 @@
   /** 친구들 상태 (90초 안에 소식이 있었던 사람만), 함수가 없거나 실패하면 null */
   async function onlineOf(codes) {
     if (!codes.length) return new Map();
+    // 시험 배포는 접속 신호를 올리지 않아 서버 표에는 본서버에 접속한 상태와 버전만 있다: 읽지 않고 친구에게 직접 묻는다
+    if (window.DT_MODE === 'test') return null;
     try {
       const r = await rpc('digitamer_online_of', { codes: codes });
       if (r.error) return null;
