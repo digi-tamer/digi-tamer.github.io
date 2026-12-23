@@ -1119,7 +1119,7 @@
     emit({ e: 'input', id: id, text: send ? v : null });
     var cv = document.getElementById('canvas'); if (cv) cv.focus();
   }
-  CMD.input = function (id, value, maxLen, placeholder, numeric) {
+  CMD.input = function (id, value, maxLen, placeholder, numeric, live) {
     closeInput(false);
     var wrap = document.createElement('div');
     wrap.style.cssText = 'position:fixed;left:0;right:0;top:0;padding:10px 12px;background:rgba(5,12,30,.94);border-bottom:1px solid #1e466e;z-index:50;display:flex;gap:8px;box-sizing:border-box';
@@ -1139,6 +1139,8 @@
       else if (e.key === 'Escape') { e.preventDefault(); closeInput(false); }
     });
     ok.addEventListener('click', function () { closeInput(true); });
+    // 치는 동안의 글자 (이름 검색이 바로 걸러지게). 한글은 조합 중인 글자까지 보낸다
+    if (live) el.addEventListener('input', function () { if (inputEl === el) emit({ e: 'inputLive', id: id, text: el.value }); });
     el.addEventListener('blur', function () { setTimeout(function () { if (inputEl === el && document.activeElement !== ok) closeInput(true); }, 150); });
     setTimeout(function () { el.focus(); el.select(); }, 30);
   };
