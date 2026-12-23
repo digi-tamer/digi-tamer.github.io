@@ -24570,6 +24570,128 @@
    "portrait": "assets/portrait/RosemonBM.png",
    "skillIcon": "assets/skillIcon/Rosemon.png",
    "hitN": 9
+  },
+  "Craniummon_dot": {
+   "anim": {
+    "src": "assets/anim/Craniummon_dot.png",
+    "cw": 57,
+    "ch": 64,
+    "refW": 57,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/Craniummon_dot.png",
+   "portrait": "assets/portrait/Craniummon_dot.png"
+  },
+  "DarkKnightmon_dot": {
+   "anim": {
+    "src": "assets/anim/DarkKnightmon_dot.png",
+    "cw": 64,
+    "ch": 64,
+    "refW": 64,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/DarkKnightmon_dot.png",
+   "portrait": "assets/portrait/DarkKnightmon_dot.png"
+  },
+  "Penmon_dot": {
+   "anim": {
+    "src": "assets/anim/Penmon_dot.png",
+    "cw": 52,
+    "ch": 52,
+    "refW": 52,
+    "refH": 52,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/Penmon_dot.png",
+   "portrait": "assets/portrait/Penmon_dot.png"
+  },
+  "Revolmon_dot": {
+   "anim": {
+    "src": "assets/anim/Revolmon_dot.png",
+    "cw": 64,
+    "ch": 64,
+    "refW": 64,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/Revolmon_dot.png",
+   "portrait": "assets/portrait/Revolmon_dot.png"
+  },
+  "ExamonX_dot": {
+   "anim": {
+    "src": "assets/anim/ExamonX_dot.png",
+    "cw": 64,
+    "ch": 61,
+    "refW": 64,
+    "refH": 61,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/ExamonX_dot.png",
+   "portrait": "assets/portrait/ExamonX_dot.png"
+  },
+  "ToyAgumon_dot": {
+   "anim": {
+    "src": "assets/anim/ToyAgumon_dot.png",
+    "cw": 56,
+    "ch": 50,
+    "refW": 48,
+    "refH": 49,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2,
+     3,
+     4
+    ]
+   },
+   "img": "assets/units/ToyAgumon_dot.png",
+   "portrait": "assets/portrait/ToyAgumon_dot.png"
   }
  },
  "sfx": {
