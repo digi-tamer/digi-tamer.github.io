@@ -9,6 +9,8 @@
   'use strict';
   var SB_URL = window.SB_URL, KEY = window.SB_KEY;
   var client = null, clientP = null, user = null;
+  // 시험 배포(/test/): 서버에 저장하지 않고, 기기 접속도 차지하지 않는다 (웹 cloud.ts TEST_BUILD 와 같은 자리)
+  var TEST = window.DT_MODE === 'test';
 
   // ───────── 첫 방문 정보 (본서버 src/net/firstVisit.ts 그대로) ─────────
   var FIRST_VISIT_KEY = 'first_visit_info', REF_MAX = 300, PROFILE_KEY = 'digi-tamer.profile';
@@ -134,7 +136,7 @@
   }
   function kick() { if (kicked) return; kicked = true; pending = null; clearTimeout(saveTimer); luaEvent({ kind: 'kick' }); }
   async function claimSession() {
-    if (!user) return false;
+    if (TEST || !user) return false;
     try {
       var c = await sb();
       var r = await c.from('digitamer_sessions').upsert({ user_id: user.id, session: SESSION_ID, updated_at: new Date().toISOString() });
@@ -145,7 +147,7 @@
   var sessionAt = 0;
   async function checkSession(maxAge) {
     maxAge = maxAge || 0;
-    if (!user || kicked) return !kicked;
+    if (TEST || !user || kicked) return !kicked;
     if (maxAge && Date.now() - sessionAt < maxAge) return true;
     sessionAt = Date.now();
     try {
@@ -203,7 +205,7 @@
   function setCloudBase(d) { base = d && typeof d === 'object' ? JSON.parse(JSON.stringify(d)) : null; lastSent = null; }
   var fixFired = false;
   async function resetCloudProfile() {
-    if (!user) return false;
+    if (TEST || !user) return false;
     try {
       var c = await sb();
       var r1 = await c.from('digitamer_profiles').delete().eq('user_id', user.id);
@@ -225,7 +227,7 @@
     void flush();
   }
   function saveCloudProfile(row) {
-    if (!user || kicked) return;
+    if (TEST || !user || kicked) return;
     pending = row;
     if (lazy) { clearTimeout(saveTimer); return; }
     clearTimeout(saveTimer);
@@ -275,7 +277,7 @@
 
   // ───────── 우편함, 읽기 (본서버 그대로) ─────────
   async function claimGrants() {
-    if (!user) return [];
+    if (TEST || !user) return [];
     try {
       var c = await sb();
       var r = await c.rpc('digitamer_claim_grants2');
@@ -300,7 +302,7 @@
       var r = await c.from('digitamer_decks').select('deck,updated_at').eq('user_id', user.id).eq('difficulty', difficulty).limit(1);
       var row = !r.error && r.data && r.data[0];
       if (!row || !row.deck || !row.deck.units || !row.deck.units.length || (row.deck.season || 0) !== season) return null;
-      return { units: row.deck.units, upg: row.deck.upg || [], at: Date.parse(row.updated_at) || Date.now() };
+      return { units: row.deck.units, upg: row.deck.upg || [], upl: row.deck.upl || undefined, at: Date.parse(row.updated_at) || Date.now() };
     } catch (e) { return null; }
   }
   async function hasDarkClear(season) {

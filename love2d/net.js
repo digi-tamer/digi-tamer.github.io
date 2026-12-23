@@ -1220,7 +1220,9 @@
     const c = await realtimeClient();
     return c.rpc(name, args);
   }
+  // 시험 배포(/test/)에서는 접속 신호를 올리지 않는다
   async function heartbeat() {
+    if (window.DT_MODE === 'test') return null;
     try {
       const r = await rpc('digitamer_heartbeat', { p_code: PRES.code, p_secret: PRES.secret, p_ver: APP_VERSION, p_status: myStatus(), p_mail: false });
       if (r.error || !r.data) return null;
@@ -1228,11 +1230,12 @@
     } catch (e) { return null; }
   }
   async function onlinePing() {
+    if (window.DT_MODE === 'test') return false;
     try { const r = await rpc('digitamer_ping', { p_code: PRES.code, p_secret: PRES.secret, p_ver: APP_VERSION, p_status: myStatus() }); return !r.error && r.data === true; }
     catch (e) { return false; }
   }
   function onlineBye() {
-    if (!PRES.code || !PRES.secret) return;
+    if (window.DT_MODE === 'test' || !PRES.code || !PRES.secret) return;
     // 본서버 onlineBye 와 같다: 창을 닫을 때 한 번 (실패하면 90초 뒤 저절로 오프라인)
     rpc('digitamer_bye', { p_code: PRES.code, p_secret: PRES.secret }).catch(function () {});
   }
