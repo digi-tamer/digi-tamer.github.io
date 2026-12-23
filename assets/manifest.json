@@ -2388,26 +2388,7 @@
      15,
      16,
      17
-    ],
-    "left": {
-     "src": "assets/anim/Ebidramon_L.png",
-     "cw": 90,
-     "ch": 87,
-     "refW": 79,
-     "refH": 58,
-     "idle": [
-      0,
-      1,
-      2,
-      3
-     ],
-     "move": [
-      5
-     ],
-     "attack": [
-      0
-     ]
-    }
+    ]
    },
    "img": "assets/units/Ebidramon.png",
    "sfxHit": "assets/sfx/Ebidramon_sfxHit.ogg",
@@ -6668,8 +6649,8 @@
      1,
      2,
      3,
-     4,
-     5
+     2,
+     1
     ],
     "move": [
      6,
@@ -24589,6 +24570,408 @@
    "portrait": "assets/portrait/RosemonBM.png",
    "skillIcon": "assets/skillIcon/Rosemon.png",
    "hitN": 9
+  },
+  "Craniummon_dot": {
+   "anim": {
+    "src": "assets/anim/Craniummon_dot.png",
+    "cw": 58,
+    "ch": 64,
+    "refW": 58,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/Craniummon_dot.png",
+   "portrait": "assets/portrait/Craniummon_dot.png"
+  },
+  "DarkKnightmon_dot": {
+   "anim": {
+    "src": "assets/anim/DarkKnightmon_dot.png",
+    "cw": 64,
+    "ch": 64,
+    "refW": 64,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/DarkKnightmon_dot.png",
+   "portrait": "assets/portrait/DarkKnightmon_dot.png"
+  },
+  "Penmon_dot": {
+   "anim": {
+    "src": "assets/anim/Penmon_dot.png",
+    "cw": 52,
+    "ch": 52,
+    "refW": 52,
+    "refH": 52,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/Penmon_dot.png",
+   "portrait": "assets/portrait/Penmon_dot.png"
+  },
+  "Revolmon_dot": {
+   "anim": {
+    "src": "assets/anim/Revolmon_dot.png",
+    "cw": 64,
+    "ch": 64,
+    "refW": 64,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/Revolmon_dot.png",
+   "portrait": "assets/portrait/Revolmon_dot.png"
+  },
+  "ExamonX_dot": {
+   "anim": {
+    "src": "assets/anim/ExamonX_dot.png",
+    "cw": 64,
+    "ch": 61,
+    "refW": 64,
+    "refH": 61,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/ExamonX_dot.png",
+   "portrait": "assets/portrait/ExamonX_dot.png"
+  },
+  "ToyAgumon_dot": {
+   "anim": {
+    "src": "assets/anim/ToyAgumon_dot.png",
+    "cw": 56,
+    "ch": 50,
+    "refW": 48,
+    "refH": 49,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2,
+     3,
+     4
+    ]
+   },
+   "img": "assets/units/ToyAgumon_dot.png",
+   "portrait": "assets/portrait/ToyAgumon_dot.png"
+  },
+  "CraniummonEnbarrmon_dot": {
+   "anim": {
+    "src": "assets/anim/CraniummonEnbarrmon_dot.png",
+    "cw": 64,
+    "ch": 64,
+    "refW": 64,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/CraniummonEnbarrmon_dot.png",
+   "portrait": "assets/portrait/CraniummonEnbarrmon_dot.png"
+  },
+  "Enbarrmon_dot": {
+   "anim": {
+    "src": "assets/anim/Enbarrmon_dot.png",
+    "cw": 63,
+    "ch": 63,
+    "refW": 63,
+    "refH": 63,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/Enbarrmon_dot.png",
+   "portrait": "assets/portrait/Enbarrmon_dot.png"
+  },
+  "Chaosmon_dot": {
+   "anim": {
+    "src": "assets/anim/Chaosmon_dot.png",
+    "cw": 64,
+    "ch": 57,
+    "refW": 64,
+    "refH": 57,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/Chaosmon_dot.png",
+   "portrait": "assets/portrait/Chaosmon_dot.png"
+  },
+  "ChaosmonValdurArm_dot": {
+   "anim": {
+    "src": "assets/anim/ChaosmonValdurArm_dot.png",
+    "cw": 64,
+    "ch": 64,
+    "refW": 64,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/ChaosmonValdurArm_dot.png",
+   "portrait": "assets/portrait/ChaosmonValdurArm_dot.png"
+  },
+  "DarknessBagramon_dot": {
+   "anim": {
+    "src": "assets/anim/DarknessBagramon_dot.png",
+    "cw": 64,
+    "ch": 60,
+    "refW": 64,
+    "refH": 60,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/DarknessBagramon_dot.png",
+   "portrait": "assets/portrait/DarknessBagramon_dot.png"
+  },
+  "DeathXmon_dot": {
+   "anim": {
+    "src": "assets/anim/DeathXmon_dot.png",
+    "cw": 62,
+    "ch": 60,
+    "refW": 62,
+    "refH": 60,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/DeathXmon_dot.png",
+   "portrait": "assets/portrait/DeathXmon_dot.png"
+  },
+  "GaioumonIttoMode_dot": {
+   "anim": {
+    "src": "assets/anim/GaioumonIttoMode_dot.png",
+    "cw": 62,
+    "ch": 64,
+    "refW": 62,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/GaioumonIttoMode_dot.png",
+   "portrait": "assets/portrait/GaioumonIttoMode_dot.png"
+  },
+  "JESmonGX_dot": {
+   "anim": {
+    "src": "assets/anim/JESmonGX_dot.png",
+    "cw": 54,
+    "ch": 57,
+    "refW": 54,
+    "refH": 57,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/JESmonGX_dot.png",
+   "portrait": "assets/portrait/JESmonGX_dot.png"
+  },
+  "LordKnightmonX_dot": {
+   "anim": {
+    "src": "assets/anim/LordKnightmonX_dot.png",
+    "cw": 64,
+    "ch": 64,
+    "refW": 64,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/LordKnightmonX_dot.png",
+   "portrait": "assets/portrait/LordKnightmonX_dot.png"
+  },
+  "LucemonLarva_dot": {
+   "anim": {
+    "src": "assets/anim/LucemonLarva_dot.png",
+    "cw": 51,
+    "ch": 64,
+    "refW": 51,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/LucemonLarva_dot.png",
+   "portrait": "assets/portrait/LucemonLarva_dot.png"
+  },
+  "MagnamonX_dot": {
+   "anim": {
+    "src": "assets/anim/MagnamonX_dot.png",
+    "cw": 56,
+    "ch": 64,
+    "refW": 56,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/MagnamonX_dot.png",
+   "portrait": "assets/portrait/MagnamonX_dot.png"
+  },
+  "OgudomonX_dot": {
+   "anim": {
+    "src": "assets/anim/OgudomonX_dot.png",
+    "cw": 64,
+    "ch": 64,
+    "refW": 64,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/OgudomonX_dot.png",
+   "portrait": "assets/portrait/OgudomonX_dot.png"
+  },
+  "UltimateChaosmon_dot": {
+   "anim": {
+    "src": "assets/anim/UltimateChaosmon_dot.png",
+    "cw": 64,
+    "ch": 63,
+    "refW": 64,
+    "refH": 63,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/UltimateChaosmon_dot.png",
+   "portrait": "assets/portrait/UltimateChaosmon_dot.png"
+  },
+  "ZeedMillenniumon_dot": {
+   "anim": {
+    "src": "assets/anim/ZeedMillenniumon_dot.png",
+    "cw": 60,
+    "ch": 62,
+    "refW": 60,
+    "refH": 62,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/ZeedMillenniumon_dot.png",
+   "portrait": "assets/portrait/ZeedMillenniumon_dot.png"
   }
  },
  "sfx": {
