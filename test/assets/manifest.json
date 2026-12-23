@@ -2388,26 +2388,7 @@
      15,
      16,
      17
-    ],
-    "left": {
-     "src": "assets/anim/Ebidramon_L.png",
-     "cw": 90,
-     "ch": 87,
-     "refW": 79,
-     "refH": 58,
-     "idle": [
-      0,
-      1,
-      2,
-      3
-     ],
-     "move": [
-      5
-     ],
-     "attack": [
-      0
-     ]
-    }
+    ]
    },
    "img": "assets/units/Ebidramon.png",
    "sfxHit": "assets/sfx/Ebidramon_sfxHit.ogg",
@@ -6668,8 +6649,8 @@
      1,
      2,
      3,
-     4,
-     5
+     2,
+     1
     ],
     "move": [
      6,
