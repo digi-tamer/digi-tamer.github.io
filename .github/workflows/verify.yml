@@ -18,13 +18,13 @@ on:
         description: "다시 검사에서 결과가 달라진 기록을 바로잡아 다시 넣기 (1)"
         required: false
         default: ""
-concurrency:
-  group: verify
-  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   verify:
+    concurrency:
+      group: verify
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -40,3 +40,23 @@ jobs:
           VERIFY_BUNDLES: ${{ github.workspace }}/verifier
           RECHECK_SINCE: ${{ inputs.recheck_since }}
           RECHECK_FIX: ${{ inputs.recheck_fix }}
+  # 함께하기, 협동하기 EXP 계산: 한 판에 수십 초~수 분이 걸려 혼자하기 검증과 따로 돈다 (10분마다, 직접 실행)
+  multi:
+    if: github.event_name != 'repository_dispatch' && !inputs.recheck_since
+    concurrency:
+      group: verify-multi
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: verifier
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node verifier/run.mjs
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          VERIFY_BUNDLES: ${{ github.workspace }}/verifier
+          VERIFY_MULTI: "1"
