@@ -83,7 +83,7 @@
   }
   var peerLib = null;
   async function newPeer(id) {
-    if (!window.Peer) { if (!peerLib) peerLib = loadScript('peerjs.min.js'); await peerLib; }
+    if (!window.Peer) { if (!peerLib) { peerLib = loadScript('peerjs.min.js'); peerLib.catch(function () { peerLib = null; }); } await peerLib; } // 받지 못했으면 다음에 다시 받는다
     return id ? new window.Peer(id, peerOptions()) : new window.Peer(peerOptions());
   }
   function whenOpen(p, ms) {
@@ -823,7 +823,8 @@
     },
     async openLobby() {
       this.setView('lobby');
-      if (presence.status === 'off') await presence.start();
+      // 접속 표시(PeerJS)는 기다리지 않는다: 그 서버가 늦으면 대기실(다른 서버)까지 최대 24초 동안 시작하지 못했다
+      if (presence.status === 'off') void presence.start().catch(function () {});
       if (!this.lobby) this.startLobby();
       this.pushLobby();
     },
@@ -897,7 +898,7 @@
       this.leaveRoom(true);
       this.view = 'room';
       emit({ e: 'ui', view: 'room', coop: true, loading: true });
-      if (presence.status === 'off') await presence.start();
+      if (presence.status === 'off') void presence.start().catch(function () {}); // 방은 자기 연결을 따로 열므로 기다리지 않는다
       if (!(await this.createRoom((WHO.name || '테이머') + '의 협동', false, '', WHO.diff || 'file', true))) { this.leaveAll(); return; }
       // 협동 방도 방 목록에 보이게 (보이기만, 들어가기는 초대나 방 코드): 대기실에 붙어 방 정보를 올린다
       if (!this.lobby) { this.startLobby(); this.publishRoom(); }
