@@ -10151,8 +10151,35 @@
    "portrait": "assets/portrait/OD_dac_chrysali.png"
   },
   "WE96_Lucemon": {
-   "img": "assets/units/WE96_Lucemon.png",
-   "portrait": "assets/portrait/WE96_Lucemon.png"
+   "anim": {
+    "src": "assets/anim/Lucemon_boss.png",
+    "cw": 128,
+    "ch": 111,
+    "refW": 93,
+    "refH": 110,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Lucemon_boss.png",
+   "portrait": "assets/portrait/Lucemon_boss.png"
   },
   "WE104_LucemonFalldownMode": {
    "anim": {
@@ -25369,6 +25396,37 @@
    },
    "img": "assets/units/Mammon_boss.png",
    "portrait": "assets/portrait/Mammon_boss.png"
+  },
+  "Lucemon_boss": {
+   "anim": {
+    "src": "assets/anim/Lucemon_boss.png",
+    "cw": 128,
+    "ch": 111,
+    "refW": 93,
+    "refH": 110,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Lucemon_boss.png",
+   "portrait": "assets/portrait/Lucemon_boss.png"
   }
  },
  "sfx": {
