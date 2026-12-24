@@ -241,11 +241,12 @@
     if (TEST || !user) return false;
     try {
       var c = await sb();
-      var r1 = await c.from('digitamer_profiles').delete().eq('user_id', user.id);
+      // 완전 삭제 (docs/supabase_digitamer_reset_account.sql): 프로필, 랭킹 기록, 덱. 이 기기에 남은 그 계정의 판도 지운다
+      var r1 = await c.rpc('digitamer_reset_account');
       if (r1.error) return false;
-      var r2 = await c.from('digitamer_profiles').insert({ user_id: user.id, nickname: '', friend_code: null, data: { reset: true, resetAt: Date.now() }, updated_at: new Date().toISOString() });
       clearTimeout(saveTimer); pending = null; base = null; lastSent = null;
-      return !r2.error;
+      ['digi-tamer.offlineReplays', 'digi-tamer.myPending', 'digi-tamer.resume', 'digi-tamer.love.resume'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* */ } });
+      return true;
     } catch (e) { return false; }
   }
   var lazy = false;
