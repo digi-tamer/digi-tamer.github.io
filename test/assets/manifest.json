@@ -9657,23 +9657,34 @@
   },
   "WM_OmegamonZwartDefeat": {
    "anim": {
-    "src": "assets/anim/OmegamonZwartDefeat.png",
-    "cw": 64,
-    "ch": 80,
-    "refW": 64,
-    "refH": 80,
+    "src": "assets/anim/OmegamonZwartDefeat_boss.png",
+    "cw": 128,
+    "ch": 107,
+    "refW": 100,
+    "refH": 107,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
-     2
+     0,
+     1
     ]
    },
-   "img": "assets/units/OmegamonZwartDefeat.png",
-   "portrait": "assets/portrait/OmegamonZwartDefeat.png"
+   "img": "assets/units/OmegamonZwartDefeat_boss.png",
+   "portrait": "assets/portrait/OmegamonZwartDefeat_boss.png"
   },
   "WM_CraniummonXAntibody": {
    "img": "assets/units/WM_CraniummonXAntibody.png",
@@ -9939,17 +9950,25 @@
   },
   "WE100_Airdramon": {
    "anim": {
-    "src": "assets/anim/OD_vbbe_airdra.png",
-    "cw": 68,
-    "ch": 54,
-    "refW": 62,
-    "refH": 54,
+    "src": "assets/anim/Airdramon_boss.png",
+    "cw": 128,
+    "ch": 100,
+    "refW": 88,
+    "refH": 100,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -9957,8 +9976,8 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbbe_airdra.png",
-   "portrait": "assets/portrait/OD_vbbe_airdra.png"
+   "img": "assets/units/Airdramon_boss.png",
+   "portrait": "assets/portrait/Airdramon_boss.png"
   },
   "WE100_Mammon": {
    "anim": {
@@ -9993,17 +10012,25 @@
   },
   "WE110_Whamon": {
    "anim": {
-    "src": "assets/anim/OD_vbdm_wha.png",
-    "cw": 70,
-    "ch": 40,
-    "refW": 63,
-    "refH": 40,
+    "src": "assets/anim/Whamon_boss.png",
+    "cw": 128,
+    "ch": 109,
+    "refW": 72,
+    "refH": 109,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10011,22 +10038,30 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbdm_wha.png",
-   "portrait": "assets/portrait/OD_vbdm_wha.png"
+   "img": "assets/units/Whamon_boss.png",
+   "portrait": "assets/portrait/Whamon_boss.png"
   },
   "WE100_Mephismon": {
    "anim": {
-    "src": "assets/anim/OD_vbbe_mephis.png",
-    "cw": 58,
-    "ch": 56,
-    "refW": 47,
-    "refH": 56,
+    "src": "assets/anim/Mephismon_boss.png",
+    "cw": 128,
+    "ch": 100,
+    "refW": 75,
+    "refH": 100,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10034,22 +10069,30 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbbe_mephis.png",
-   "portrait": "assets/portrait/OD_vbbe_mephis.png"
+   "img": "assets/units/Mephismon_boss.png",
+   "portrait": "assets/portrait/Mephismon_boss.png"
   },
   "WE104_Chimairamon": {
    "anim": {
-    "src": "assets/anim/OD_vbdm_chimaira.png",
-    "cw": 70,
-    "ch": 55,
-    "refW": 64,
-    "refH": 55,
+    "src": "assets/anim/Chimairamon_boss.png",
+    "cw": 128,
+    "ch": 66,
+    "refW": 104,
+    "refH": 66,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10057,22 +10100,30 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbdm_chimaira.png",
-   "portrait": "assets/portrait/OD_vbdm_chimaira.png"
+   "img": "assets/units/Chimairamon_boss.png",
+   "portrait": "assets/portrait/Chimairamon_boss.png"
   },
   "WE108_CherubimonVice": {
    "anim": {
-    "src": "assets/anim/OD_vbdm_cherubi_vice.png",
-    "cw": 68,
-    "ch": 55,
-    "refW": 62,
-    "refH": 54,
+    "src": "assets/anim/CherubimonVice_boss.png",
+    "cw": 128,
+    "ch": 103,
+    "refW": 76,
+    "refH": 103,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10080,66 +10131,92 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbdm_cherubi_vice.png",
-   "portrait": "assets/portrait/OD_vbdm_cherubi_vice.png"
+   "img": "assets/units/CherubimonVice_boss.png",
+   "portrait": "assets/portrait/CherubimonVice_boss.png"
   },
   "WE104_Craniummon": {
    "anim": {
-    "src": "assets/anim/Craniummon_dot.png",
-    "cw": 58,
-    "ch": 64,
-    "refW": 58,
-    "refH": 64,
+    "src": "assets/anim/Craniummon_boss.png",
+    "cw": 128,
+    "ch": 104,
+    "refW": 56,
+    "refH": 104,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
-     2
+     0,
+     1
     ]
    },
-   "img": "assets/units/Craniummon_dot.png",
-   "portrait": "assets/portrait/Craniummon_dot.png"
+   "img": "assets/units/Craniummon_boss.png",
+   "portrait": "assets/portrait/Craniummon_boss.png"
   },
   "WE108_Omegamon": {
    "anim": {
-    "src": "assets/anim/Omegamon.png",
-    "cw": 70,
-    "ch": 56,
-    "refW": 54,
-    "refH": 55,
+    "src": "assets/anim/Omegamon_boss.png",
+    "cw": 128,
+    "ch": 83,
+    "refW": 107,
+    "refH": 83,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
-     2,
-     3
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
     ],
     "attack": [
-     4,
-     5,
-     6
+     0,
+     1
     ]
    },
-   "img": "assets/units/Omegamon.png",
-   "portrait": "assets/portrait/Omegamon.png"
+   "img": "assets/units/Omegamon_boss.png",
+   "portrait": "assets/portrait/Omegamon_boss.png"
   },
   "WE96_Chrysalimon": {
    "anim": {
-    "src": "assets/anim/OD_dac_chrysali.png",
-    "cw": 68,
-    "ch": 52,
-    "refW": 59,
-    "refH": 51,
+    "src": "assets/anim/Chrysalimon_boss.png",
+    "cw": 128,
+    "ch": 96,
+    "refW": 63,
+    "refH": 96,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10147,8 +10224,8 @@
      1
     ]
    },
-   "img": "assets/units/OD_dac_chrysali.png",
-   "portrait": "assets/portrait/OD_dac_chrysali.png"
+   "img": "assets/units/Chrysalimon_boss.png",
+   "portrait": "assets/portrait/Chrysalimon_boss.png"
   },
   "WE96_Lucemon": {
    "anim": {
@@ -10183,17 +10260,25 @@
   },
   "WE104_LucemonFalldownMode": {
    "anim": {
-    "src": "assets/anim/OD_vbdm_luce_f.png",
-    "cw": 68,
-    "ch": 56,
-    "refW": 64,
-    "refH": 56,
+    "src": "assets/anim/LucemonFalldownMode_boss.png",
+    "cw": 128,
+    "ch": 104,
+    "refW": 81,
+    "refH": 104,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10201,30 +10286,92 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbdm_luce_f.png",
-   "portrait": "assets/portrait/OD_vbdm_luce_f.png"
+   "img": "assets/units/LucemonFalldownMode_boss.png",
+   "portrait": "assets/portrait/LucemonFalldownMode_boss.png"
   },
   "WE112_LucemonSatanMode": {
-   "img": "assets/units/WE112_LucemonSatanMode.png",
-   "portrait": "assets/portrait/WE112_LucemonSatanMode.png"
+   "anim": {
+    "src": "assets/anim/LucemonSatanMode_boss.png",
+    "cw": 128,
+    "ch": 94,
+    "refW": 118,
+    "refH": 94,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/LucemonSatanMode_boss.png",
+   "portrait": "assets/portrait/LucemonSatanMode_boss.png"
   },
   "WE112_Yggdrasill": {
-   "img": "assets/units/WE112_Yggdrasill.png",
-   "portrait": "assets/portrait/WE112_Yggdrasill.png"
+   "anim": {
+    "src": "assets/anim/Yggdrasill_boss.png",
+    "cw": 128,
+    "ch": 112,
+    "refW": 77,
+    "refH": 112,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Yggdrasill_boss.png",
+   "portrait": "assets/portrait/Yggdrasill_boss.png"
   },
   "WE90_Orgemon": {
    "anim": {
-    "src": "assets/anim/OD_vbdm_ogre.png",
-    "cw": 62,
-    "ch": 50,
-    "refW": 52,
-    "refH": 50,
+    "src": "assets/anim/Orgemon_boss.png",
+    "cw": 128,
+    "ch": 89,
+    "refW": 71,
+    "refH": 89,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10232,56 +10379,61 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbdm_ogre.png",
-   "portrait": "assets/portrait/OD_vbdm_ogre.png"
+   "img": "assets/units/Orgemon_boss.png",
+   "portrait": "assets/portrait/Orgemon_boss.png"
   },
   "WE90_Dokugumon": {
    "anim": {
-    "src": "assets/anim/Dokugumon.png",
-    "cw": 88,
-    "ch": 53,
-    "refW": 64,
-    "refH": 45,
+    "src": "assets/anim/Dokugumon_boss.png",
+    "cw": 128,
+    "ch": 60,
+    "refW": 90,
+    "refH": 60,
     "idle": [
      0,
+     0,
      1,
-     2,
-     3,
-     4,
-     5
+     1
     ],
     "move": [
-     6,
-     7,
-     8,
-     9,
-     10
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
     ],
     "attack": [
-     11,
-     12,
-     13,
-     14,
-     15,
-     16
+     0,
+     1
     ]
    },
-   "img": "assets/units/Dokugumon.png",
-   "portrait": "assets/portrait/Dokugumon.png"
+   "img": "assets/units/Dokugumon_boss.png",
+   "portrait": "assets/portrait/Dokugumon_boss.png"
   },
   "WE104_VenomVamdemon": {
    "anim": {
-    "src": "assets/anim/OD_dvc_venomvamde.png",
-    "cw": 66,
-    "ch": 56,
-    "refW": 60,
-    "refH": 56,
+    "src": "assets/anim/VenomVamdemon_boss.png",
+    "cw": 128,
+    "ch": 104,
+    "refW": 75,
+    "refH": 104,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10289,22 +10441,30 @@
      1
     ]
    },
-   "img": "assets/units/OD_dvc_venomvamde.png",
-   "portrait": "assets/portrait/OD_dvc_venomvamde.png"
+   "img": "assets/units/VenomVamdemon_boss.png",
+   "portrait": "assets/portrait/VenomVamdemon_boss.png"
   },
   "WE96_MetalEtemon": {
    "anim": {
-    "src": "assets/anim/OD_vbbe_metalete.png",
-    "cw": 64,
-    "ch": 55,
-    "refW": 51,
-    "refH": 55,
+    "src": "assets/anim/MetalEtemon_boss.png",
+    "cw": 128,
+    "ch": 96,
+    "refW": 56,
+    "refH": 96,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10312,22 +10472,30 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbbe_metalete.png",
-   "portrait": "assets/portrait/OD_vbbe_metalete.png"
+   "img": "assets/units/MetalEtemon_boss.png",
+   "portrait": "assets/portrait/MetalEtemon_boss.png"
   },
   "WE104_LordKnightmon": {
    "anim": {
-    "src": "assets/anim/OD_vbdm_lordknight.png",
-    "cw": 64,
-    "ch": 55,
-    "refW": 54,
-    "refH": 55,
+    "src": "assets/anim/LordKnightmon_boss.png",
+    "cw": 128,
+    "ch": 103,
+    "refW": 68,
+    "refH": 103,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10335,22 +10503,30 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbdm_lordknight.png",
-   "portrait": "assets/portrait/OD_vbdm_lordknight.png"
+   "img": "assets/units/LordKnightmon_boss.png",
+   "portrait": "assets/portrait/LordKnightmon_boss.png"
   },
   "WE104_Dynasmon": {
    "anim": {
-    "src": "assets/anim/OD_vbdm_dynas.png",
-    "cw": 68,
-    "ch": 56,
-    "refW": 62,
-    "refH": 56,
+    "src": "assets/anim/Dynasmon_boss.png",
+    "cw": 128,
+    "ch": 104,
+    "refW": 76,
+    "refH": 104,
     "idle": [
      0,
+     0,
+     1,
      1
     ],
     "move": [
      0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
      1
     ],
     "attack": [
@@ -10358,8 +10534,8 @@
      1
     ]
    },
-   "img": "assets/units/OD_vbdm_dynas.png",
-   "portrait": "assets/portrait/OD_vbdm_dynas.png"
+   "img": "assets/units/Dynasmon_boss.png",
+   "portrait": "assets/portrait/Dynasmon_boss.png"
   },
   "WM_Ulforcevdramonfuturedmo": {
    "img": "assets/units/WM_Ulforcevdramonfuturedmo.png",
@@ -10378,8 +10554,35 @@
    "portrait": "assets/portrait/WM_Lowemon.png"
   },
   "WE110_Dagomon": {
-   "img": "assets/units/WE110_Dagomon.png",
-   "portrait": "assets/portrait/WE110_Dagomon.png"
+   "anim": {
+    "src": "assets/anim/Dagomon_boss.png",
+    "cw": 128,
+    "ch": 112,
+    "refW": 82,
+    "refH": 112,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Dagomon_boss.png",
+   "portrait": "assets/portrait/Dagomon_boss.png"
   },
   "WM_GrottemonDF": {
    "img": "assets/units/WM_GrottemonDF.png",
@@ -10442,8 +10645,35 @@
    "portrait": "assets/portrait/WE70_DarkTyranomon.png"
   },
   "WE72_Vademon": {
-   "img": "assets/units/WE72_Vademon.png",
-   "portrait": "assets/portrait/WE72_Vademon.png"
+   "anim": {
+    "src": "assets/anim/Vademon_boss.png",
+    "cw": 128,
+    "ch": 85,
+    "refW": 47,
+    "refH": 83,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Vademon_boss.png",
+   "portrait": "assets/portrait/Vademon_boss.png"
   },
   "WE74_Mummymon": {
    "img": "assets/units/WE74_Mummymon.png",
@@ -25427,6 +25657,905 @@
    },
    "img": "assets/units/Lucemon_boss.png",
    "portrait": "assets/portrait/Lucemon_boss.png"
+  },
+  "LucemonSatanMode_boss": {
+   "anim": {
+    "src": "assets/anim/LucemonSatanMode_boss.png",
+    "cw": 128,
+    "ch": 94,
+    "refW": 118,
+    "refH": 94,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/LucemonSatanMode_boss.png",
+   "portrait": "assets/portrait/LucemonSatanMode_boss.png"
+  },
+  "Yggdrasill_boss": {
+   "anim": {
+    "src": "assets/anim/Yggdrasill_boss.png",
+    "cw": 128,
+    "ch": 112,
+    "refW": 77,
+    "refH": 112,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Yggdrasill_boss.png",
+   "portrait": "assets/portrait/Yggdrasill_boss.png"
+  },
+  "Dagomon_boss": {
+   "anim": {
+    "src": "assets/anim/Dagomon_boss.png",
+    "cw": 128,
+    "ch": 112,
+    "refW": 82,
+    "refH": 112,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Dagomon_boss.png",
+   "portrait": "assets/portrait/Dagomon_boss.png"
+  },
+  "Vademon_boss": {
+   "anim": {
+    "src": "assets/anim/Vademon_boss.png",
+    "cw": 128,
+    "ch": 85,
+    "refW": 47,
+    "refH": 83,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Vademon_boss.png",
+   "portrait": "assets/portrait/Vademon_boss.png"
+  },
+  "Airdramon_boss": {
+   "anim": {
+    "src": "assets/anim/Airdramon_boss.png",
+    "cw": 128,
+    "ch": 100,
+    "refW": 88,
+    "refH": 100,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Airdramon_boss.png",
+   "portrait": "assets/portrait/Airdramon_boss.png"
+  },
+  "Whamon_boss": {
+   "anim": {
+    "src": "assets/anim/Whamon_boss.png",
+    "cw": 128,
+    "ch": 109,
+    "refW": 72,
+    "refH": 109,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Whamon_boss.png",
+   "portrait": "assets/portrait/Whamon_boss.png"
+  },
+  "Mephismon_boss": {
+   "anim": {
+    "src": "assets/anim/Mephismon_boss.png",
+    "cw": 128,
+    "ch": 100,
+    "refW": 75,
+    "refH": 100,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Mephismon_boss.png",
+   "portrait": "assets/portrait/Mephismon_boss.png"
+  },
+  "Chimairamon_boss": {
+   "anim": {
+    "src": "assets/anim/Chimairamon_boss.png",
+    "cw": 128,
+    "ch": 66,
+    "refW": 104,
+    "refH": 66,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Chimairamon_boss.png",
+   "portrait": "assets/portrait/Chimairamon_boss.png"
+  },
+  "CherubimonVice_boss": {
+   "anim": {
+    "src": "assets/anim/CherubimonVice_boss.png",
+    "cw": 128,
+    "ch": 103,
+    "refW": 76,
+    "refH": 103,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/CherubimonVice_boss.png",
+   "portrait": "assets/portrait/CherubimonVice_boss.png"
+  },
+  "Craniummon_boss": {
+   "anim": {
+    "src": "assets/anim/Craniummon_boss.png",
+    "cw": 128,
+    "ch": 104,
+    "refW": 56,
+    "refH": 104,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Craniummon_boss.png",
+   "portrait": "assets/portrait/Craniummon_boss.png"
+  },
+  "Omegamon_boss": {
+   "anim": {
+    "src": "assets/anim/Omegamon_boss.png",
+    "cw": 128,
+    "ch": 83,
+    "refW": 107,
+    "refH": 83,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Omegamon_boss.png",
+   "portrait": "assets/portrait/Omegamon_boss.png"
+  },
+  "OmegamonZwartDefeat_boss": {
+   "anim": {
+    "src": "assets/anim/OmegamonZwartDefeat_boss.png",
+    "cw": 128,
+    "ch": 107,
+    "refW": 100,
+    "refH": 107,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OmegamonZwartDefeat_boss.png",
+   "portrait": "assets/portrait/OmegamonZwartDefeat_boss.png"
+  },
+  "Chrysalimon_boss": {
+   "anim": {
+    "src": "assets/anim/Chrysalimon_boss.png",
+    "cw": 128,
+    "ch": 96,
+    "refW": 63,
+    "refH": 96,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Chrysalimon_boss.png",
+   "portrait": "assets/portrait/Chrysalimon_boss.png"
+  },
+  "LucemonFalldownMode_boss": {
+   "anim": {
+    "src": "assets/anim/LucemonFalldownMode_boss.png",
+    "cw": 128,
+    "ch": 104,
+    "refW": 81,
+    "refH": 104,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/LucemonFalldownMode_boss.png",
+   "portrait": "assets/portrait/LucemonFalldownMode_boss.png"
+  },
+  "Orgemon_boss": {
+   "anim": {
+    "src": "assets/anim/Orgemon_boss.png",
+    "cw": 128,
+    "ch": 89,
+    "refW": 71,
+    "refH": 89,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Orgemon_boss.png",
+   "portrait": "assets/portrait/Orgemon_boss.png"
+  },
+  "Dokugumon_boss": {
+   "anim": {
+    "src": "assets/anim/Dokugumon_boss.png",
+    "cw": 128,
+    "ch": 60,
+    "refW": 90,
+    "refH": 60,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Dokugumon_boss.png",
+   "portrait": "assets/portrait/Dokugumon_boss.png"
+  },
+  "VenomVamdemon_boss": {
+   "anim": {
+    "src": "assets/anim/VenomVamdemon_boss.png",
+    "cw": 128,
+    "ch": 104,
+    "refW": 75,
+    "refH": 104,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/VenomVamdemon_boss.png",
+   "portrait": "assets/portrait/VenomVamdemon_boss.png"
+  },
+  "MetalEtemon_boss": {
+   "anim": {
+    "src": "assets/anim/MetalEtemon_boss.png",
+    "cw": 128,
+    "ch": 96,
+    "refW": 56,
+    "refH": 96,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/MetalEtemon_boss.png",
+   "portrait": "assets/portrait/MetalEtemon_boss.png"
+  },
+  "LordKnightmon_boss": {
+   "anim": {
+    "src": "assets/anim/LordKnightmon_boss.png",
+    "cw": 128,
+    "ch": 103,
+    "refW": 68,
+    "refH": 103,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/LordKnightmon_boss.png",
+   "portrait": "assets/portrait/LordKnightmon_boss.png"
+  },
+  "Dynasmon_boss": {
+   "anim": {
+    "src": "assets/anim/Dynasmon_boss.png",
+    "cw": 128,
+    "ch": 104,
+    "refW": 76,
+    "refH": 104,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Dynasmon_boss.png",
+   "portrait": "assets/portrait/Dynasmon_boss.png"
+  },
+  "Diaboromon_boss": {
+   "anim": {
+    "src": "assets/anim/Diaboromon_boss.png",
+    "cw": 128,
+    "ch": 121,
+    "refW": 91,
+    "refH": 120,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Diaboromon_boss.png",
+   "portrait": "assets/portrait/Diaboromon_boss.png"
+  },
+  "Keramon_boss": {
+   "anim": {
+    "src": "assets/anim/Keramon_boss.png",
+    "cw": 128,
+    "ch": 96,
+    "refW": 63,
+    "refH": 96,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Keramon_boss.png",
+   "portrait": "assets/portrait/Keramon_boss.png"
+  },
+  "Golemon_boss": {
+   "anim": {
+    "src": "assets/anim/Golemon_boss.png",
+    "cw": 128,
+    "ch": 89,
+    "refW": 110,
+    "refH": 88,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Golemon_boss.png",
+   "portrait": "assets/portrait/Golemon_boss.png"
+  },
+  "Infermon_boss": {
+   "anim": {
+    "src": "assets/anim/Infermon_boss.png",
+    "cw": 128,
+    "ch": 79,
+    "refW": 118,
+    "refH": 79,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Infermon_boss.png",
+   "portrait": "assets/portrait/Infermon_boss.png"
+  },
+  "Etemon_boss": {
+   "anim": {
+    "src": "assets/anim/Etemon_boss.png",
+    "cw": 128,
+    "ch": 110,
+    "refW": 82,
+    "refH": 110,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Etemon_boss.png",
+   "portrait": "assets/portrait/Etemon_boss.png"
+  },
+  "Piedmon_boss": {
+   "anim": {
+    "src": "assets/anim/Piedmon_boss.png",
+    "cw": 128,
+    "ch": 117,
+    "refW": 72,
+    "refH": 117,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Piedmon_boss.png",
+   "portrait": "assets/portrait/Piedmon_boss.png"
+  },
+  "Devimon_boss": {
+   "anim": {
+    "src": "assets/anim/Devimon_boss.png",
+    "cw": 128,
+    "ch": 132,
+    "refW": 62,
+    "refH": 132,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Devimon_boss.png",
+   "portrait": "assets/portrait/Devimon_boss.png"
+  },
+  "Armageddemon_boss": {
+   "anim": {
+    "src": "assets/anim/Armageddemon_boss.png",
+    "cw": 256,
+    "ch": 118,
+    "refW": 153,
+    "refH": 116,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Armageddemon_boss.png",
+   "portrait": "assets/portrait/Armageddemon_boss.png"
+  },
+  "Apocalymon_boss": {
+   "anim": {
+    "src": "assets/anim/Apocalymon_boss.png",
+    "cw": 256,
+    "ch": 118,
+    "refW": 164,
+    "refH": 118,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Apocalymon_boss.png",
+   "portrait": "assets/portrait/Apocalymon_boss.png"
   }
  },
  "sfx": {
