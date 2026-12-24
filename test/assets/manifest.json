@@ -24958,7 +24958,7 @@
   "UltimateChaosmon_dot": {
    "anim": {
     "src": "assets/anim/UltimateChaosmon_dot.png",
-    "cw": 300,
+    "cw": 112,
     "ch": 80,
     "refW": 64,
     "refH": 64,
@@ -24974,24 +24974,9 @@
     "attack": [
      2,
      2,
-     2,
-     2,
-     2,
-     2,
-     2,
-     2,
      3,
      3,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4
+     3
     ]
    },
    "img": "assets/units/UltimateChaosmon_dot.png",
