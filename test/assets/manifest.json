@@ -9656,8 +9656,24 @@
    "portrait": "assets/portrait/WM_ArkadimonSuperUltimate.png"
   },
   "WM_OmegamonZwartDefeat": {
-   "img": "assets/units/WM_OmegamonZwartDefeat.png",
-   "portrait": "assets/portrait/WM_OmegamonZwartDefeat.png"
+   "anim": {
+    "src": "assets/anim/OmegamonZwartDefeat.png",
+    "cw": 64,
+    "ch": 80,
+    "refW": 64,
+    "refH": 80,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/OmegamonZwartDefeat.png",
+   "portrait": "assets/portrait/OmegamonZwartDefeat.png"
   },
   "WM_CraniummonXAntibody": {
    "img": "assets/units/WM_CraniummonXAntibody.png",
@@ -9922,48 +9938,217 @@
    "portrait": "assets/portrait/WE92_Chaosdramon.png"
   },
   "WE100_Airdramon": {
-   "img": "assets/units/WE100_Airdramon.png",
-   "portrait": "assets/portrait/WE100_Airdramon.png"
+   "anim": {
+    "src": "assets/anim/OD_vbbe_airdra.png",
+    "cw": 68,
+    "ch": 54,
+    "refW": 62,
+    "refH": 54,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_airdra.png",
+   "portrait": "assets/portrait/OD_vbbe_airdra.png"
   },
   "WE100_Mammon": {
    "img": "assets/units/WE100_Mammon.png",
    "portrait": "assets/portrait/WE100_Mammon.png"
   },
   "WE110_Whamon": {
-   "img": "assets/units/WE110_Whamon.png",
-   "portrait": "assets/portrait/WE110_Whamon.png"
+   "anim": {
+    "src": "assets/anim/OD_vbdm_wha.png",
+    "cw": 70,
+    "ch": 40,
+    "refW": 63,
+    "refH": 40,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_wha.png",
+   "portrait": "assets/portrait/OD_vbdm_wha.png"
   },
   "WE100_Mephismon": {
-   "img": "assets/units/WE100_Mephismon.png",
-   "portrait": "assets/portrait/WE100_Mephismon.png"
+   "anim": {
+    "src": "assets/anim/OD_vbbe_mephis.png",
+    "cw": 58,
+    "ch": 56,
+    "refW": 47,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_mephis.png",
+   "portrait": "assets/portrait/OD_vbbe_mephis.png"
   },
   "WE104_Chimairamon": {
-   "img": "assets/units/WE104_Chimairamon.png",
-   "portrait": "assets/portrait/WE104_Chimairamon.png"
+   "anim": {
+    "src": "assets/anim/OD_vbdm_chimaira.png",
+    "cw": 70,
+    "ch": 55,
+    "refW": 64,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_chimaira.png",
+   "portrait": "assets/portrait/OD_vbdm_chimaira.png"
   },
   "WE108_CherubimonVice": {
-   "img": "assets/units/WE108_CherubimonVice.png",
-   "portrait": "assets/portrait/WE108_CherubimonVice.png"
+   "anim": {
+    "src": "assets/anim/OD_vbdm_cherubi_vice.png",
+    "cw": 68,
+    "ch": 55,
+    "refW": 62,
+    "refH": 54,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_cherubi_vice.png",
+   "portrait": "assets/portrait/OD_vbdm_cherubi_vice.png"
   },
   "WE104_Craniummon": {
-   "img": "assets/units/WE104_Craniummon.png",
-   "portrait": "assets/portrait/WE104_Craniummon.png"
+   "anim": {
+    "src": "assets/anim/Craniummon_dot.png",
+    "cw": 58,
+    "ch": 64,
+    "refW": 58,
+    "refH": 64,
+    "idle": [
+     0
+    ],
+    "move": [
+     1
+    ],
+    "attack": [
+     2
+    ]
+   },
+   "img": "assets/units/Craniummon_dot.png",
+   "portrait": "assets/portrait/Craniummon_dot.png"
   },
   "WE108_Omegamon": {
-   "img": "assets/units/WE108_Omegamon.png",
-   "portrait": "assets/portrait/WE108_Omegamon.png"
+   "anim": {
+    "src": "assets/anim/Omegamon.png",
+    "cw": 70,
+    "ch": 56,
+    "refW": 54,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     2,
+     3
+    ],
+    "attack": [
+     4,
+     5,
+     6
+    ]
+   },
+   "img": "assets/units/Omegamon.png",
+   "portrait": "assets/portrait/Omegamon.png"
   },
   "WE96_Chrysalimon": {
-   "img": "assets/units/WE96_Chrysalimon.png",
-   "portrait": "assets/portrait/WE96_Chrysalimon.png"
+   "anim": {
+    "src": "assets/anim/OD_dac_chrysali.png",
+    "cw": 68,
+    "ch": 52,
+    "refW": 59,
+    "refH": 51,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_dac_chrysali.png",
+   "portrait": "assets/portrait/OD_dac_chrysali.png"
   },
   "WE96_Lucemon": {
    "img": "assets/units/WE96_Lucemon.png",
    "portrait": "assets/portrait/WE96_Lucemon.png"
   },
   "WE104_LucemonFalldownMode": {
-   "img": "assets/units/WE104_LucemonFalldownMode.png",
-   "portrait": "assets/portrait/WE104_LucemonFalldownMode.png"
+   "anim": {
+    "src": "assets/anim/OD_vbdm_luce_f.png",
+    "cw": 68,
+    "ch": 56,
+    "refW": 64,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_luce_f.png",
+   "portrait": "assets/portrait/OD_vbdm_luce_f.png"
   },
   "WE112_LucemonSatanMode": {
    "img": "assets/units/WE112_LucemonSatanMode.png",
@@ -9974,28 +10159,153 @@
    "portrait": "assets/portrait/WE112_Yggdrasill.png"
   },
   "WE90_Orgemon": {
-   "img": "assets/units/WE90_Orgemon.png",
-   "portrait": "assets/portrait/WE90_Orgemon.png"
+   "anim": {
+    "src": "assets/anim/OD_vbdm_ogre.png",
+    "cw": 62,
+    "ch": 50,
+    "refW": 52,
+    "refH": 50,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_ogre.png",
+   "portrait": "assets/portrait/OD_vbdm_ogre.png"
   },
   "WE90_Dokugumon": {
-   "img": "assets/units/WE90_Dokugumon.png",
-   "portrait": "assets/portrait/WE90_Dokugumon.png"
+   "anim": {
+    "src": "assets/anim/Dokugumon.png",
+    "cw": 88,
+    "ch": 53,
+    "refW": 64,
+    "refH": 45,
+    "idle": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "move": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "attack": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   "img": "assets/units/Dokugumon.png",
+   "portrait": "assets/portrait/Dokugumon.png"
   },
   "WE104_VenomVamdemon": {
-   "img": "assets/units/WE104_VenomVamdemon.png",
-   "portrait": "assets/portrait/WE104_VenomVamdemon.png"
+   "anim": {
+    "src": "assets/anim/OD_dvc_venomvamde.png",
+    "cw": 66,
+    "ch": 56,
+    "refW": 60,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_dvc_venomvamde.png",
+   "portrait": "assets/portrait/OD_dvc_venomvamde.png"
   },
   "WE96_MetalEtemon": {
-   "img": "assets/units/WE96_MetalEtemon.png",
-   "portrait": "assets/portrait/WE96_MetalEtemon.png"
+   "anim": {
+    "src": "assets/anim/OD_vbbe_metalete.png",
+    "cw": 64,
+    "ch": 55,
+    "refW": 51,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbbe_metalete.png",
+   "portrait": "assets/portrait/OD_vbbe_metalete.png"
   },
   "WE104_LordKnightmon": {
-   "img": "assets/units/WE104_LordKnightmon.png",
-   "portrait": "assets/portrait/WE104_LordKnightmon.png"
+   "anim": {
+    "src": "assets/anim/OD_vbdm_lordknight.png",
+    "cw": 64,
+    "ch": 55,
+    "refW": 54,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_lordknight.png",
+   "portrait": "assets/portrait/OD_vbdm_lordknight.png"
   },
   "WE104_Dynasmon": {
-   "img": "assets/units/WE104_Dynasmon.png",
-   "portrait": "assets/portrait/WE104_Dynasmon.png"
+   "anim": {
+    "src": "assets/anim/OD_vbdm_dynas.png",
+    "cw": 68,
+    "ch": 56,
+    "refW": 62,
+    "refH": 56,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_dynas.png",
+   "portrait": "assets/portrait/OD_vbdm_dynas.png"
   },
   "WM_Ulforcevdramonfuturedmo": {
    "img": "assets/units/WM_Ulforcevdramonfuturedmo.png",
