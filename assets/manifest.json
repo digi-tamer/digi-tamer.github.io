@@ -10169,7 +10169,7 @@
    "anim": {
     "src": "assets/anim/Omegamon_boss.png",
     "cw": 128,
-    "ch": 83,
+    "ch": 84,
     "refW": 107,
     "refH": 83,
     "idle": [
@@ -10324,7 +10324,7 @@
    "anim": {
     "src": "assets/anim/Yggdrasill_boss.png",
     "cw": 128,
-    "ch": 112,
+    "ch": 113,
     "refW": 77,
     "refH": 112,
     "idle": [
@@ -10648,7 +10648,7 @@
    "anim": {
     "src": "assets/anim/Vademon_boss.png",
     "cw": 128,
-    "ch": 85,
+    "ch": 83,
     "refW": 47,
     "refH": 83,
     "idle": [
@@ -25693,7 +25693,7 @@
    "anim": {
     "src": "assets/anim/Yggdrasill_boss.png",
     "cw": 128,
-    "ch": 112,
+    "ch": 113,
     "refW": 77,
     "refH": 112,
     "idle": [
@@ -25755,7 +25755,7 @@
    "anim": {
     "src": "assets/anim/Vademon_boss.png",
     "cw": 128,
-    "ch": 85,
+    "ch": 83,
     "refW": 47,
     "refH": 83,
     "idle": [
@@ -25972,7 +25972,7 @@
    "anim": {
     "src": "assets/anim/Omegamon_boss.png",
     "cw": 128,
-    "ch": 83,
+    "ch": 84,
     "refW": 107,
     "refH": 83,
     "idle": [
@@ -26282,7 +26282,7 @@
    "anim": {
     "src": "assets/anim/Diaboromon_boss.png",
     "cw": 128,
-    "ch": 121,
+    "ch": 120,
     "refW": 91,
     "refH": 120,
     "idle": [
@@ -26344,7 +26344,7 @@
    "anim": {
     "src": "assets/anim/Golemon_boss.png",
     "cw": 128,
-    "ch": 89,
+    "ch": 88,
     "refW": 110,
     "refH": 88,
     "idle": [
@@ -26499,7 +26499,7 @@
    "anim": {
     "src": "assets/anim/Armageddemon_boss.png",
     "cw": 256,
-    "ch": 118,
+    "ch": 116,
     "refW": 153,
     "refH": 116,
     "idle": [
@@ -26530,7 +26530,7 @@
    "anim": {
     "src": "assets/anim/Apocalymon_boss.png",
     "cw": 256,
-    "ch": 118,
+    "ch": 119,
     "refW": 164,
     "refH": 118,
     "idle": [
