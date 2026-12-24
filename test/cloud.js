@@ -117,7 +117,7 @@
       var r = await c.from('digitamer_profiles').select('nickname,friend_code,data,updated_at').eq('user_id', user.id).maybeSingle();
       if (r.error) return 'error';
       if (!r.data) newAccount = true;
-      return r.data || null;
+      return r.data ? Object.assign({}, r.data, { base: storedBase() }) : null;
     } catch (e) {
       return 'error';
     }
@@ -188,9 +188,26 @@
     }
     return JSON.stringify(m) === JSON.stringify(b) ? s : m;
   }
+  /** 기준 없이 합치기 (본서버 src/profile.ts mergeNoBase 그대로): 누적 값은 큰 쪽, 유물은 EXP 를 더 많이 쓴 쪽 */
+  function mergeNoBase(a, b) {
+    var num = function (v) { return Number(v) || 0; };
+    var n = num(a.savedAt) > num(b.savedAt) ? a : b, o = n === a ? b : a;
+    if (n.season !== o.season) return Object.assign({}, n);
+    var r = merge3(o, o, n, ''), os = o.stats || {}, ns = n.stats || {};
+    r.stats = Object.assign({}, r.stats);
+    ['games', 'wins', 'kills', 'bossKills', 'crafts', 'expEarned'].forEach(function (k) { r.stats[k] = Math.max(num(os[k]), num(ns[k])); });
+    var w = num(o.exp) + num(o.powerSpent) > num(n.exp) + num(n.powerSpent) ? o : n;
+    r.exp = num(w.exp); r.powerSpent = num(w.powerSpent);
+    var h = num(o.hexp) + num(o.hexpSpent) > num(n.hexp) + num(n.hexpSpent) ? o : n;
+    r.hexp = num(h.hexp); r.hexpSpent = num(h.hexpSpent);
+    ['s2Exp', 's2HExp', 's2Shop', 's2HShop'].forEach(function (k) { r[k] = Math.max(num(o[k]), num(n[k])); });
+    var q = num(o.s2Spent) + num(o.s2HSpent) > num(n.s2Spent) + num(n.s2HSpent) ? o : n;
+    r.relics2 = Object.assign({}, q.relics2); r.s2Spent = num(q.s2Spent); r.s2HSpent = num(q.s2HSpent);
+    return r;
+  }
   /** 본서버 setProfileMerger 에 넣는 함수: 합친 것을 이 기기 프로필로 (계정 정보는 이 기기 것), Lua 의 current 는 알림으로 바꾼다 */
   function merger(server, base, mine) {
-    var merged = merge3(server, base, mine, '');
+    var merged = base ? merge3(server, base, mine, '') : mergeNoBase(server, mine);
     merged.account = mine.account;
     return merged;
   }
@@ -202,7 +219,23 @@
   var lastLoaded = null;
   var lastSent = null;
   function sentKey(row) { return JSON.stringify([row.nickname, row.friend_code, Object.assign({}, row.data, { savedAt: undefined })]); }
-  function setCloudBase(d) { base = d && typeof d === 'object' ? JSON.parse(JSON.stringify(d)) : null; lastSent = null; }
+  function setCloudBase(d) { base = d && typeof d === 'object' ? JSON.parse(JSON.stringify(d)) : null; lastSent = null; keepBase(); }
+  // 마지막으로 서버와 맞춘 프로필을 기기에도 남긴다 (본서버 cloud.ts keepBase, 같은 열쇠)
+  var BASE_KEY = 'digi-tamer.cloudBase';
+  function keepBase() {
+    if (TEST) return;
+    try {
+      if (!base) localStorage.removeItem(BASE_KEY);
+      else if (user) localStorage.setItem(BASE_KEY, JSON.stringify({ id: user.id, data: base }));
+    } catch (e) { /* 저장소 없음 */ }
+  }
+  function storedBase() {
+    if (TEST || !user) return null;
+    try {
+      var v = JSON.parse(localStorage.getItem(BASE_KEY) || 'null');
+      return v && v.id === user.id && v.data && typeof v.data === 'object' ? v.data : null;
+    } catch (e) { return null; }
+  }
   var fixFired = false;
   async function resetCloudProfile() {
     if (TEST || !user) return false;
@@ -245,7 +278,8 @@
       var c = await sb();
       var data = JSON.parse(JSON.stringify(row.data));
       var merged = false;
-      if (base) {
+      if (!base) base = storedBase();
+      {
         var r1 = await c.from('digitamer_profiles').select('saved:data->savedAt, reset:data->resetAt, fix:data->fixAt').eq('user_id', user.id).maybeSingle();
         var at = r1.data, e1 = r1.error;
         var srvAt = at ? at.saved : undefined;
@@ -253,10 +287,15 @@
         if (!e1 && resetAt && resetAt > (Number(data.account ? data.account.since : undefined) || 0)) { luaEvent({ kind: 'reset' }); return; }
         var fixAt = Number(at ? at.fix : undefined) || 0;
         if (!e1 && fixAt && fixAt > (Number(data.fixSeen) || 0)) { if (!fixFired) { fixFired = true; luaEvent({ kind: 'fix' }); } return; }
-        if (!e1 && srvAt != null && srvAt !== base.savedAt) {
+        if (!e1 && srvAt != null && srvAt !== (base ? base.savedAt : undefined)) {
           var r0 = await c.from('digitamer_profiles').select('data').eq('user_id', user.id).maybeSingle();
           var srv = r0.data ? r0.data.data : undefined;
-          if (!r0.error && srv && srv.savedAt !== base.savedAt) { data = merger(srv, base, data); merged = true; }
+          if (r0.error) throw r0.error; // 서버 기록을 못 받았으면 덮지 않고 다시 시도한다
+          if (srv && srv.savedAt !== (base ? base.savedAt : undefined)) {
+            data = merger(srv, base, data); merged = true;
+            base = srv; keepBase(); // 저장이 실패해 다시 보낼 때 같은 EXP 를 두 번 더하지 않게
+            row = Object.assign({}, row, { data: data });
+          }
         }
       }
       data.dev = deviceId();
@@ -266,7 +305,7 @@
       // 합친 프로필은 본서버처럼 이 기기 프로필이 된다 (Lua current 를 바꾼다)
       if (merged) luaEvent({ kind: 'merged', json: JSON.stringify(data) });
       if (ok && srvCode && srvCode !== row.friend_code) { data.friendCode = srvCode; luaEvent({ kind: 'code', code: srvCode }); }
-      if (ok) { base = data; lastSent = key; if (newAccount) await sendFirstVisit(c, user.id).catch(function () {}); }
+      if (ok) { base = data; keepBase(); lastSent = key; if (newAccount) await sendFirstVisit(c, user.id).catch(function () {}); }
     } catch (e) { /* 아래에서 다시 */ }
     if (!ok && !pending) { pending = row; clearTimeout(saveTimer); saveTimer = window.setTimeout(function () { void flush(); }, 10000); }
   }
@@ -365,7 +404,7 @@
         if (row === 'error') return { state: 'error' };
         if (!row) return { state: 'none' };
         lastLoaded = row.data;
-        return { state: 'row', nickname: row.nickname, friend_code: row.friend_code, updated_at: row.updated_at, data: JSON.stringify(row.data === undefined ? null : row.data) };
+        return { state: 'row', nickname: row.nickname, friend_code: row.friend_code, updated_at: row.updated_at, data: JSON.stringify(row.data === undefined ? null : row.data), base: row.base ? JSON.stringify(row.base) : '' };
       });
     },
     // 기준: N = 없음, L = 방금 불러온 서버 것, 그 밖은 JSON
