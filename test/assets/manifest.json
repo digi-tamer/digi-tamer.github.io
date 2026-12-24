@@ -24751,6 +24751,13 @@
     ],
     "attack": [
      2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
      3
     ]
    },
@@ -24775,6 +24782,13 @@
     ],
     "attack": [
      2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
      3
     ]
    },
@@ -24944,8 +24958,8 @@
   "UltimateChaosmon_dot": {
    "anim": {
     "src": "assets/anim/UltimateChaosmon_dot.png",
-    "cw": 96,
-    "ch": 72,
+    "cw": 300,
+    "ch": 80,
     "refW": 64,
     "refH": 64,
     "idle": [
@@ -24959,7 +24973,25 @@
     ],
     "attack": [
      2,
-     3
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
     ]
    },
    "img": "assets/units/UltimateChaosmon_dot.png",
