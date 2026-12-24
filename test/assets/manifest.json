@@ -24736,7 +24736,7 @@
   "Chaosmon_dot": {
    "anim": {
     "src": "assets/anim/Chaosmon_dot.png",
-    "cw": 64,
+    "cw": 112,
     "ch": 64,
     "refW": 64,
     "refH": 64,
@@ -24750,7 +24750,8 @@
      0
     ],
     "attack": [
-     0
+     2,
+     3
     ]
    },
    "img": "assets/units/Chaosmon_dot.png",
@@ -24759,7 +24760,7 @@
   "ChaosmonValdurArm_dot": {
    "anim": {
     "src": "assets/anim/ChaosmonValdurArm_dot.png",
-    "cw": 64,
+    "cw": 112,
     "ch": 64,
     "refW": 64,
     "refH": 64,
@@ -24773,7 +24774,8 @@
      0
     ],
     "attack": [
-     0
+     2,
+     3
     ]
    },
    "img": "assets/units/ChaosmonValdurArm_dot.png",
@@ -24943,17 +24945,20 @@
    "anim": {
     "src": "assets/anim/UltimateChaosmon_dot.png",
     "cw": 64,
-    "ch": 63,
+    "ch": 64,
     "refW": 64,
-    "refH": 63,
+    "refH": 64,
     "idle": [
-     0
-    ],
-    "move": [
+     0,
+     0,
+     1,
      1
     ],
+    "move": [
+     0
+    ],
     "attack": [
-     2
+     0
     ]
    },
    "img": "assets/units/UltimateChaosmon_dot.png",
