@@ -9961,8 +9961,35 @@
    "portrait": "assets/portrait/OD_vbbe_airdra.png"
   },
   "WE100_Mammon": {
-   "img": "assets/units/WE100_Mammon.png",
-   "portrait": "assets/portrait/WE100_Mammon.png"
+   "anim": {
+    "src": "assets/anim/Mammon_boss.png",
+    "cw": 128,
+    "ch": 89,
+    "refW": 100,
+    "refH": 89,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Mammon_boss.png",
+   "portrait": "assets/portrait/Mammon_boss.png"
   },
   "WE110_Whamon": {
    "anim": {
@@ -25311,6 +25338,37 @@
    },
    "img": "assets/units/ZeedMillenniumon_dot.png",
    "portrait": "assets/portrait/ZeedMillenniumon_dot.png"
+  },
+  "Mammon_boss": {
+   "anim": {
+    "src": "assets/anim/Mammon_boss.png",
+    "cw": 128,
+    "ch": 89,
+    "refW": 100,
+    "refH": 89,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/Mammon_boss.png",
+   "portrait": "assets/portrait/Mammon_boss.png"
   }
  },
  "sfx": {
