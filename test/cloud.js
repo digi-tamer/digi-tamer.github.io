@@ -301,11 +301,12 @@
       data.dev = deviceId();
       var r = await c.from('digitamer_profiles').upsert({ user_id: user.id, nickname: row.nickname, friend_code: row.friend_code, data: data, updated_at: new Date().toISOString() }).select('friend_code').maybeSingle();
       ok = !r.error;
+      if (ok) { base = data; keepBase(); lastSent = key; } // 아래 알림이 실패해도 기준은 남게 먼저
       var srvCode = r.data ? r.data.friend_code : null;
       // 합친 프로필은 본서버처럼 이 기기 프로필이 된다 (Lua current 를 바꾼다)
       if (merged) luaEvent({ kind: 'merged', json: JSON.stringify(data) });
       if (ok && srvCode && srvCode !== row.friend_code) { data.friendCode = srvCode; luaEvent({ kind: 'code', code: srvCode }); }
-      if (ok) { base = data; keepBase(); lastSent = key; if (newAccount) await sendFirstVisit(c, user.id).catch(function () {}); }
+      if (ok && newAccount) await sendFirstVisit(c, user.id).catch(function () {});
     } catch (e) { /* 아래에서 다시 */ }
     if (!ok && !pending) { pending = row; clearTimeout(saveTimer); saveTimer = window.setTimeout(function () { void flush(); }, 10000); }
   }
