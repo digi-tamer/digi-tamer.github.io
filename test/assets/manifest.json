@@ -26680,8 +26680,8 @@
   "Titamon_dot": {
    "anim": {
     "src": "assets/anim/Titamon_dot.png",
-    "cw": 123,
-    "ch": 58,
+    "cw": 139,
+    "ch": 76,
     "refW": 57,
     "refH": 55,
     "idle": [
@@ -26710,9 +26710,9 @@
   "OfanimonFalldownMode_dot": {
    "anim": {
     "src": "assets/anim/OfanimonFalldownMode_dot.png",
-    "cw": 68,
+    "cw": 94,
     "ch": 53,
-    "refW": 56,
+    "refW": 58,
     "refH": 53,
     "idle": [
      0,
@@ -26770,9 +26770,9 @@
   "Duftmon_dot": {
    "anim": {
     "src": "assets/anim/Duftmon_dot.png",
-    "cw": 132,
+    "cw": 133,
     "ch": 59,
-    "refW": 44,
+    "refW": 45,
     "refH": 59,
     "idle": [
      0,
@@ -27040,8 +27040,8 @@
   "Tactimon_dot": {
    "anim": {
     "src": "assets/anim/Tactimon_dot.png",
-    "cw": 129,
-    "ch": 55,
+    "cw": 137,
+    "ch": 68,
     "refW": 47,
     "refH": 54,
     "idle": [
@@ -27370,7 +27370,7 @@
   "UlforceVdramonXAntibody_dot": {
    "anim": {
     "src": "assets/anim/UlforceVdramonXAntibody_dot.png",
-    "cw": 125,
+    "cw": 103,
     "ch": 59,
     "refW": 55,
     "refH": 59,
