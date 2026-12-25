@@ -1273,6 +1273,7 @@
   // 방장 대신 턴 보내기 켜고 끄기 (n = 마지막으로 보낸 턴)
   // 연결 id → 플레이어 번호 (대신 보내는 턴에 참가자 명령을 담을 때)
   CMD.pmap = function (m) { keeper.map = m || {}; };
+  CMD.kalive = function () { keeper.at = performance.now(); };
   CMD.keeper = function (on, n) { keeper.on = !!on; if (typeof n === 'number') keeper.n = n; keeper.at = performance.now(); };
   // 친구 (PeerJS 로 직접): 상태 확인, 요청, 수락, 초대
   // 친구 상태 (online.ts statusOfFriends): 서버 접속 상태 먼저 (P2P 가 막혀도 보임) → 서버에 없으면 P2P 로 직접 확인
