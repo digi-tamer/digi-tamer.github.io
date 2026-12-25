@@ -256,7 +256,7 @@
       var r1 = await c.rpc('digitamer_reset_account');
       if (r1.error) return false;
       clearTimeout(saveTimer); pending = null; base = null; lastSent = null;
-      ['digi-tamer.offlineReplays', 'digi-tamer.myPending', 'digi-tamer.resume', 'digi-tamer.love.resume'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* */ } });
+      ['digi-tamer.offlineReplays', 'digi-tamer.expUp', 'digi-tamer.myPending', 'digi-tamer.resume', 'digi-tamer.love.resume'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* */ } });
       return true;
     } catch (e) { return false; }
   }

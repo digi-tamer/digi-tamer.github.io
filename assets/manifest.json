@@ -25472,18 +25472,28 @@
   "LordKnightmonX_dot": {
    "anim": {
     "src": "assets/anim/LordKnightmonX_dot.png",
-    "cw": 64,
-    "ch": 64,
-    "refW": 64,
-    "refH": 64,
+    "cw": 141,
+    "ch": 56,
+    "refW": 57,
+    "refH": 56,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     1,
      1
     ],
     "attack": [
-     2
+     2,
+     2,
+     3,
+     3,
+     3
     ]
    },
    "img": "assets/units/LordKnightmonX_dot.png",
@@ -26557,6 +26567,66 @@
    "img": "assets/units/Apocalymon_boss.png",
    "portrait": "assets/portrait/Apocalymon_boss.png"
   },
+  "Demon_dot": {
+   "anim": {
+    "src": "assets/anim/Demon_dot.png",
+    "cw": 102,
+    "ch": 56,
+    "refW": 48,
+    "refH": 55,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Demon_dot.png",
+   "portrait": "assets/portrait/Demon_dot.png"
+  },
+  "Lilithmon_dot": {
+   "anim": {
+    "src": "assets/anim/Lilithmon_dot.png",
+    "cw": 68,
+    "ch": 56,
+    "refW": 36,
+    "refH": 56,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Lilithmon_dot.png",
+   "portrait": "assets/portrait/Lilithmon_dot.png"
+  },
   "Ornismon_dot": {
    "anim": {
     "src": "assets/anim/Ornismon_dot.png",
@@ -26677,6 +26747,36 @@
    "img": "assets/units/OfanimonFalldownMode_dot.png",
    "portrait": "assets/portrait/OfanimonFalldownMode_dot.png"
   },
+  "ChaosPiemon_dot": {
+   "anim": {
+    "src": "assets/anim/ChaosPiemon_dot.png",
+    "cw": 84,
+    "ch": 56,
+    "refW": 46,
+    "refH": 56,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/ChaosPiemon_dot.png",
+   "portrait": "assets/portrait/ChaosPiemon_dot.png"
+  },
   "Duftmon_dot": {
    "anim": {
     "src": "assets/anim/Duftmon_dot.png",
@@ -26706,6 +26806,66 @@
    },
    "img": "assets/units/Duftmon_dot.png",
    "portrait": "assets/portrait/Duftmon_dot.png"
+  },
+  "DuftmonLeopardMode_dot": {
+   "anim": {
+    "src": "assets/anim/DuftmonLeopardMode_dot.png",
+    "cw": 96,
+    "ch": 57,
+    "refW": 56,
+    "refH": 56,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/DuftmonLeopardMode_dot.png",
+   "portrait": "assets/portrait/DuftmonLeopardMode_dot.png"
+  },
+  "Barbamon_dot": {
+   "anim": {
+    "src": "assets/anim/Barbamon_dot.png",
+    "cw": 124,
+    "ch": 59,
+    "refW": 54,
+    "refH": 58,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Barbamon_dot.png",
+   "portrait": "assets/portrait/Barbamon_dot.png"
   },
   "QueenChessmon_dot": {
    "anim": {
@@ -27067,6 +27227,36 @@
    "img": "assets/units/Skullmammonx_dot.png",
    "portrait": "assets/portrait/Skullmammonx_dot.png"
   },
+  "GrandGeneramon_dot": {
+   "anim": {
+    "src": "assets/anim/GrandGeneramon_dot.png",
+    "cw": 125,
+    "ch": 52,
+    "refW": 57,
+    "refH": 52,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/GrandGeneramon_dot.png",
+   "portrait": "assets/portrait/GrandGeneramon_dot.png"
+  },
   "Ogudomon_dot": {
    "anim": {
     "src": "assets/anim/Ogudomon_dot.png",
@@ -27157,6 +27347,36 @@
    "img": "assets/units/ApollomonWhispered_dot.png",
    "portrait": "assets/portrait/ApollomonWhispered_dot.png"
   },
+  "OmegamonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/OmegamonXAntibody_dot.png",
+    "cw": 134,
+    "ch": 58,
+    "refW": 48,
+    "refH": 55,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/OmegamonXAntibody_dot.png",
+   "portrait": "assets/portrait/OmegamonXAntibody_dot.png"
+  },
   "UlforceVdramonXAntibody_dot": {
    "anim": {
     "src": "assets/anim/UlforceVdramonXAntibody_dot.png",
@@ -27220,7 +27440,7 @@
   "GankoomonXAntibody_dot": {
    "anim": {
     "src": "assets/anim/GankoomonXAntibody_dot.png",
-    "cw": 93,
+    "cw": 53,
     "ch": 56,
     "refW": 35,
     "refH": 56,

@@ -5,7 +5,7 @@
 name: 랭킹 검증
 on:
   repository_dispatch:
-    types: [verify]
+    types: [verify, verify-multi]
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
@@ -22,6 +22,7 @@ permissions:
   contents: read
 jobs:
   verify:
+    if: github.event_name != 'repository_dispatch' || github.event.action == 'verify'
     concurrency:
       group: verify
       cancel-in-progress: false
@@ -40,9 +41,9 @@ jobs:
           VERIFY_BUNDLES: ${{ github.workspace }}/verifier
           RECHECK_SINCE: ${{ inputs.recheck_since }}
           RECHECK_FIX: ${{ inputs.recheck_fix }}
-  # 함께하기, 협동하기 EXP 계산: 한 판에 수십 초~수 분이 걸려 혼자하기 검증과 따로 돈다 (10분마다, 직접 실행)
+  # 함께하기, 협동하기 EXP 계산: 한 판에 수십 초~수 분이 걸려 혼자하기 검증과 따로 돈다 (판이 올라오면 바로 verify-multi, 10분마다, 직접 실행)
   multi:
-    if: github.event_name != 'repository_dispatch' && !inputs.recheck_since
+    if: (github.event_name != 'repository_dispatch' || github.event.action == 'verify-multi') && !inputs.recheck_since
     concurrency:
       group: verify-multi
       cancel-in-progress: false
