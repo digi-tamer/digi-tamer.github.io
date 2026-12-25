@@ -193,7 +193,18 @@
     var num = function (v) { return Number(v) || 0; };
     var n = num(a.savedAt) > num(b.savedAt) ? a : b, o = n === a ? b : a;
     if (n.season !== o.season) return Object.assign({}, n);
-    var r = merge3(o, o, n, ''), os = o.stats || {}, ns = n.stats || {};
+    // 기준이 없으니 한쪽에만 있는 것은 지운 것으로 보지 않고 남긴다 (오래된 기기로 접속하면 덱과 클리어 표시가 지워지던 것)
+    var r = merge3(o, undefined, n, ''), os = o.stats || {}, ns = n.stats || {};
+    // 같은 난이도 덱이 양쪽에 있으면 나중에 저장한 덱
+    var late = function (x, y) {
+      var out = Object.assign({}, x, y);
+      Object.keys(x || {}).forEach(function (k) { if (num(x[k] && x[k].at) > num(out[k] && out[k].at)) out[k] = x[k]; });
+      return out;
+    };
+    if (r.decks) r.decks = late(o.decks, n.decks);
+    Object.keys(r.seasons || {}).forEach(function (k) {
+      if (r.seasons[k] && r.seasons[k].decks) r.seasons[k].decks = late(((o.seasons || {})[k] || {}).decks, ((n.seasons || {})[k] || {}).decks);
+    });
     r.stats = Object.assign({}, r.stats);
     ['games', 'wins', 'kills', 'bossKills', 'crafts', 'expEarned'].forEach(function (k) { r.stats[k] = Math.max(num(os[k]), num(ns[k])); });
     var w = num(o.exp) + num(o.powerSpent) > num(n.exp) + num(n.powerSpent) ? o : n;
