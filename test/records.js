@@ -80,7 +80,7 @@
   }
 
   // ───────── 로그인 전에 끝난 판 보관 (본서버 main.ts keepOffline, flushOffline 그대로, 같은 저장 자리) ─────────
-  var OFFLINE_KEY = 'digi-tamer.offlineReplays', OFFLINE_MAX = 8;
+  var OFFLINE_KEY = 'digi-tamer.offlineReplays', OFFLINE_MAX = 20;
   function readOffline() {
     try { var l = JSON.parse(localStorage.getItem(OFFLINE_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; }
   }
@@ -177,6 +177,67 @@
   H.crecflush = function (a) {
     nickname = dec(a[0]) || '테이머'; SEASON = Number(a[1]) || 0; armed = true;
     return flushOffline().then(function (n) { return { sent: n }; });
+  };
+  // ───────── EXP 확인용 리플레이 (2026-12-25: 검증이 끝나야 지급) ─────────
+  // 판이 끝나는 순간 여기에 먼저 보관하고, 랭킹 제출이 끝나면 지운다. 비로그인 판과 랭킹에 올리지 않는 판, 제출하지 못한 판은 digitamer_guest_submit 으로 보낸다
+  //  { ref, version, seat, replay, uid(보관할 때 계정), sid(이번 접속에서 제출을 기다리는 중이면 그 표시), at }
+  var EXPUP = 'digi-tamer.expUp', EXPUP_MAX = 20, SID = String(Date.now()) + Math.random(), expBusy = false, expArmed = false;
+  function readUp() { try { var l = JSON.parse(localStorage.getItem(EXPUP) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function writeUp(l) {
+    for (var n = Math.min(l.length, EXPUP_MAX); n >= 0; n--) {
+      try { if (n) localStorage.setItem(EXPUP, JSON.stringify(l.slice(l.length - n))); else localStorage.removeItem(EXPUP); return; } catch (e) { /* 저장 공간이 모자라면 오래된 것부터 */ }
+    }
+  }
+  var uidNow = function () { var u = API && API.user(); return u ? u.id : null; };
+  async function flushUp() {
+    if (expBusy || !API || API.kicked()) return;
+    expBusy = true;
+    try {
+      var l = readUp();
+      for (var i = 0; i < l.length; i++) {
+        var x = l[i], drop = Date.now() - x.at > 14 * 86400000;
+        if (!drop) {
+          if (x.sid === SID || (x.uid && x.uid !== uidNow())) continue;
+          try {
+            var c = await API.sb();
+            var r = await c.rpc('digitamer_guest_submit', { p_device: API.deviceId(), p_ref: x.ref, p_version: x.version, p_seat: x.seat, p_replay: x.replay });
+            drop = !r.error && r.data === true;
+          } catch (e) { /* 다음에 다시 */ }
+        }
+        if (drop) writeUp(readUp().filter(function (y) { return y.ref !== x.ref; }));
+      }
+    } finally { expBusy = false; }
+  }
+  window.addEventListener('online', function () { if (expArmed) void flushUp(); });
+  window.setInterval(function () { if (expArmed && readUp().length) void flushUp(); }, 120000);
+  // a[0] = 판 이름, a[1] = 버전, a[2] = 자리(혼자하기 "-"), a[3] = 리플레이 JSON, a[4] = "1" 바로 보내기, "0" 랭킹 제출을 기다리기
+  H.crecxhold = function (a) {
+    try {
+      var ref = dec(a[0]), now = a[4] === '1';
+      writeUp(readUp().filter(function (y) { return y.ref !== ref; }).concat([{ ref: ref, version: dec(a[1]), seat: a[2] === '-' ? null : Number(a[2]), replay: JSON.parse(dec(a[3])), uid: uidNow(), sid: now ? undefined : SID, at: Date.now() }]));
+      if (now) void flushUp();
+    } catch (e) { return Promise.resolve({ ok: false }); }
+    return Promise.resolve({ ok: true });
+  };
+  // a[0] = 판 이름, a[1] = "1" 랭킹으로 제출됨(지움), "0" 제출 실패(이 통로로 보낸다)
+  H.crecxdone = function (a) {
+    var ref = dec(a[0]);
+    if (a[1] === '1') writeUp(readUp().filter(function (y) { return y.ref !== ref; }));
+    else { writeUp(readUp().map(function (y) { if (y.ref === ref) delete y.sid; return y; })); void flushUp(); }
+    return Promise.resolve({ ok: true });
+  };
+  // 앱 시작: 지난 접속에서 못 보낸 판 보내기
+  H.crecxflush = function () { expArmed = true; void flushUp(); return Promise.resolve({ ok: true }); };
+  // 검증 결과: a[0] = 기다리는 가장 오래된 판의 시각, a[1] = "1" 비로그인으로 한 판을 이 계정에 잇기
+  H.crecxp = function (a) {
+    return (async function () {
+      var out = [], c = await API.sb(), since = Math.max(0, Math.floor(Number(a[0]) || 0));
+      if (API.user() && a[1] === '1') await c.rpc('digitamer_guest_link', { p_device: API.deviceId() });
+      var rs = await Promise.all([API.user() ? c.rpc('digitamer_exp_mine', { p_since: since }) : null, c.rpc('digitamer_guest_exp', { p_device: API.deviceId(), p_since: since })]);
+      ((rs[0] && rs[0].data) || []).forEach(function (x) { out.push(x); });
+      ((rs[1] && rs[1].data) || []).forEach(function (x) { out.push({ run: x.ref, exp_max: x.exp_max, note: x.note }); });
+      return { json: JSON.stringify(out) };
+    })();
   };
   H.crecarch = function (a) { return archiveUrl(dec(a[0]), dec(a[1])); };
   // 보관 빌드로 가기: a[0] = 주소(/v/ 아래만), a[1] = 이어할 판 JSON (없으면 "-"). 판은 본서버 이어하기 자리에 둔다 (보관 빌드가 읽는다)
