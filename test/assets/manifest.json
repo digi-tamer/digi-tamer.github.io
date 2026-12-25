@@ -25520,18 +25520,28 @@
   "MagnamonX_dot": {
    "anim": {
     "src": "assets/anim/MagnamonX_dot.png",
-    "cw": 56,
-    "ch": 64,
-    "refW": 56,
-    "refH": 64,
+    "cw": 101,
+    "ch": 72,
+    "refW": 47,
+    "refH": 57,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     1,
      1
     ],
     "attack": [
-     2
+     2,
+     2,
+     3,
+     3,
+     3
     ]
    },
    "img": "assets/units/MagnamonX_dot.png",
