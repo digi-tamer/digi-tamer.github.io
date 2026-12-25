@@ -26590,10 +26590,10 @@
   "Lilithmon_dot": {
    "anim": {
     "src": "assets/anim/Lilithmon_dot.png",
-    "cw": 63,
-    "ch": 64,
-    "refW": 45,
-    "refH": 64,
+    "cw": 68,
+    "ch": 56,
+    "refW": 36,
+    "refH": 56,
     "idle": [
      0,
      0,
