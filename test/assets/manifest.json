@@ -26556,6 +26556,936 @@
    },
    "img": "assets/units/Apocalymon_boss.png",
    "portrait": "assets/portrait/Apocalymon_boss.png"
+  },
+  "Demon_dot": {
+   "anim": {
+    "src": "assets/anim/Demon_dot.png",
+    "cw": 100,
+    "ch": 63,
+    "refW": 38,
+    "refH": 63,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Demon_dot.png",
+   "portrait": "assets/portrait/Demon_dot.png"
+  },
+  "Lilithmon_dot": {
+   "anim": {
+    "src": "assets/anim/Lilithmon_dot.png",
+    "cw": 63,
+    "ch": 64,
+    "refW": 45,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Lilithmon_dot.png",
+   "portrait": "assets/portrait/Lilithmon_dot.png"
+  },
+  "Ornismon_dot": {
+   "anim": {
+    "src": "assets/anim/Ornismon_dot.png",
+    "cw": 83,
+    "ch": 66,
+    "refW": 53,
+    "refH": 66,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Ornismon_dot.png",
+   "portrait": "assets/portrait/Ornismon_dot.png"
+  },
+  "Fujinmon_dot": {
+   "anim": {
+    "src": "assets/anim/Fujinmon_dot.png",
+    "cw": 135,
+    "ch": 67,
+    "refW": 41,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Fujinmon_dot.png",
+   "portrait": "assets/portrait/Fujinmon_dot.png"
+  },
+  "Titamon_dot": {
+   "anim": {
+    "src": "assets/anim/Titamon_dot.png",
+    "cw": 110,
+    "ch": 52,
+    "refW": 64,
+    "refH": 42,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Titamon_dot.png",
+   "portrait": "assets/portrait/Titamon_dot.png"
+  },
+  "OfanimonFalldownMode_dot": {
+   "anim": {
+    "src": "assets/anim/OfanimonFalldownMode_dot.png",
+    "cw": 87,
+    "ch": 74,
+    "refW": 65,
+    "refH": 67,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/OfanimonFalldownMode_dot.png",
+   "portrait": "assets/portrait/OfanimonFalldownMode_dot.png"
+  },
+  "ChaosPiemon_dot": {
+   "anim": {
+    "src": "assets/anim/ChaosPiemon_dot.png",
+    "cw": 103,
+    "ch": 64,
+    "refW": 47,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/ChaosPiemon_dot.png",
+   "portrait": "assets/portrait/ChaosPiemon_dot.png"
+  },
+  "Duftmon_dot": {
+   "anim": {
+    "src": "assets/anim/Duftmon_dot.png",
+    "cw": 103,
+    "ch": 74,
+    "refW": 51,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Duftmon_dot.png",
+   "portrait": "assets/portrait/Duftmon_dot.png"
+  },
+  "DuftmonLeopardMode_dot": {
+   "anim": {
+    "src": "assets/anim/DuftmonLeopardMode_dot.png",
+    "cw": 118,
+    "ch": 67,
+    "refW": 64,
+    "refH": 56,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/DuftmonLeopardMode_dot.png",
+   "portrait": "assets/portrait/DuftmonLeopardMode_dot.png"
+  },
+  "Barbamon_dot": {
+   "anim": {
+    "src": "assets/anim/Barbamon_dot.png",
+    "cw": 130,
+    "ch": 59,
+    "refW": 64,
+    "refH": 58,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Barbamon_dot.png",
+   "portrait": "assets/portrait/Barbamon_dot.png"
+  },
+  "QueenChessmon_dot": {
+   "anim": {
+    "src": "assets/anim/QueenChessmon_dot.png",
+    "cw": 103,
+    "ch": 76,
+    "refW": 51,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/QueenChessmon_dot.png",
+   "portrait": "assets/portrait/QueenChessmon_dot.png"
+  },
+  "DynasmonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/DynasmonXAntibody_dot.png",
+    "cw": 117,
+    "ch": 75,
+    "refW": 61,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/DynasmonXAntibody_dot.png",
+   "portrait": "assets/portrait/DynasmonXAntibody_dot.png"
+  },
+  "ArkadimonSuperUltimate_dot": {
+   "anim": {
+    "src": "assets/anim/ArkadimonSuperUltimate_dot.png",
+    "cw": 75,
+    "ch": 46,
+    "refW": 63,
+    "refH": 46,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/ArkadimonSuperUltimate_dot.png",
+   "portrait": "assets/portrait/ArkadimonSuperUltimate_dot.png"
+  },
+  "CraniummonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/CraniummonXAntibody_dot.png",
+    "cw": 140,
+    "ch": 61,
+    "refW": 64,
+    "refH": 61,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/CraniummonXAntibody_dot.png",
+   "portrait": "assets/portrait/CraniummonXAntibody_dot.png"
+  },
+  "DuftmonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/DuftmonXAntibody_dot.png",
+    "cw": 102,
+    "ch": 70,
+    "refW": 48,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/DuftmonXAntibody_dot.png",
+   "portrait": "assets/portrait/DuftmonXAntibody_dot.png"
+  },
+  "BanchoGolemon_dot": {
+   "anim": {
+    "src": "assets/anim/BanchoGolemon_dot.png",
+    "cw": 154,
+    "ch": 59,
+    "refW": 64,
+    "refH": 59,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/BanchoGolemon_dot.png",
+   "portrait": "assets/portrait/BanchoGolemon_dot.png"
+  },
+  "Tactimon_dot": {
+   "anim": {
+    "src": "assets/anim/Tactimon_dot.png",
+    "cw": 83,
+    "ch": 62,
+    "refW": 51,
+    "refH": 62,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Tactimon_dot.png",
+   "portrait": "assets/portrait/Tactimon_dot.png"
+  },
+  "Volvemon_dot": {
+   "anim": {
+    "src": "assets/anim/Volvemon_dot.png",
+    "cw": 75,
+    "ch": 63,
+    "refW": 51,
+    "refH": 63,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Volvemon_dot.png",
+   "portrait": "assets/portrait/Volvemon_dot.png"
+  },
+  "Cernumonuser_dot": {
+   "anim": {
+    "src": "assets/anim/Cernumonuser_dot.png",
+    "cw": 111,
+    "ch": 45,
+    "refW": 63,
+    "refH": 45,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Cernumonuser_dot.png",
+   "portrait": "assets/portrait/Cernumonuser_dot.png"
+  },
+  "Lucemonsatan2_dot": {
+   "anim": {
+    "src": "assets/anim/Lucemonsatan2_dot.png",
+    "cw": 111,
+    "ch": 46,
+    "refW": 63,
+    "refH": 45,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Lucemonsatan2_dot.png",
+   "portrait": "assets/portrait/Lucemonsatan2_dot.png"
+  },
+  "LucemonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/LucemonXAntibody_dot.png",
+    "cw": 114,
+    "ch": 60,
+    "refW": 62,
+    "refH": 60,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/LucemonXAntibody_dot.png",
+   "portrait": "assets/portrait/LucemonXAntibody_dot.png"
+  },
+  "Skullmammonx_dot": {
+   "anim": {
+    "src": "assets/anim/Skullmammonx_dot.png",
+    "cw": 122,
+    "ch": 78,
+    "refW": 48,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Skullmammonx_dot.png",
+   "portrait": "assets/portrait/Skullmammonx_dot.png"
+  },
+  "GrandGeneramon_dot": {
+   "anim": {
+    "src": "assets/anim/GrandGeneramon_dot.png",
+    "cw": 87,
+    "ch": 53,
+    "refW": 63,
+    "refH": 52,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/GrandGeneramon_dot.png",
+   "portrait": "assets/portrait/GrandGeneramon_dot.png"
+  },
+  "Ogudomon_dot": {
+   "anim": {
+    "src": "assets/anim/Ogudomon_dot.png",
+    "cw": 112,
+    "ch": 74,
+    "refW": 64,
+    "refH": 61,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Ogudomon_dot.png",
+   "portrait": "assets/portrait/Ogudomon_dot.png"
+  },
+  "MoonMillenniumon_dot": {
+   "anim": {
+    "src": "assets/anim/MoonMillenniumon_dot.png",
+    "cw": 39,
+    "ch": 64,
+    "refW": 29,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/MoonMillenniumon_dot.png",
+   "portrait": "assets/portrait/MoonMillenniumon_dot.png"
+  },
+  "ApollomonWhispered_dot": {
+   "anim": {
+    "src": "assets/anim/ApollomonWhispered_dot.png",
+    "cw": 93,
+    "ch": 64,
+    "refW": 59,
+    "refH": 63,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/ApollomonWhispered_dot.png",
+   "portrait": "assets/portrait/ApollomonWhispered_dot.png"
+  },
+  "OmegamonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/OmegamonXAntibody_dot.png",
+    "cw": 137,
+    "ch": 73,
+    "refW": 63,
+    "refH": 56,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/OmegamonXAntibody_dot.png",
+   "portrait": "assets/portrait/OmegamonXAntibody_dot.png"
+  },
+  "UlforceVdramonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/UlforceVdramonXAntibody_dot.png",
+    "cw": 104,
+    "ch": 69,
+    "refW": 64,
+    "refH": 63,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/UlforceVdramonXAntibody_dot.png",
+   "portrait": "assets/portrait/UlforceVdramonXAntibody_dot.png"
+  },
+  "SleipmonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/SleipmonXAntibody_dot.png",
+    "cw": 69,
+    "ch": 67,
+    "refW": 43,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/SleipmonXAntibody_dot.png",
+   "portrait": "assets/portrait/SleipmonXAntibody_dot.png"
+  },
+  "GankoomonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/GankoomonXAntibody_dot.png",
+    "cw": 74,
+    "ch": 63,
+    "refW": 36,
+    "refH": 63,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/GankoomonXAntibody_dot.png",
+   "portrait": "assets/portrait/GankoomonXAntibody_dot.png"
+  },
+  "JESmonXAntibody_dot": {
+   "anim": {
+    "src": "assets/anim/JESmonXAntibody_dot.png",
+    "cw": 122,
+    "ch": 58,
+    "refW": 64,
+    "refH": 58,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/JESmonXAntibody_dot.png",
+   "portrait": "assets/portrait/JESmonXAntibody_dot.png"
   }
  },
  "sfx": {
