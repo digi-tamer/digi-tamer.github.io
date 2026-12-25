@@ -25472,18 +25472,28 @@
   "LordKnightmonX_dot": {
    "anim": {
     "src": "assets/anim/LordKnightmonX_dot.png",
-    "cw": 64,
-    "ch": 64,
-    "refW": 64,
-    "refH": 64,
+    "cw": 141,
+    "ch": 56,
+    "refW": 57,
+    "refH": 56,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     1,
      1
     ],
     "attack": [
-     2
+     2,
+     2,
+     3,
+     3,
+     3
     ]
    },
    "img": "assets/units/LordKnightmonX_dot.png",
@@ -26560,10 +26570,10 @@
   "Demon_dot": {
    "anim": {
     "src": "assets/anim/Demon_dot.png",
-    "cw": 100,
-    "ch": 63,
-    "refW": 38,
-    "refH": 63,
+    "cw": 102,
+    "ch": 56,
+    "refW": 48,
+    "refH": 55,
     "idle": [
      0,
      0,
@@ -26740,10 +26750,10 @@
   "ChaosPiemon_dot": {
    "anim": {
     "src": "assets/anim/ChaosPiemon_dot.png",
-    "cw": 103,
-    "ch": 64,
-    "refW": 47,
-    "refH": 64,
+    "cw": 84,
+    "ch": 56,
+    "refW": 46,
+    "refH": 56,
     "idle": [
      0,
      0,
@@ -26800,9 +26810,9 @@
   "DuftmonLeopardMode_dot": {
    "anim": {
     "src": "assets/anim/DuftmonLeopardMode_dot.png",
-    "cw": 118,
-    "ch": 67,
-    "refW": 64,
+    "cw": 96,
+    "ch": 57,
+    "refW": 56,
     "refH": 56,
     "idle": [
      0,
@@ -26830,9 +26840,9 @@
   "Barbamon_dot": {
    "anim": {
     "src": "assets/anim/Barbamon_dot.png",
-    "cw": 130,
+    "cw": 124,
     "ch": 59,
-    "refW": 64,
+    "refW": 54,
     "refH": 58,
     "idle": [
      0,
@@ -27220,9 +27230,9 @@
   "GrandGeneramon_dot": {
    "anim": {
     "src": "assets/anim/GrandGeneramon_dot.png",
-    "cw": 87,
-    "ch": 53,
-    "refW": 63,
+    "cw": 125,
+    "ch": 52,
+    "refW": 57,
     "refH": 52,
     "idle": [
      0,
@@ -27340,10 +27350,10 @@
   "OmegamonXAntibody_dot": {
    "anim": {
     "src": "assets/anim/OmegamonXAntibody_dot.png",
-    "cw": 137,
-    "ch": 73,
-    "refW": 63,
-    "refH": 56,
+    "cw": 134,
+    "ch": 58,
+    "refW": 48,
+    "refH": 55,
     "idle": [
      0,
      0,
@@ -27430,7 +27440,7 @@
   "GankoomonXAntibody_dot": {
    "anim": {
     "src": "assets/anim/GankoomonXAntibody_dot.png",
-    "cw": 93,
+    "cw": 53,
     "ch": 56,
     "refW": 35,
     "refH": 56,
