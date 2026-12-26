@@ -25248,18 +25248,28 @@
   "ExamonX_dot": {
    "anim": {
     "src": "assets/anim/ExamonX_dot.png",
-    "cw": 64,
-    "ch": 61,
+    "cw": 108,
+    "ch": 63,
     "refW": 64,
     "refH": 61,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     1,
      1
     ],
     "attack": [
-     2
+     2,
+     2,
+     3,
+     3,
+     3
     ]
    },
    "img": "assets/units/ExamonX_dot.png",
