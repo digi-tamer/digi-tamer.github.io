@@ -2,10 +2,10 @@
 // - 이미지, 소리 같은 에셋(assets/): 웹판과 같다. 캐시 먼저 보여 주고 뒤에서 새로 받아 갱신 (보관 빌드 v/ 도 같은 캐시를 쓴다)
 // - 러브 판 실행 파일(love.js, love.wasm, game.js, game.data 등): 설치할 때 이 빌드 것을 미리 받아 두고, 주소에 빌드 번호(?b=)가 있어 캐시 먼저
 // - 페이지, 그 밖의 코드, version.json: 항상 네트워크에서 새로 받고(no-cache), 오프라인일 때만 캐시
-const BUILD = "1798215909157";
+const BUILD = "1798304303540";
 const CACHE = "digi-tamer";
 const LOVE_CACHE = "digi-tamer-love-" + BUILD;
-const PRECACHE = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "game.js?b=1798215909157", "game.data?b=1798215909157", "love.js?b=1798215909157", "love.wasm?b=1798215909157", "net.js?b=1798215909157", "cloud.js?b=1798215909157", "peerjs.min.js", "supabase.js", "records.js", "lsmig.js", "webaudio.js", "testiso.js"];
+const PRECACHE = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "game.js?b=1798304303540", "game.data?b=1798304303540", "love.js?b=1798304303540", "love.wasm?b=1798304303540", "net.js?b=1798304303540", "cloud.js?b=1798304303540", "peerjs.min.js", "supabase.js", "records.js", "lsmig.js", "webaudio.js", "testiso.js"];
 const ASSET = /\/assets\/.+\.(png|webp|jpg|jpeg|gif|woff2?|ttf|ogg|mp3|wav|m4a)(\?|$)/;
 const PINNED = /[?&]b=\d+/;
 
