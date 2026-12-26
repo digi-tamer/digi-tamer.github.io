@@ -25450,7 +25450,7 @@
   "GaioumonIttoMode_dot": {
    "anim": {
     "src": "assets/anim/GaioumonIttoMode_dot.png",
-    "cw": 116,
+    "cw": 120,
     "ch": 65,
     "refW": 60,
     "refH": 63,
