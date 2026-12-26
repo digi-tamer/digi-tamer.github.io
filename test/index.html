@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!--DT:iso-->
-<script src="testiso.js?b=1798312740628"></script>
+<script src="testiso.js?b=1798313069945"></script>
 <!--/DT:iso-->
 <title>디지 테이머 · 시험 배포</title>
 <style>
@@ -34,7 +34,7 @@
 <meta name="application-name" content="디지 테이머">
 <meta name="theme-color" content="#151a2a">
 <meta name="dt-version" content="0.99.22">
-<meta name="dt-build" content="1798312740628">
+<meta name="dt-build" content="1798313069945">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
@@ -367,21 +367,21 @@
 <!--DT:cfg-->
 <script>
   // 배포 정보: 빌드 번호(캐시 무효화), 배포 자리(root 본서버, test 시험 배포, sub 하위 폴더)
-  window.DT_BUILD = '1798312740628'; window.DT_VERSION = '0.99.22'; window.DT_MODE = 'test';
+  window.DT_BUILD = '1798313069945'; window.DT_VERSION = '0.99.22'; window.DT_MODE = 'test';
   // love.wasm, game.data 도 빌드 번호를 붙인 주소로 받는다 (Emscripten locateFile)
-  Module.locateFile = function (p) { return /\.(wasm|data)$/.test(p) ? p + '?b=1798312740628' : p; };
+  Module.locateFile = function (p) { return /\.(wasm|data)$/.test(p) ? p + '?b=1798313069945' : p; };
 </script>
 <!--/DT:cfg-->
-<script src="net.js?b=1798312740628"></script>
+<script src="net.js?b=1798313069945"></script>
 <!-- 구글 로그인, 클라우드 프로필 (본서버 src/net/cloud.ts 를 옮긴 것) -->
-<script src="cloud.js?b=1798312740628"></script>
+<script src="cloud.js?b=1798313069945"></script>
 <!-- 판 기록 제출, 옛 규칙 보관 빌드 연결 (본서버 submitPending, archiveUrl) -->
 <script src="records.js"></script>
 <!-- 본서버(웹판) localStorage 기록과 러브 판 저장 폴더 맞추기 -->
 <script src="lsmig.js"></script>
 <!-- 소리 엔진 켜기와 쉬기 (본서버 audio.ts unlockAudio, onHide, onShow) -->
 <script src="webaudio.js"></script>
-<script src="game.js?b=1798312740628"></script>
-<script async src="love.js?b=1798312740628" onload="Love(Module)"></script>
+<script src="game.js?b=1798313069945"></script>
+<script async src="love.js?b=1798313069945" onload="Love(Module)"></script>
 </body>
 </html>
