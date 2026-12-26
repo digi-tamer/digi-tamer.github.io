@@ -25390,18 +25390,28 @@
   "DarknessBagramon_dot": {
    "anim": {
     "src": "assets/anim/DarknessBagramon_dot.png",
-    "cw": 64,
-    "ch": 60,
-    "refW": 64,
-    "refH": 60,
+    "cw": 122,
+    "ch": 65,
+    "refW": 66,
+    "refH": 64,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     1,
      1
     ],
     "attack": [
-     2
+     2,
+     2,
+     3,
+     3,
+     3
     ]
    },
    "img": "assets/units/DarknessBagramon_dot.png",
@@ -25430,18 +25440,28 @@
   "GaioumonIttoMode_dot": {
    "anim": {
     "src": "assets/anim/GaioumonIttoMode_dot.png",
-    "cw": 62,
-    "ch": 64,
-    "refW": 62,
-    "refH": 64,
+    "cw": 130,
+    "ch": 65,
+    "refW": 60,
+    "refH": 63,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     1,
      1
     ],
     "attack": [
-     2
+     2,
+     2,
+     3,
+     3,
+     3
     ]
    },
    "img": "assets/units/GaioumonIttoMode_dot.png",
