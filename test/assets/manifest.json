@@ -25480,18 +25480,28 @@
   "JESmonGX_dot": {
    "anim": {
     "src": "assets/anim/JESmonGX_dot.png",
-    "cw": 54,
-    "ch": 57,
-    "refW": 54,
-    "refH": 57,
+    "cw": 109,
+    "ch": 66,
+    "refW": 65,
+    "refH": 65,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     1,
      1
     ],
     "attack": [
-     2
+     2,
+     2,
+     3,
+     3,
+     3
     ]
    },
    "img": "assets/units/JESmonGX_dot.png",
