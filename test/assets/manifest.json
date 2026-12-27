@@ -31743,6 +31743,36 @@
    },
    "img": "assets/units/OD_dac_gulf.png",
    "portrait": "assets/portrait/OD_dac_gulf.png"
+  },
+  "OmegamonZwartDefeat_dot": {
+   "anim": {
+    "src": "assets/anim/OmegamonZwartDefeat_dot.png",
+    "cw": 106,
+    "ch": 66,
+    "refW": 64,
+    "refH": 65,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/OmegamonZwartDefeat_dot.png",
+   "portrait": "assets/portrait/OmegamonZwartDefeat_dot.png"
   }
  },
  "sfx": {
