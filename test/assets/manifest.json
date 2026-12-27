@@ -4196,8 +4196,7 @@
    "sfxHit": "assets/sfx/Tanemon_sfxHit.ogg",
    "sfxSkill": "assets/sfx/Tanemon_sfxSkill.ogg",
    "portrait": "assets/portrait/Tanemon.png",
-   "skillIcon": "assets/skillIcon/Tanemon.png",
-   "faceLeft": true
+   "skillIcon": "assets/skillIcon/Tanemon.png"
   },
   "Bukamon": {
    "anim": {
@@ -5809,8 +5808,7 @@
    "img": "assets/units/Kuwagamon.png",
    "sfxHit": "assets/sfx/Kuwagamon_sfxHit.ogg",
    "sfxSkill": "assets/sfx/Kuwagamon_sfxSkill.ogg",
-   "portrait": "assets/portrait/Kuwagamon.png",
-   "faceLeft": true
+   "portrait": "assets/portrait/Kuwagamon.png"
   },
   "Tyrannomon": {
    "img": "assets/units/Tyrannomon.png",
@@ -6431,7 +6429,6 @@
    "hit": "assets/fx/anim/Fx_Tuskmon_Attack_Hit.png",
    "sfxHit": "assets/sfx/Tuskmon_sfxHit.ogg",
    "sfxSkill": "assets/sfx/Tuskmon_sfxSkill.ogg",
-   "faceLeft": true,
    "hitN": 3
   },
   "Golemon": {
@@ -6709,8 +6706,7 @@
    "img": "assets/units/Okuwamon.png",
    "sfxHit": "assets/sfx/Okuwamon_sfxHit.ogg",
    "sfxSkill": "assets/sfx/Okuwamon_sfxSkill.ogg",
-   "portrait": "assets/portrait/Okuwamon.png",
-   "faceLeft": true
+   "portrait": "assets/portrait/Okuwamon.png"
   },
   "Megadramon": {
    "anim": {
@@ -7129,7 +7125,6 @@
    "img": "assets/units/Digmon.png",
    "sfxHit": "assets/sfx/Digmon_sfxHit.ogg",
    "sfxSkill": "assets/sfx/Digmon_sfxSkill.ogg",
-   "faceLeft": true,
    "proj": "assets/fx/anim/Fx_Digmon_attack_Projceile.png",
    "projN": 3,
    "hit": "assets/fx/anim/Fx_Digmon_attack_Projceile_Hit.png",
@@ -8748,6 +8743,35 @@
    "hitN": 6
   },
   "Monzaemon": {
+   "anim": {
+    "src": "assets/anim/Monzaemon.png",
+    "cw": 92,
+    "ch": 84,
+    "refW": 53,
+    "refH": 80,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5
+    ],
+    "attack": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
    "img": "assets/units/Monzaemon.png",
    "proj": "assets/fx/anim/Fx_Monzaemon_Attack_Projectile.png",
    "hit": "assets/fx/anim/Fx_Monzaemon_Attack_Projectile_Hit.png",
@@ -9814,7 +9838,8 @@
   },
   "WE56_Geremon": {
    "img": "assets/units/WE56_Geremon.png",
-   "portrait": "assets/portrait/WE56_Geremon.png"
+   "portrait": "assets/portrait/WE56_Geremon.png",
+   "faceLeft": true
   },
   "WE56_Dokunemon": {
    "img": "assets/units/WE56_Dokunemon.png",
@@ -9822,27 +9847,33 @@
   },
   "WE56_Candmon": {
    "img": "assets/units/WE56_Candmon.png",
-   "portrait": "assets/portrait/WE56_Candmon.png"
+   "portrait": "assets/portrait/WE56_Candmon.png",
+   "faceLeft": true
   },
   "WE60_Vegimon": {
    "img": "assets/units/WE60_Vegimon.png",
-   "portrait": "assets/portrait/WE60_Vegimon.png"
+   "portrait": "assets/portrait/WE60_Vegimon.png",
+   "faceLeft": true
   },
   "WE62_Pistmon": {
    "img": "assets/units/WE62_Pistmon.png",
-   "portrait": "assets/portrait/WE62_Pistmon.png"
+   "portrait": "assets/portrait/WE62_Pistmon.png",
+   "faceLeft": true
   },
   "WE60_Commandramon": {
    "img": "assets/units/WE60_Commandramon.png",
-   "portrait": "assets/portrait/WE60_Commandramon.png"
+   "portrait": "assets/portrait/WE60_Commandramon.png",
+   "faceLeft": true
   },
   "WE62_FlareLizamon": {
    "img": "assets/units/WE62_FlareLizamon.png",
-   "portrait": "assets/portrait/WE62_FlareLizamon.png"
+   "portrait": "assets/portrait/WE62_FlareLizamon.png",
+   "faceLeft": true
   },
   "WE62_Soulmon": {
    "img": "assets/units/WE62_Soulmon.png",
-   "portrait": "assets/portrait/WE62_Soulmon.png"
+   "portrait": "assets/portrait/WE62_Soulmon.png",
+   "faceLeft": true
   },
   "WE60_Scumon": {
    "img": "assets/units/WE60_Scumon.png",
@@ -9850,31 +9881,38 @@
   },
   "WE64_Strikedramon": {
    "img": "assets/units/WE64_Strikedramon.png",
-   "portrait": "assets/portrait/WE64_Strikedramon.png"
+   "portrait": "assets/portrait/WE64_Strikedramon.png",
+   "faceLeft": true
   },
   "WE64_RedVegimon": {
    "img": "assets/units/WE64_RedVegimon.png",
-   "portrait": "assets/portrait/WE64_RedVegimon.png"
+   "portrait": "assets/portrait/WE64_RedVegimon.png",
+   "faceLeft": true
   },
   "WE66_Cyclomon": {
    "img": "assets/units/WE66_Cyclomon.png",
-   "portrait": "assets/portrait/WE66_Cyclomon.png"
+   "portrait": "assets/portrait/WE66_Cyclomon.png",
+   "faceLeft": true
   },
   "WE70_DeathXDORUgamon": {
    "img": "assets/units/WE70_DeathXDORUgamon.png",
-   "portrait": "assets/portrait/WE70_DeathXDORUgamon.png"
+   "portrait": "assets/portrait/WE70_DeathXDORUgamon.png",
+   "faceLeft": true
   },
   "WE72_Cyberdramon": {
    "img": "assets/units/WE72_Cyberdramon.png",
-   "portrait": "assets/portrait/WE72_Cyberdramon.png"
+   "portrait": "assets/portrait/WE72_Cyberdramon.png",
+   "faceLeft": true
   },
   "WE72_Cerberumon": {
    "img": "assets/units/WE72_Cerberumon.png",
-   "portrait": "assets/portrait/WE72_Cerberumon.png"
+   "portrait": "assets/portrait/WE72_Cerberumon.png",
+   "faceLeft": true
   },
   "WE74_Jewelbeemon": {
    "img": "assets/units/WE74_Jewelbeemon.png",
-   "portrait": "assets/portrait/WE74_Jewelbeemon.png"
+   "portrait": "assets/portrait/WE74_Jewelbeemon.png",
+   "faceLeft": true
   },
   "WE76_Jyureimon": {
    "img": "assets/units/WE76_Jyureimon.png",
@@ -9882,23 +9920,28 @@
   },
   "WE74_Mistymon": {
    "img": "assets/units/WE74_Mistymon.png",
-   "portrait": "assets/portrait/WE74_Mistymon.png"
+   "portrait": "assets/portrait/WE74_Mistymon.png",
+   "faceLeft": true
   },
   "WE76_Grademon": {
    "img": "assets/units/WE76_Grademon.png",
-   "portrait": "assets/portrait/WE76_Grademon.png"
+   "portrait": "assets/portrait/WE76_Grademon.png",
+   "faceLeft": true
   },
   "WE72_Pumpmon": {
    "img": "assets/units/WE72_Pumpmon.png",
-   "portrait": "assets/portrait/WE72_Pumpmon.png"
+   "portrait": "assets/portrait/WE72_Pumpmon.png",
+   "faceLeft": true
   },
   "WE80_Volcamon": {
    "img": "assets/units/WE80_Volcamon.png",
-   "portrait": "assets/portrait/WE80_Volcamon.png"
+   "portrait": "assets/portrait/WE80_Volcamon.png",
+   "faceLeft": true
   },
   "WE80_Deltamon": {
    "img": "assets/units/WE80_Deltamon.png",
-   "portrait": "assets/portrait/WE80_Deltamon.png"
+   "portrait": "assets/portrait/WE80_Deltamon.png",
+   "faceLeft": true
   },
   "WE80_SkullSatamon": {
    "img": "assets/units/WE80_SkullSatamon.png",
@@ -9910,11 +9953,13 @@
   },
   "WE76_DeathXDORUgamon": {
    "img": "assets/units/WE76_DeathXDORUgamon.png",
-   "portrait": "assets/portrait/WE76_DeathXDORUgamon.png"
+   "portrait": "assets/portrait/WE76_DeathXDORUgamon.png",
+   "faceLeft": true
   },
   "WE60_ArkadimonChild": {
    "img": "assets/units/WE60_ArkadimonChild.png",
-   "portrait": "assets/portrait/WE60_ArkadimonChild.png"
+   "portrait": "assets/portrait/WE60_ArkadimonChild.png",
+   "faceLeft": true
   },
   "WE70_ArkadimonAdult": {
    "img": "assets/units/WE70_ArkadimonAdult.png",
@@ -9922,23 +9967,28 @@
   },
   "WE80_ArkadimonPerfect": {
    "img": "assets/units/WE80_ArkadimonPerfect.png",
-   "portrait": "assets/portrait/WE80_ArkadimonPerfect.png"
+   "portrait": "assets/portrait/WE80_ArkadimonPerfect.png",
+   "faceLeft": true
   },
   "WE86_ArkadimonUltimate": {
    "img": "assets/units/WE86_ArkadimonUltimate.png",
-   "portrait": "assets/portrait/WE86_ArkadimonUltimate.png"
+   "portrait": "assets/portrait/WE86_ArkadimonUltimate.png",
+   "faceLeft": true
   },
   "WE86_Anubimon": {
    "img": "assets/units/WE86_Anubimon.png",
-   "portrait": "assets/portrait/WE86_Anubimon.png"
+   "portrait": "assets/portrait/WE86_Anubimon.png",
+   "faceLeft": true
   },
   "WE88_DeathXDORUgoramon": {
    "img": "assets/units/WE88_DeathXDORUgoramon.png",
-   "portrait": "assets/portrait/WE88_DeathXDORUgoramon.png"
+   "portrait": "assets/portrait/WE88_DeathXDORUgoramon.png",
+   "faceLeft": true
   },
   "WE90_ArkadimonSuperUltimate": {
    "img": "assets/units/WE90_ArkadimonSuperUltimate.png",
-   "portrait": "assets/portrait/WE90_ArkadimonSuperUltimate.png"
+   "portrait": "assets/portrait/WE90_ArkadimonSuperUltimate.png",
+   "faceLeft": true
   },
   "WE90_Darkdramon": {
    "img": "assets/units/WE90_Darkdramon.png",
@@ -9946,7 +9996,8 @@
   },
   "WE92_Chaosdramon": {
    "img": "assets/units/WE92_Chaosdramon.png",
-   "portrait": "assets/portrait/WE92_Chaosdramon.png"
+   "portrait": "assets/portrait/WE92_Chaosdramon.png",
+   "faceLeft": true
   },
   "WE100_Airdramon": {
    "anim": {
@@ -10606,43 +10657,53 @@
   },
   "WE44_Pagumon": {
    "img": "assets/units/WE44_Pagumon.png",
-   "portrait": "assets/portrait/WE44_Pagumon.png"
+   "portrait": "assets/portrait/WE44_Pagumon.png",
+   "faceLeft": true
   },
   "WE50_Gazimon": {
    "img": "assets/units/WE50_Gazimon.png",
-   "portrait": "assets/portrait/WE50_Gazimon.png"
+   "portrait": "assets/portrait/WE50_Gazimon.png",
+   "faceLeft": true
   },
   "WE50_Kokuwamon": {
    "img": "assets/units/WE50_Kokuwamon.png",
-   "portrait": "assets/portrait/WE50_Kokuwamon.png"
+   "portrait": "assets/portrait/WE50_Kokuwamon.png",
+   "faceLeft": true
   },
   "WE50_Otamamon": {
    "img": "assets/units/WE50_Otamamon.png",
-   "portrait": "assets/portrait/WE50_Otamamon.png"
+   "portrait": "assets/portrait/WE50_Otamamon.png",
+   "faceLeft": true
   },
   "WE52_Gizamon": {
    "img": "assets/units/WE52_Gizamon.png",
-   "portrait": "assets/portrait/WE52_Gizamon.png"
+   "portrait": "assets/portrait/WE52_Gizamon.png",
+   "faceLeft": true
   },
   "WE52_Goburimon": {
    "img": "assets/units/WE52_Goburimon.png",
-   "portrait": "assets/portrait/WE52_Goburimon.png"
+   "portrait": "assets/portrait/WE52_Goburimon.png",
+   "faceLeft": true
   },
   "WE64_Snimon": {
    "img": "assets/units/WE64_Snimon.png",
-   "portrait": "assets/portrait/WE64_Snimon.png"
+   "portrait": "assets/portrait/WE64_Snimon.png",
+   "faceLeft": true
   },
   "WE64_Musyamon": {
    "img": "assets/units/WE64_Musyamon.png",
-   "portrait": "assets/portrait/WE64_Musyamon.png"
+   "portrait": "assets/portrait/WE64_Musyamon.png",
+   "faceLeft": true
   },
   "WE70_WaruSeadramon": {
    "img": "assets/units/WE70_WaruSeadramon.png",
-   "portrait": "assets/portrait/WE70_WaruSeadramon.png"
+   "portrait": "assets/portrait/WE70_WaruSeadramon.png",
+   "faceLeft": true
   },
   "WE70_DarkTyranomon": {
    "img": "assets/units/WE70_DarkTyranomon.png",
-   "portrait": "assets/portrait/WE70_DarkTyranomon.png"
+   "portrait": "assets/portrait/WE70_DarkTyranomon.png",
+   "faceLeft": true
   },
   "WE72_Vademon": {
    "anim": {
@@ -10677,27 +10738,33 @@
   },
   "WE74_Mummymon": {
    "img": "assets/units/WE74_Mummymon.png",
-   "portrait": "assets/portrait/WE74_Mummymon.png"
+   "portrait": "assets/portrait/WE74_Mummymon.png",
+   "faceLeft": true
   },
   "WE74_Archnemon": {
    "img": "assets/units/WE74_Archnemon.png",
-   "portrait": "assets/portrait/WE74_Archnemon.png"
+   "portrait": "assets/portrait/WE74_Archnemon.png",
+   "faceLeft": true
   },
   "WE78_Boltmon": {
    "img": "assets/units/WE78_Boltmon.png",
-   "portrait": "assets/portrait/WE78_Boltmon.png"
+   "portrait": "assets/portrait/WE78_Boltmon.png",
+   "faceLeft": true
   },
   "WE84_Deathmon": {
    "img": "assets/units/WE84_Deathmon.png",
-   "portrait": "assets/portrait/WE84_Deathmon.png"
+   "portrait": "assets/portrait/WE84_Deathmon.png",
+   "faceLeft": true
   },
   "WE88_DarkKnightmon": {
    "img": "assets/units/WE88_DarkKnightmon.png",
-   "portrait": "assets/portrait/WE88_DarkKnightmon.png"
+   "portrait": "assets/portrait/WE88_DarkKnightmon.png",
+   "faceLeft": true
   },
   "WE96_Millenniumon": {
    "img": "assets/units/WE96_Millenniumon.png",
-   "portrait": "assets/portrait/WE96_Millenniumon.png"
+   "portrait": "assets/portrait/WE96_Millenniumon.png",
+   "faceLeft": true
   },
   "WM_Examon": {
    "img": "assets/units/WM_Examon.png",
