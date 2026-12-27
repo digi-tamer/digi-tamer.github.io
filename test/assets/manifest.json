@@ -31783,6 +31783,48 @@
    },
    "img": "assets/units/OmegamonZwartDefeat_dot.png",
    "portrait": "assets/portrait/OmegamonZwartDefeat_dot.png"
+  },
+  "WM_PawnChessmonWhite": {
+   "base": 54,
+   "img": "assets/units/WM_PawnChessmonWhite.webp",
+   "portrait": "assets/portrait/WM_PawnChessmonWhite.webp",
+   "hd": 3
+  },
+  "WM_PawnChessmonBlack": {
+   "base": 54,
+   "img": "assets/units/WM_PawnChessmonBlack.webp",
+   "portrait": "assets/portrait/WM_PawnChessmonBlack.webp",
+   "hd": 3
+  },
+  "WM_KnightChessmonWhite": {
+   "base": 68,
+   "img": "assets/units/WM_KnightChessmonWhite.webp",
+   "portrait": "assets/portrait/WM_KnightChessmonWhite.webp",
+   "hd": 3
+  },
+  "WM_KnightChessmonBlack": {
+   "base": 68,
+   "img": "assets/units/WM_KnightChessmonBlack.webp",
+   "portrait": "assets/portrait/WM_KnightChessmonBlack.webp",
+   "hd": 3
+  },
+  "WM_BishopChessmon": {
+   "base": 82,
+   "img": "assets/units/WM_BishopChessmon.webp",
+   "portrait": "assets/portrait/WM_BishopChessmon.webp",
+   "hd": 3
+  },
+  "WM_RookChessmon": {
+   "base": 82,
+   "img": "assets/units/WM_RookChessmon.webp",
+   "portrait": "assets/portrait/WM_RookChessmon.webp",
+   "hd": 3
+  },
+  "WM_KingChessmon": {
+   "base": 90,
+   "img": "assets/units/WM_KingChessmon.webp",
+   "portrait": "assets/portrait/WM_KingChessmon.webp",
+   "hd": 3
   }
  },
  "sfx": {
