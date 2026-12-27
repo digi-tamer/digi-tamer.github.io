@@ -95,6 +95,7 @@
     if (path === 'dailyStarted') return String(s != null ? s : '') > String(m != null ? m : '') ? s : m;
     if (path === 'dailyWins') return Array.from(new Set([].concat(Array.isArray(s) ? s : [], Array.isArray(m) ? m : []))).sort();
     if (path === 'doneRuns') return Array.from(new Set([].concat(Array.isArray(s) ? s : [], Array.isArray(m) ? m : []))).slice(-300);
+    if (path === 'expDone') return Array.from(new Set([].concat(Array.isArray(s) ? s : [], Array.isArray(m) ? m : []))).slice(-300);
     if (COUNTERS.has(path) && typeof m === 'number') return (typeof s === 'number' ? s : 0) + m - (typeof b === 'number' ? b : 0);
     if (MAXES.has(last) && (typeof m === 'number' || typeof s === 'number')) return Math.max(Number(s != null ? s : 0), Number(m != null ? m : 0));
     if (last === 'cleared' && (typeof m === 'boolean' || typeof s === 'boolean')) return !!s || !!m;

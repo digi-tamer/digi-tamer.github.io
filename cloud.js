@@ -117,7 +117,7 @@
       var r = await c.from('digitamer_profiles').select('nickname,friend_code,data,updated_at').eq('user_id', user.id).maybeSingle();
       if (r.error) return 'error';
       if (!r.data) newAccount = true;
-      return r.data ? Object.assign({}, r.data, { base: storedBase() }) : null;
+      return r.data ? Object.assign({}, r.data, { base: sentAs(r.data.data && r.data.data.savedAt) || storedBase() }) : null;
     } catch (e) {
       return 'error';
     }
@@ -175,6 +175,7 @@
     if (path === 'dailyStarted') return String(s != null ? s : '') > String(m != null ? m : '') ? s : m;
     if (path === 'dailyWins') return Array.from(new Set([].concat(Array.isArray(s) ? s : [], Array.isArray(m) ? m : []))).sort();
     if (path === 'doneRuns') return Array.from(new Set([].concat(Array.isArray(s) ? s : [], Array.isArray(m) ? m : []))).slice(-300);
+    if (path === 'expDone') return Array.from(new Set([].concat(Array.isArray(s) ? s : [], Array.isArray(m) ? m : []))).slice(-300);
     if (COUNTERS.has(path) && typeof m === 'number') return (typeof s === 'number' ? s : 0) + m - (typeof b === 'number' ? b : 0);
     if (MAXES.has(last) && (typeof m === 'number' || typeof s === 'number')) return Math.max(Number(s != null ? s : 0), Number(m != null ? m : 0));
     if (last === 'cleared' && (typeof m === 'boolean' || typeof s === 'boolean')) return !!s || !!m;
@@ -247,6 +248,25 @@
       return v && v.id === user.id && v.data && typeof v.data === 'object' ? v.data : null;
     } catch (e) { return null; }
   }
+  // 서버로 보낸 저장본 (본서버 cloud.ts keepSent, sentAs 그대로): 서버 것이 이 기기가 보낸 것이면 그것을 기준으로 써서 같은 EXP 를 두 번 더하지 않는다
+  var SENT_KEY = 'digi-tamer.cloudSent';
+  var sentList = [];
+  if (!TEST) {
+    try { var sv = JSON.parse(localStorage.getItem(SENT_KEY) || 'null'); if (sv && sv.id && sv.data) sentList.push(sv); } catch (e) { /* 깨짐 */ }
+    try { var sd = JSON.parse(localStorage.getItem('digi-tamer.profile') || 'null'); if (sd && sd.account && sd.account.id && sd.savedAt) sentList.push({ id: sd.account.id, data: sd }); } catch (e) { /* 깨짐 */ }
+  }
+  function keepSent(data) {
+    if (!user) return;
+    var v = { id: user.id, data: JSON.parse(JSON.stringify(data)) };
+    sentList.push(v);
+    if (sentList.length > 5) sentList.shift();
+    try { localStorage.setItem(SENT_KEY, JSON.stringify(v)); } catch (e) { /* 저장소 없음 */ }
+  }
+  function sentAs(at) {
+    if (at == null || !user) return null;
+    for (var i = sentList.length - 1; i >= 0; i--) if (sentList[i].id === user.id && sentList[i].data.savedAt === at) return sentList[i].data;
+    return null;
+  }
   var fixFired = false;
   async function resetCloudProfile() {
     if (TEST || !user) return false;
@@ -299,6 +319,7 @@
         if (!e1 && resetAt && resetAt > (Number(data.account ? data.account.since : undefined) || 0)) { luaEvent({ kind: 'reset' }); return; }
         var fixAt = Number(at ? at.fix : undefined) || 0;
         if (!e1 && fixAt && fixAt > (Number(data.fixSeen) || 0)) { if (!fixFired) { fixFired = true; luaEvent({ kind: 'fix' }); } return; }
+        if (!e1 && srvAt != null && srvAt !== (base ? base.savedAt : undefined)) { var own = sentAs(srvAt); if (own) { base = own; keepBase(); } }
         if (!e1 && srvAt != null && srvAt !== (base ? base.savedAt : undefined)) {
           var r0 = await c.from('digitamer_profiles').select('data').eq('user_id', user.id).maybeSingle();
           var srv = r0.data ? r0.data.data : undefined;
@@ -311,6 +332,7 @@
         }
       }
       data.dev = deviceId();
+      keepSent(data);
       var r = await c.from('digitamer_profiles').upsert({ user_id: user.id, nickname: row.nickname, friend_code: row.friend_code, data: data, updated_at: new Date().toISOString() }).select('friend_code').maybeSingle();
       ok = !r.error;
       if (ok) { base = data; keepBase(); lastSent = key; } // 아래 알림이 실패해도 기준은 남게 먼저
