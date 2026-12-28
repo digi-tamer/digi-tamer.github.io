@@ -32108,6 +32108,29 @@
    "portrait": "assets/portrait/WM_WereGarurumonSagittarius.webp",
    "hd": 3,
    "base": 80
+  },
+  "OD_vbdm_noblepump": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_noblepump.png",
+    "cw": 58,
+    "ch": 55,
+    "refW": 54,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_noblepump.png",
+   "portrait": "assets/portrait/OD_vbdm_noblepump.png"
   }
  },
  "sfx": {
