@@ -32042,6 +32042,18 @@
    "portrait": "assets/portrait/WM_JetMervamon.webp",
    "hd": 3,
    "base": 80
+  },
+  "WM_Cougarmon": {
+   "img": "assets/units/WM_Cougarmon.webp",
+   "portrait": "assets/portrait/WM_Cougarmon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Murasamemon": {
+   "img": "assets/units/WM_Murasamemon.webp",
+   "portrait": "assets/portrait/WM_Murasamemon.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
