@@ -31892,6 +31892,156 @@
    "img": "assets/units/WM_KingChessmon.webp",
    "portrait": "assets/portrait/WM_KingChessmon.webp",
    "hd": 3
+  },
+  "WM_GoddramonX": {
+   "img": "assets/units/WM_GoddramonX.webp",
+   "portrait": "assets/portrait/WM_GoddramonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_HolydramonX": {
+   "img": "assets/units/WM_HolydramonX.webp",
+   "portrait": "assets/portrait/WM_HolydramonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_MegidramonX": {
+   "img": "assets/units/WM_MegidramonX.webp",
+   "portrait": "assets/portrait/WM_MegidramonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_LilithmonX": {
+   "img": "assets/units/WM_LilithmonX.webp",
+   "portrait": "assets/portrait/WM_LilithmonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_LeviamonX": {
+   "img": "assets/units/WM_LeviamonX.webp",
+   "portrait": "assets/portrait/WM_LeviamonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_BelphemonX": {
+   "img": "assets/units/WM_BelphemonX.webp",
+   "portrait": "assets/portrait/WM_BelphemonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_BarbamonX": {
+   "img": "assets/units/WM_BarbamonX.webp",
+   "portrait": "assets/portrait/WM_BarbamonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_DemonX": {
+   "img": "assets/units/WM_DemonX.webp",
+   "portrait": "assets/portrait/WM_DemonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_ChaosdramonX": {
+   "img": "assets/units/WM_ChaosdramonX.webp",
+   "portrait": "assets/portrait/WM_ChaosdramonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_OfanimonFDMX": {
+   "img": "assets/units/WM_OfanimonFDMX.webp",
+   "portrait": "assets/portrait/WM_OfanimonFDMX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_CherubimonX": {
+   "img": "assets/units/WM_CherubimonX.webp",
+   "portrait": "assets/portrait/WM_CherubimonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_CherubimonViceX": {
+   "img": "assets/units/WM_CherubimonViceX.webp",
+   "portrait": "assets/portrait/WM_CherubimonViceX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_MinervamonX": {
+   "img": "assets/units/WM_MinervamonX.webp",
+   "portrait": "assets/portrait/WM_MinervamonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_JupitermonWrathMode": {
+   "img": "assets/units/WM_JupitermonWrathMode.webp",
+   "portrait": "assets/portrait/WM_JupitermonWrathMode.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_JunomonHystericMode": {
+   "img": "assets/units/WM_JunomonHystericMode.webp",
+   "portrait": "assets/portrait/WM_JunomonHystericMode.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_ImperialdramonDMBlack": {
+   "img": "assets/units/WM_ImperialdramonDMBlack.webp",
+   "portrait": "assets/portrait/WM_ImperialdramonDMBlack.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_ImperialdramonFMBlack": {
+   "img": "assets/units/WM_ImperialdramonFMBlack.webp",
+   "portrait": "assets/portrait/WM_ImperialdramonFMBlack.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_TitamonSkullBaluchimon": {
+   "img": "assets/units/WM_TitamonSkullBaluchimon.webp",
+   "portrait": "assets/portrait/WM_TitamonSkullBaluchimon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_ShoutmonX5B": {
+   "img": "assets/units/WM_ShoutmonX5B.webp",
+   "portrait": "assets/portrait/WM_ShoutmonX5B.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Parallelmon": {
+   "img": "assets/units/WM_Parallelmon.webp",
+   "portrait": "assets/portrait/WM_Parallelmon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Habakirimon": {
+   "img": "assets/units/WM_Habakirimon.webp",
+   "portrait": "assets/portrait/WM_Habakirimon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Ordinemon": {
+   "img": "assets/units/WM_Ordinemon.webp",
+   "portrait": "assets/portrait/WM_Ordinemon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_ChronomonHolyMode": {
+   "img": "assets/units/WM_ChronomonHolyMode.webp",
+   "portrait": "assets/portrait/WM_ChronomonHolyMode.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_ChronomonDestroyMode": {
+   "img": "assets/units/WM_ChronomonDestroyMode.webp",
+   "portrait": "assets/portrait/WM_ChronomonDestroyMode.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_JetMervamon": {
+   "img": "assets/units/WM_JetMervamon.webp",
+   "portrait": "assets/portrait/WM_JetMervamon.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
