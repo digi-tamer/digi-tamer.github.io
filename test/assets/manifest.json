@@ -32054,6 +32054,12 @@
    "portrait": "assets/portrait/WM_Murasamemon.webp",
    "hd": 3,
    "base": 80
+  },
+  "WM_BlackWarGreymonX": {
+   "img": "assets/units/WM_BlackWarGreymonX.webp",
+   "portrait": "assets/portrait/WM_BlackWarGreymonX.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
