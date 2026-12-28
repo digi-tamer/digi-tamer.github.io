@@ -32060,6 +32060,54 @@
    "portrait": "assets/portrait/WM_BlackWarGreymonX.webp",
    "hd": 3,
    "base": 80
+  },
+  "WM_GreymonX": {
+   "img": "assets/units/WM_GreymonX.webp",
+   "portrait": "assets/portrait/WM_GreymonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_MetalGreymonX": {
+   "img": "assets/units/WM_MetalGreymonX.webp",
+   "portrait": "assets/portrait/WM_MetalGreymonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_GreymonBlueX": {
+   "img": "assets/units/WM_GreymonBlueX.webp",
+   "portrait": "assets/portrait/WM_GreymonBlueX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_MetalGreymonVirusX": {
+   "img": "assets/units/WM_MetalGreymonVirusX.webp",
+   "portrait": "assets/portrait/WM_MetalGreymonVirusX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_GarurumonX": {
+   "img": "assets/units/WM_GarurumonX.webp",
+   "portrait": "assets/portrait/WM_GarurumonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_WereGarurumonX": {
+   "img": "assets/units/WM_WereGarurumonX.webp",
+   "portrait": "assets/portrait/WM_WereGarurumonX.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_MetalGreymonAlter": {
+   "img": "assets/units/WM_MetalGreymonAlter.webp",
+   "portrait": "assets/portrait/WM_MetalGreymonAlter.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_WereGarurumonSagittarius": {
+   "img": "assets/units/WM_WereGarurumonSagittarius.webp",
+   "portrait": "assets/portrait/WM_WereGarurumonSagittarius.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
