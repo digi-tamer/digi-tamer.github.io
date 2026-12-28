@@ -32131,6 +32131,12 @@
    },
    "img": "assets/units/OD_vbdm_noblepump.png",
    "portrait": "assets/portrait/OD_vbdm_noblepump.png"
+  },
+  "WM_MetalGarurumonX": {
+   "img": "assets/units/WM_MetalGarurumonX.webp",
+   "portrait": "assets/portrait/WM_MetalGarurumonX.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
