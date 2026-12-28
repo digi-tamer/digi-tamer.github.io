@@ -32201,6 +32201,12 @@
    "portrait": "assets/portrait/WM_Greymon2010.webp",
    "hd": 3,
    "base": 80
+  },
+  "WM_DeckerGreymon": {
+   "img": "assets/units/WM_DeckerGreymon.webp",
+   "portrait": "assets/portrait/WM_DeckerGreymon.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
