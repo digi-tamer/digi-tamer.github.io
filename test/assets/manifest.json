@@ -32137,6 +32137,70 @@
    "portrait": "assets/portrait/WM_MetalGarurumonX.webp",
    "hd": 3,
    "base": 80
+  },
+  "OD_vbdm_ballista": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_ballista.png",
+    "cw": 58,
+    "ch": 48,
+    "refW": 50,
+    "refH": 48,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_ballista.png",
+   "portrait": "assets/portrait/OD_vbdm_ballista.png"
+  },
+  "WM_Deckerdramon": {
+   "img": "assets/units/WM_Deckerdramon.webp",
+   "portrait": "assets/portrait/WM_Deckerdramon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_ShoutmonX5": {
+   "img": "assets/units/WM_ShoutmonX5.webp",
+   "portrait": "assets/portrait/WM_ShoutmonX5.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "OD_vbdm_metalgrey_2010": {
+   "anim": {
+    "src": "assets/anim/OD_vbdm_metalgrey_2010.png",
+    "cw": 68,
+    "ch": 55,
+    "refW": 63,
+    "refH": 55,
+    "idle": [
+     0,
+     1
+    ],
+    "move": [
+     0,
+     1
+    ],
+    "attack": [
+     0,
+     1
+    ]
+   },
+   "img": "assets/units/OD_vbdm_metalgrey_2010.png",
+   "portrait": "assets/portrait/OD_vbdm_metalgrey_2010.png"
+  },
+  "WM_Greymon2010": {
+   "img": "assets/units/WM_Greymon2010.webp",
+   "portrait": "assets/portrait/WM_Greymon2010.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
