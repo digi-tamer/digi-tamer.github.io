@@ -376,7 +376,7 @@
       var r = await c.from('digitamer_decks').select('deck,updated_at').eq('user_id', user.id).eq('difficulty', difficulty).limit(1);
       var row = !r.error && r.data && r.data[0];
       if (!row || !row.deck || !row.deck.units || !row.deck.units.length || (row.deck.season || 0) !== season) return null;
-      return { units: row.deck.units, upg: row.deck.upg || [], upl: row.deck.upl || undefined, at: Date.parse(row.updated_at) || Date.now() };
+      return { units: row.deck.units, upg: row.deck.upg || [], upl: row.deck.upl || undefined, aug: row.deck.aug || undefined, at: Date.parse(row.updated_at) || Date.now() };
     } catch (e) { return null; }
   }
   async function hasDarkClear(season) {
