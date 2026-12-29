@@ -32219,6 +32219,126 @@
    "portrait": "assets/portrait/WM_Kenkimon.webp",
    "hd": 3,
    "base": 80
+  },
+  "WM_ForgeBeemon": {
+   "img": "assets/units/WM_ForgeBeemon.webp",
+   "portrait": "assets/portrait/WM_ForgeBeemon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Vespamon": {
+   "img": "assets/units/WM_Vespamon.webp",
+   "portrait": "assets/portrait/WM_Vespamon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_QueenBeemon": {
+   "img": "assets/units/WM_QueenBeemon.webp",
+   "portrait": "assets/portrait/WM_QueenBeemon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Minotaurmon": {
+   "img": "assets/units/WM_Minotaurmon.webp",
+   "portrait": "assets/portrait/WM_Minotaurmon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_GrandGalemon": {
+   "img": "assets/units/WM_GrandGalemon.webp",
+   "portrait": "assets/portrait/WM_GrandGalemon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Zephagamon": {
+   "img": "assets/units/WM_Zephagamon.webp",
+   "portrait": "assets/portrait/WM_Zephagamon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Vortexdramon": {
+   "img": "assets/units/WM_Vortexdramon.webp",
+   "portrait": "assets/portrait/WM_Vortexdramon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Erlangmon": {
+   "img": "assets/units/WM_Erlangmon.webp",
+   "portrait": "assets/portrait/WM_Erlangmon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Takutoumon": {
+   "img": "assets/units/WM_Takutoumon.webp",
+   "portrait": "assets/portrait/WM_Takutoumon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Nezhamon": {
+   "img": "assets/units/WM_Nezhamon.webp",
+   "portrait": "assets/portrait/WM_Nezhamon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Amaterasumon": {
+   "img": "assets/units/WM_Amaterasumon.webp",
+   "portrait": "assets/portrait/WM_Amaterasumon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Kaguyamon": {
+   "img": "assets/units/WM_Kaguyamon.webp",
+   "portrait": "assets/portrait/WM_Kaguyamon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Enmamon": {
+   "img": "assets/units/WM_Enmamon.webp",
+   "portrait": "assets/portrait/WM_Enmamon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_ErlangmonBlastMode": {
+   "img": "assets/units/WM_ErlangmonBlastMode.webp",
+   "portrait": "assets/portrait/WM_ErlangmonBlastMode.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_TakutoumonWrathMode": {
+   "img": "assets/units/WM_TakutoumonWrathMode.webp",
+   "portrait": "assets/portrait/WM_TakutoumonWrathMode.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_NezhamonCrimsonMode": {
+   "img": "assets/units/WM_NezhamonCrimsonMode.webp",
+   "portrait": "assets/portrait/WM_NezhamonCrimsonMode.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Dijiangmon": {
+   "img": "assets/units/WM_Dijiangmon.webp",
+   "portrait": "assets/portrait/WM_Dijiangmon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Yihumon": {
+   "img": "assets/units/WM_Yihumon.webp",
+   "portrait": "assets/portrait/WM_Yihumon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Taotiemon": {
+   "img": "assets/units/WM_Taotiemon.webp",
+   "portrait": "assets/portrait/WM_Taotiemon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Taowumon": {
+   "img": "assets/units/WM_Taowumon.webp",
+   "portrait": "assets/portrait/WM_Taowumon.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
