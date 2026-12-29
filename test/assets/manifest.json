@@ -32207,6 +32207,18 @@
    "portrait": "assets/portrait/WM_DeckerGreymon.webp",
    "hd": 3,
    "base": 80
+  },
+  "WM_Salamandamon": {
+   "img": "assets/units/WM_Salamandamon.webp",
+   "portrait": "assets/portrait/WM_Salamandamon.webp",
+   "hd": 3,
+   "base": 80
+  },
+  "WM_Kenkimon": {
+   "img": "assets/units/WM_Kenkimon.webp",
+   "portrait": "assets/portrait/WM_Kenkimon.webp",
+   "hd": 3,
+   "base": 80
   }
  },
  "sfx": {
