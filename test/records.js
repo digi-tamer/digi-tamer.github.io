@@ -228,6 +228,30 @@
   };
   // 앱 시작: 지난 접속에서 못 보낸 판 보내기
   H.crecxflush = function () { expArmed = true; void flushUp(); return Promise.resolve({ ok: true }); };
+  // ───────── 저장 되돌리기 감지 (2026-12-29 사용자 결정, docs/exp_book_design.md 11장) ─────────
+  // 혼자하기 이어하기 저장을 30초마다 읽어 "명령 몇 개까지의 지문"을 서버에 적는다. 저장을 되돌리면 앞서 적은 지문과 맞지 않는다
+  // 지문 계산은 검증기 tools/verify-pending.ts markHash 와 같아야 한다 (틱과 명령 이름만)
+  var MARK_KEY = 'digi-tamer.love.resume', markLast = '';
+  function markHash(log) {
+    var h = 7;
+    for (var i = 0; i < log.length; i++) {
+      var s = log[i][0] + ',' + log[i][1] + ';';
+      for (var j = 0; j < s.length; j++) h = (h * 131 + s.charCodeAt(j)) % 4294967291;
+    }
+    return h;
+  }
+  async function sendMark() {
+    if (!expArmed || !API || API.kicked()) return;
+    try {
+      var s = JSON.parse(localStorage.getItem(MARK_KEY) || 'null');
+      if (!s || s.kind !== 'solo' || !Array.isArray(s.log) || !s.log.length) return;
+      var h = markHash(s.log), k = s.seed + ':' + s.log.length + ':' + h;
+      if (k === markLast) return;
+      var c = await API.sb(), r = await c.rpc('digitamer_run_mark', { p_device: API.deviceId(), p_seed: s.seed, p_n: s.log.length, p_h: h });
+      if (!r.error) markLast = k;
+    } catch (e) { /* 보내지 못한 지문은 다음 차례에 */ }
+  }
+  window.setInterval(function () { void sendMark(); }, 30000);
   // 검증 결과: a[0] = 기다리는 가장 오래된 판의 시각, a[1] = "1" 비로그인으로 한 판을 이 계정에 잇기
   H.crecxp = function (a) {
     return (async function () {
