@@ -54,10 +54,23 @@
       document.head.appendChild(s);
     });
   }
+  /** 서버가 멈췄을 때 로그인이 풀리지 않게 한다 (2026-12-30).
+   *  로그인 갱신 요청에 서버가 402(사용량 초과로 정지), 429, 500 같은 답을 주면 supabase-js 는 로그인이 만료된 것으로 보고
+   *  저장된 로그인을 지운다. 갱신 토큰이 정말 거절된 답(400, 401, 403)만 그대로 넘기고, 나머지는 "잠시 뒤 다시"(503)로 바꾼다 */
+  function authFetch(base) {
+    return function (url, opt) {
+      return base(url, opt).then(function (r) {
+        var u = String((url && url.url) || url);
+        if (u.indexOf('/auth/v1/token') < 0 || u.indexOf('grant_type=refresh_token') < 0) return r;
+        if (r.ok || r.status === 400 || r.status === 401 || r.status === 403 || r.status === 503) return r;
+        return new Response('{}', { status: 503, headers: { 'content-type': 'application/json' } });
+      });
+    };
+  }
   function sb() {
     if (!clientP) {
       clientP = loadLib().then(function () {
-        client = window.supabase.createClient(SB_URL, KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true } });
+        client = window.supabase.createClient(SB_URL, KEY, { global: { fetch: authFetch(window.fetch.bind(window)) }, auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true } });
         client.auth.onAuthStateChange(function (_e, s) {
           var nu = (s && s.user) || null;
           if ((nu && nu.id) !== (user && user.id)) { user = nu; if (inited) luaEvent({ kind: 'user', user: userOut(user) }); }
@@ -74,7 +87,9 @@
   async function initCloud() {
     try {
       var c = await sb();
-      var r = await c.auth.getSession();
+      // 서버가 멈춰 있으면 갱신을 되풀이하느라 오래 걸리므로 8초만 기다린다. 늦게 되살아난 로그인은 onAuthStateChange 가 알린다
+      var r = await Promise.race([c.auth.getSession(), new Promise(function (ok) { setTimeout(function () { ok({}); }, 8000); })]);
+      if (!r.data && user) r = { data: { session: { user: user } } };
       user = (r.data && r.data.session && r.data.session.user) || null;
       // 주소창의 로그인 코드 정리 (뒤로 버튼 지킴 칸 history.state 는 그대로 둔다)
       if (location.search.includes('code=')) {
