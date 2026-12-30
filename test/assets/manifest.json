@@ -32374,6 +32374,66 @@
    "portrait": "assets/portrait/WM_JustimonX.webp",
    "hd": 3,
    "base": 80
+  },
+  "ChaosdramonX_dot": {
+   "anim": {
+    "src": "assets/anim/ChaosdramonX_dot.png",
+    "cw": 104,
+    "ch": 63,
+    "refW": 62,
+    "refH": 63,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/ChaosdramonX_dot.png",
+   "portrait": "assets/portrait/ChaosdramonX_dot.png"
+  },
+  "LilithmonX_dot": {
+   "anim": {
+    "src": "assets/anim/LilithmonX_dot.png",
+    "cw": 92,
+    "ch": 65,
+    "refW": 64,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/LilithmonX_dot.png",
+   "portrait": "assets/portrait/LilithmonX_dot.png"
   }
  },
  "sfx": {
