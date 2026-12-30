@@ -200,7 +200,7 @@
           if (x.sid === SID || (x.uid && x.uid !== uidNow())) continue;
           try {
             var c = await API.sb();
-            var r = await c.rpc('digitamer_guest_submit', { p_device: API.deviceId(), p_ref: x.ref, p_version: x.version, p_seat: x.seat, p_replay: x.replay });
+            var r = await c.rpc('digitamer_guest_submit', { p_device: API.deviceId(), p_ref: x.ref, p_version: x.version, p_seat: x.seat, p_replay: x.fc ? Object.assign({}, x.replay, { fc: x.fc }) : x.replay });
             drop = !r.error && r.data === true;
           } catch (e) { /* 다음에 다시 */ }
         }
@@ -210,11 +210,11 @@
   }
   window.addEventListener('online', function () { if (expArmed) void flushUp(); });
   window.setInterval(function () { if (expArmed && readUp().length) void flushUp(); }, 120000);
-  // a[0] = 판 이름, a[1] = 버전, a[2] = 자리(혼자하기 "-"), a[3] = 리플레이 JSON, a[4] = "1" 바로 보내기, "0" 랭킹 제출을 기다리기
+  // a[0] = 판 이름, a[1] = 버전, a[2] = 자리(혼자하기 "-"), a[3] = 리플레이 JSON, a[4] = "1" 바로 보내기, "0" 랭킹 제출을 기다리기, a[5] = 친구 코드 (서버가 같은 코드의 계정에만 잇는다)
   H.crecxhold = function (a) {
     try {
       var ref = dec(a[0]), now = a[4] === '1';
-      writeUp(readUp().filter(function (y) { return y.ref !== ref; }).concat([{ ref: ref, version: dec(a[1]), seat: a[2] === '-' ? null : Number(a[2]), replay: JSON.parse(dec(a[3])), uid: uidNow(), sid: now ? undefined : SID, at: Date.now() }]));
+      writeUp(readUp().filter(function (y) { return y.ref !== ref; }).concat([{ ref: ref, version: dec(a[1]), seat: a[2] === '-' ? null : Number(a[2]), replay: JSON.parse(dec(a[3])), fc: a[5] ? dec(a[5]) : undefined, uid: uidNow(), sid: now ? undefined : SID, at: Date.now() }]));
       if (now) void flushUp();
     } catch (e) { return Promise.resolve({ ok: false }); }
     return Promise.resolve({ ok: true });
