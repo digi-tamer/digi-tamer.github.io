@@ -32434,6 +32434,36 @@
    },
    "img": "assets/units/LilithmonX_dot.png",
    "portrait": "assets/portrait/LilithmonX_dot.png"
+  },
+  "Susanoomon_dot": {
+   "anim": {
+    "src": "assets/anim/Susanoomon_dot.png",
+    "cw": 99,
+    "ch": 65,
+    "refW": 59,
+    "refH": 64,
+    "idle": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "move": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "attack": [
+     2,
+     2,
+     3,
+     3,
+     3
+    ]
+   },
+   "img": "assets/units/Susanoomon_dot.png",
+   "portrait": "assets/portrait/Susanoomon_dot.png"
   }
  },
  "sfx": {
