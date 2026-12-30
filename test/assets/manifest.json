@@ -25607,18 +25607,28 @@
   "LucemonLarva_dot": {
    "anim": {
     "src": "assets/anim/LucemonLarva_dot.png",
-    "cw": 51,
-    "ch": 64,
+    "cw": 73,
+    "ch": 66,
     "refW": 51,
     "refH": 64,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     1,
      1
     ],
     "attack": [
-     2
+     2,
+     2,
+     3,
+     3,
+     3
     ]
    },
    "img": "assets/units/LucemonLarva_dot.png",
