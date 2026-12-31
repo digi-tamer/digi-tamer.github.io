@@ -25667,18 +25667,28 @@
   "OgudomonX_dot": {
    "anim": {
     "src": "assets/anim/OgudomonX_dot.png",
-    "cw": 64,
-    "ch": 64,
+    "cw": 102,
+    "ch": 66,
     "refW": 64,
-    "refH": 64,
+    "refH": 66,
     "idle": [
-     0
+     0,
+     0,
+     1,
+     1
     ],
     "move": [
+     0,
+     0,
+     1,
      1
     ],
     "attack": [
-     2
+     2,
+     2,
+     3,
+     3,
+     3
     ]
    },
    "img": "assets/units/OgudomonX_dot.png",
