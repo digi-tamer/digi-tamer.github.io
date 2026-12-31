@@ -200,7 +200,7 @@
           if (x.sid === SID || (x.uid && x.uid !== uidNow())) continue;
           try {
             var c = await API.sb();
-            var r = await c.rpc('digitamer_guest_submit', { p_device: API.deviceId(), p_ref: x.ref, p_version: x.version, p_seat: x.seat, p_replay: x.fc ? Object.assign({}, x.replay, { fc: x.fc }) : x.replay });
+            var r = await c.rpc('digitamer_guest_submit', { p_device: API.deviceId(), p_ref: x.ref, p_version: x.version, p_seat: x.seat, p_replay: Object.assign({}, x.replay, x.fc ? { fc: x.fc } : {}, x.rec ? { rec: x.rec } : {}) });
             drop = !r.error && r.data === true;
           } catch (e) { /* 다음에 다시 */ }
         }
@@ -214,16 +214,24 @@
   H.crecxhold = function (a) {
     try {
       var ref = dec(a[0]), now = a[4] === '1';
-      writeUp(readUp().filter(function (y) { return y.ref !== ref; }).concat([{ ref: ref, version: dec(a[1]), seat: a[2] === '-' ? null : Number(a[2]), replay: JSON.parse(dec(a[3])), fc: a[5] ? dec(a[5]) : undefined, uid: uidNow(), sid: now ? undefined : SID, at: Date.now() }]));
+      writeUp(readUp().filter(function (y) { return y.ref !== ref; }).concat([{ ref: ref, version: dec(a[1]), seat: a[2] === '-' ? null : Number(a[2]), replay: JSON.parse(dec(a[3])), fc: a[5] ? dec(a[5]) : undefined, rec: recOf(a[6], a[7]), uid: uidNow(), sid: now ? undefined : SID, at: Date.now() }]));
       if (now) void flushUp();
     } catch (e) { return Promise.resolve({ ok: false }); }
     return Promise.resolve({ ok: true });
   };
-  // a[0] = 판 이름, a[1] = "1" 랭킹으로 제출됨(지움), "0" 제출 실패(이 통로로 보낸다)
+  // 함께하기, 협동하기 랭킹 기록 (서버가 검증한 뒤 계정이 이어질 때 랭킹에 올린다)
+  function recOf(j, season) { try { var r = j ? JSON.parse(dec(j)) : null; return r ? Object.assign(r, { season: Number(season) || 0 }) : undefined; } catch (e) { return undefined; } }
+  // a[0] = 판 이름, a[1] = 기록 JSON, a[2] = 시즌: 보관한 판의 기록을 바꾼다 (클리어 덱을 고른 뒤)
+  H.crecxrec = function (a) {
+    var ref = dec(a[0]), rec = recOf(a[1], a[2]);
+    if (rec) writeUp(readUp().map(function (y) { if (y.ref === ref) y.rec = rec; return y; }));
+    return Promise.resolve({ ok: true });
+  };
+  // a[0] = 판 이름, a[1] = "1" 랭킹으로 제출됨(지움), "0" 제출 실패(이 통로로 보낸다), "2" 기록은 올라갔고 리플레이만 실패(기록 없이 보낸다)
   H.crecxdone = function (a) {
     var ref = dec(a[0]);
     if (a[1] === '1') writeUp(readUp().filter(function (y) { return y.ref !== ref; }));
-    else { writeUp(readUp().map(function (y) { if (y.ref === ref) delete y.sid; return y; })); void flushUp(); }
+    else { writeUp(readUp().map(function (y) { if (y.ref === ref) { delete y.sid; if (a[1] === '2') delete y.rec; } return y; })); void flushUp(); }
     return Promise.resolve({ ok: true });
   };
   // 앱 시작: 지난 접속에서 못 보낸 판 보내기
