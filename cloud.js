@@ -132,6 +132,7 @@
       var r = await c.from('digitamer_profiles').select('nickname,friend_code,data,updated_at').eq('user_id', user.id).maybeSingle();
       if (r.error) return 'error';
       if (!r.data) newAccount = true;
+      if (r.data && r.data.data && r.data.data.version) tellSrv(r.data.data);
       return r.data ? Object.assign({}, r.data, { base: sentAs(r.data.data && r.data.data.savedAt) || storedBase() }) : null;
     } catch (e) {
       return 'error';
@@ -283,6 +284,20 @@
     return null;
   }
   var fixFired = false;
+  // ───────── 서버가 확인한 EXP (2027-01-01 사용자 결정: 기기 EXP 가 서버보다 많으면 서버 값으로 맞춘 뒤 시작) ─────────
+  // 저장할 때 서버가 장부에 맞춰 깎은 값을 응답으로 받아 이 기기 프로필과 저장 기준(base)에도 반영한다
+  var EXP_COLS = 'friend_code,saved:data->savedAt,fix:data->fixAt,exp:data->exp,powerSpent:data->powerSpent,hexp:data->hexp,hexpSpent:data->hexpSpent,s2Exp:data->s2Exp,s2HExp:data->s2HExp,relics2:data->relics2';
+  function numOf(v) { return Number(v) || 0; }
+  function expTotals(d) { return { n: numOf(d.exp) + numOf(d.powerSpent), h: numOf(d.hexp) + numOf(d.hexpSpent) }; }
+  function tellSrv(d) { try { var t = expTotals(d); luaEvent({ kind: 'srv', n: t.n, h: t.h, relics: JSON.stringify(d.relics2 || {}) }); } catch (e) { console.error('EXP 알림 실패', e); } }
+  /** 서버가 깎은 칸만 {칸: 줄어든 양}. 깎인 것이 없으면 null (서버가 더 많은 것은 지급 대기 판이라 그대로 둔다) */
+  function expCut(sent, srv) {
+    var a = expTotals(sent), b = expTotals(srv), cut = null;
+    [[a.n > b.n, ['exp', 'powerSpent', 's2Exp']], [a.h > b.h, ['hexp', 'hexpSpent', 's2HExp']]].forEach(function (x) {
+      if (x[0]) x[1].forEach(function (k) { var v = numOf(sent[k]) - numOf(srv[k]); if (v) { cut = cut || {}; cut[k] = v; } });
+    });
+    return cut;
+  }
   async function resetCloudProfile() {
     if (TEST || !user) return false;
     try {
@@ -348,12 +363,18 @@
       }
       data.dev = deviceId();
       keepSent(data);
-      var r = await c.from('digitamer_profiles').upsert({ user_id: user.id, nickname: row.nickname, friend_code: row.friend_code, data: data, updated_at: new Date().toISOString() }).select('friend_code').maybeSingle();
+      var r = await c.from('digitamer_profiles').upsert({ user_id: user.id, nickname: row.nickname, friend_code: row.friend_code, data: data, updated_at: new Date().toISOString() }).select(EXP_COLS).maybeSingle();
       ok = !r.error;
-      if (ok) { base = data; keepBase(); lastSent = key; } // 아래 알림이 실패해도 기준은 남게 먼저
+      // 이 저장이 그대로 들어간 응답일 때만 (저장 시각이 같음) 깎인 값을 본다
+      var same = ok && r.data && r.data.saved === data.savedAt, cut = same ? expCut(data, r.data) : null;
+      var kept = data;
+      if (cut) { kept = JSON.parse(JSON.stringify(data)); Object.keys(cut).forEach(function (k) { kept[k] = numOf(kept[k]) - cut[k]; }); keepSent(kept); }
+      if (ok) { base = kept; keepBase(); lastSent = key; } // 아래 알림이 실패해도 기준은 남게 먼저
       var srvCode = r.data ? r.data.friend_code : null;
       // 합친 프로필은 본서버처럼 이 기기 프로필이 된다 (Lua current 를 바꾼다)
       if (merged) luaEvent({ kind: 'merged', json: JSON.stringify(data) });
+      if (cut) luaEvent({ kind: 'trim', cut: cut });
+      if (same) tellSrv(r.data);
       if (ok && srvCode && srvCode !== row.friend_code) { data.friendCode = srvCode; luaEvent({ kind: 'code', code: srvCode }); }
       if (ok && newAccount) await sendFirstVisit(c, user.id).catch(function () {});
     } catch (e) { /* 아래에서 다시 */ }
