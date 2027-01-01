@@ -205,6 +205,18 @@
     }
     return JSON.stringify(m) === JSON.stringify(b) ? s : m;
   }
+  /** 유물에 쓴 EXP 는 합친 유물 단계로 다시 계산한다 (값 식은 src/data/powerups.ts 와 같다).
+   *  쓴 EXP 를 기기별로 더하고 빼면 유물 단계와 어긋날 수 있다 (유물은 비었는데 쓴 EXP 만 남던 것, 2027-01-02) */
+  var RELIC_BASE = { atk: 400, spd: 150, mana: 150, boss: 450, gold: 150, growth: 150, luck: 400, sell: 100, wisp: 400, wood: 200 };
+  function relicSpent(p) {
+    var r = isObj(p.relics2) ? p.relics2 : {}, n = 0, h = 0;
+    Object.keys(RELIC_BASE).forEach(function (k) {
+      var lv = Math.min(20, Math.max(0, Number(r[k]) || 0));
+      for (var l = 0; l < lv; l++) { var j = l % 10, c = Math.round((RELIC_BASE[k] * (j + 1) * (1 + 0.1 * j)) / 10) * 10; if (l < 10) n += c; else h += c; }
+    });
+    p.s2Spent = n; p.s2HSpent = h;
+    return p;
+  }
   /** 기준 없이 합치기 (본서버 src/profile.ts mergeNoBase 그대로): 누적 값은 큰 쪽, 유물은 EXP 를 더 많이 쓴 쪽 */
   function mergeNoBase(a, b) {
     var num = function (v) { return Number(v) || 0; };
@@ -235,7 +247,7 @@
   }
   /** 본서버 setProfileMerger 에 넣는 함수: 합친 것을 이 기기 프로필로 (계정 정보는 이 기기 것), Lua 의 current 는 알림으로 바꾼다 */
   function merger(server, base, mine) {
-    var merged = base ? merge3(server, base, mine, '') : mergeNoBase(server, mine);
+    var merged = relicSpent(base ? merge3(server, base, mine, '') : mergeNoBase(server, mine));
     merged.account = mine.account;
     return merged;
   }
