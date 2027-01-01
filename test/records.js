@@ -27,14 +27,19 @@
     try {
       var c = await API.sb();
       var row = Object.assign({}, r, { user_id: API.user().id, week: weekKey(), season: season });
-      var res = await c.from('digitamer_records').insert(row);
-      var error = res.error;
-      // season 칸을 아직 안 만든 데이터베이스면 빼고 다시
-      var drop = function (keys) { var o = Object.assign({}, row); keys.forEach(function (k) { delete o[k]; }); return o; };
-      if (error) { error = (await c.from('digitamer_records').insert(drop(['season']))).error; if (!error) return true; }
-      // score, deck 칸을 아직 안 만든 데이터베이스면 빼고 다시
-      if (error && row.score !== undefined) error = (await c.from('digitamer_records').insert(drop(['score', 'season']))).error;
-      if (error && row.deck) error = (await c.from('digitamer_records').insert(drop(['deck', 'score', 'season']))).error;
+      // 실패하면 같은 줄 그대로 다시 넣는다. 시즌 칸을 빼고 넣으면 베타 시즌 0 기록이 된다 (2027-01-01 54건)
+      // 저장은 됐는데 응답만 못 받은 것일 수 있어, 다시 넣기 전에 같은 판이 있는지 본다
+      var error = null;
+      for (var i = 0; i < 3; i++) {
+        if (i) {
+          await new Promise(function (ok) { setTimeout(ok, 1500 * i); });
+          var had = await c.from('digitamer_records').select('id').eq('user_id', row.user_id).eq('season', season).eq('difficulty', row.difficulty).eq('mode', row.mode).eq('round', row.round).eq('time_ms', row.time_ms).gte('created_at', new Date(Date.now() - 600000).toISOString()).limit(1);
+          if (had.error) { error = had.error; continue; }
+          if (had.data && had.data.length) return true;
+        }
+        error = (await c.from('digitamer_records').insert(row)).error;
+        if (!error) return true;
+      }
       return !error;
     } catch (e) {
       return false;
