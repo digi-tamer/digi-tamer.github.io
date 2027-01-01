@@ -30,8 +30,8 @@
 <meta name="apple-mobile-web-app-title" content="디지 테이머">
 <meta name="application-name" content="디지 테이머">
 <meta name="theme-color" content="#151a2a">
-<meta name="dt-version" content="0.100.7">
-<meta name="dt-build" content="1798774760685">
+<meta name="dt-version" content="0.100.8">
+<meta name="dt-build" content="1798793091895">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -58,11 +58,25 @@
     loading.classList.add('done');
     setTimeout(function () { loading.style.display = 'none'; }, 400);
   }
+  // 오류 모으기 (docs/supabase_digitamer_errors.sql): 같은 오류는 한 번만, 한 번 접속에 10종까지 보낸다.
+  // 오류 문구, 버전, 화면 상태, 기기 종류만 보내고 계정과 닉네임은 보내지 않는다
+  var errSeen = {}, errN = 0, gameVer = '';
+  function sendErr(t) {
+    try {
+      var p = String(t).split(' @@S '), msg = p[0].slice(0, 1500), key = msg.split(' / ')[0];
+      if (!gameVer || !msg || errSeen[key] || errN >= 10) return;
+      errSeen[key] = 1; errN++;
+      var ua = navigator.userAgent, os = /iphone|ipad|ipod/i.test(ua) ? 'iOS' : /android/i.test(ua) ? 'Android' : /windows/i.test(ua) ? 'Windows' : /mac/i.test(ua) ? 'Mac' : '기타';
+      var br = /edg\//i.test(ua) ? 'Edge' : /samsungbrowser/i.test(ua) ? 'Samsung' : /firefox|fxios/i.test(ua) ? 'Firefox' : /chrome|crios/i.test(ua) ? 'Chrome' : /safari/i.test(ua) ? 'Safari' : '기타';
+      fetch(SB_URL + '/rest/v1/rpc/digitamer_log_error', { method: 'POST', keepalive: true, headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p: { env: window.DT_MODE === 'test' ? 'test' : 'live', version: gameVer, build: String(window.DT_BUILD || ''), message: msg, info: os + ' ' + br + ' ' + innerWidth + 'x' + innerHeight + ' ' + (p[1] || '') } }) }).catch(function () {});
+    } catch (e) {}
+  }
   var Module = {
     arguments: ["./game.love"],
     INITIAL_MEMORY: 67108864,
-    printErr: console.error.bind(console),
-    print: function (t) { if (t === '@@READY') { showGame(); return; } if (t === '@@QUIT') { backQuit(); return; } if (typeof t === 'string' && t.indexOf('@@BR ') === 0) bridgeIn(t); else console.log(t); },
+    printErr: function (t) { console.error(t); if (/^Error|^Uncaught|Aborted/.test(String(t))) sendErr(t); },
+    print: function (t) { if (t === '@@READY') { showGame(); return; } if (t === '@@QUIT') { backQuit(); return; } if (typeof t === 'string' && t.indexOf('@@BR ') === 0) bridgeIn(t); else { if (typeof t === 'string') { if (t.indexOf('@@VER ') === 0) { gameVer = t.slice(6); return; } if (/오류/.test(t)) sendErr(t); } console.log(t); } },
     canvas: document.getElementById('canvas'),
     setStatus: function (t) {
       if (shown) return;
@@ -362,28 +376,28 @@
   };
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') window.LOVE_FLUSH(); });
   window.addEventListener('pagehide', function () { window.LOVE_FLUSH(); });
-  window.onerror = function () { loading.style.display = 'flex'; loading.textContent = '실행 중 오류가 발생했습니다.'; };
+  window.onerror = function (m, src, line) { sendErr('페이지 오류 ' + m + ' ' + String(src || '').split('/').pop() + ':' + line); loading.style.display = 'flex'; loading.textContent = '실행 중 오류가 발생했습니다.'; };
   window.addEventListener('keydown', function (e) { if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) e.preventDefault(); });
 </script>
 <!--DT:cfg-->
 <script>
   // 배포 정보: 빌드 번호(캐시 무효화), 배포 자리(root 본서버, test 시험 배포, sub 하위 폴더)
-  window.DT_BUILD = '1798774760685'; window.DT_VERSION = '0.100.7'; window.DT_MODE = 'root';
+  window.DT_BUILD = '1798793091895'; window.DT_VERSION = '0.100.8'; window.DT_MODE = 'root';
   // love.wasm, game.data 도 빌드 번호를 붙인 주소로 받는다 (Emscripten locateFile)
-  Module.locateFile = function (p) { return /\.(wasm|data)$/.test(p) ? p + '?b=1798774760685' : p; };
+  Module.locateFile = function (p) { return /\.(wasm|data)$/.test(p) ? p + '?b=1798793091895' : p; };
 </script>
 <!--/DT:cfg-->
-<script src="net.js?b=1798774760685"></script>
+<script src="net.js?b=1798793091895"></script>
 <!-- 구글 로그인, 클라우드 프로필 (본서버 src/net/cloud.ts 를 옮긴 것) -->
-<script src="cloud.js?b=1798774760685"></script>
+<script src="cloud.js?b=1798793091895"></script>
 <!-- 판 기록 제출, 옛 규칙 보관 빌드 연결 (본서버 submitPending, archiveUrl) -->
 <script src="records.js"></script>
 <!-- 본서버(웹판) localStorage 기록과 러브 판 저장 폴더 맞추기 -->
 <script src="lsmig.js"></script>
 <!-- 소리 엔진 켜기와 쉬기 (본서버 audio.ts unlockAudio, onHide, onShow) -->
 <script src="webaudio.js"></script>
-<script src="game.js?b=1798774760685"></script>
-<script async src="love.js?b=1798774760685" onload="Love(Module)"></script>
+<script src="game.js?b=1798793091895"></script>
+<script async src="love.js?b=1798793091895" onload="Love(Module)"></script>
 <!--DT:sw-->
 <script>
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

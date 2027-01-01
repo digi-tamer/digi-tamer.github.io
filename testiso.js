@@ -32,8 +32,8 @@
     };
   }
 
-  // 서버 읽기 함수만 통과 (이름이 없는 것은 모두 막는다)
-  var READ = /^(digitamer_board2|digitamer_daily_clear_ranking|digitamer_champion_boards2|digitamer_daily_firsts|digitamer_online_of|digitamer_board|digitamer_boss_stats|digitamer_clear_ranking|digitamer_codex_ranking|digitamer_codex_ranking_s|digitamer_deck_stats|digitamer_exp_ranking_s|digitamer_profile_card|digitamer_replay|digitamer_replay_ids|digitamer_start_stats|digitamer_syn_stats|digitamer_tags|digitamer_tags_by_code|digitamer_tags_by_name|digitamer_tamer_ranking|digitamer_user_by_code|digitamer_rank_get|digitamer_online_count|digitamer_aug_stats)$/;
+  // 서버 읽기 함수와 오류 모으기(env = test 로 따로 적힘)만 통과 (이름이 없는 것은 모두 막는다)
+  var READ = /^(digitamer_board2|digitamer_daily_clear_ranking|digitamer_champion_boards2|digitamer_daily_firsts|digitamer_online_of|digitamer_board|digitamer_boss_stats|digitamer_clear_ranking|digitamer_codex_ranking|digitamer_codex_ranking_s|digitamer_deck_stats|digitamer_exp_ranking_s|digitamer_profile_card|digitamer_replay|digitamer_replay_ids|digitamer_start_stats|digitamer_syn_stats|digitamer_tags|digitamer_tags_by_code|digitamer_tags_by_name|digitamer_tamer_ranking|digitamer_user_by_code|digitamer_rank_get|digitamer_online_count|digitamer_aug_stats|digitamer_log_error)$/;
   var raw = window.fetch;
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : (input && (input.url || input.href)) || String(input);
